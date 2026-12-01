@@ -7,7 +7,6 @@ import { prisma } from "@/lib/prisma";
 import { LISTE_PLANS } from "@/lib/plans";
 import { TrustBadges } from "@/components/public/trust-badges";
 import { CompteurAnime } from "@/components/public/compteur-anime";
-import { Reveal } from "@/components/public/reveal";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("public.accueil");
@@ -52,10 +51,7 @@ export default async function AccueilPage() {
         </div>
 
         <div className="relative mx-auto max-w-3xl px-6 pb-20 pt-24 text-center lg:pb-28 lg:pt-32">
-          <p className="font-mono text-xs uppercase tracking-widest text-white/70">
-            {t("surtitre")}
-          </p>
-          <h1 className="mt-4 font-titre text-4xl text-white sm:text-5xl">
+          <h1 className="font-titre text-4xl text-white sm:text-5xl">
             {t("titre")}
             <br className="hidden sm:block" /> {t("titreSuite")}
           </h1>
@@ -86,21 +82,22 @@ export default async function AccueilPage() {
 
       <section className="border-t border-encre/10 bg-surface/60 py-16">
         <div className="mx-auto max-w-5xl px-6">
-          <Reveal className="text-center">
+          <div className="text-center">
             <h2 className="font-titre text-2xl text-encre">{t("fonctionnalitesTitre")}</h2>
-          </Reveal>
+          </div>
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {CLES_FONCTIONNALITES.map((cle, i) => (
-              <Reveal key={cle} delayMs={i * 80}>
-                <div className="h-full rounded-sm p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-surface hover:shadow-xl hover:shadow-encre/10">
-                  <h3 className="font-titre text-lg text-encre">
-                    {t(`fonctionnalites.${cle}.titre`)}
-                  </h3>
-                  <p className="mt-2 font-sans text-sm text-encre/70">
-                    {t(`fonctionnalites.${cle}.description`)}
-                  </p>
-                </div>
-              </Reveal>
+            {CLES_FONCTIONNALITES.map((cle) => (
+              <div
+                key={cle}
+                className="h-full rounded-sm p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-surface hover:shadow-xl hover:shadow-encre/10"
+              >
+                <h3 className="font-titre text-lg text-encre">
+                  {t(`fonctionnalites.${cle}.titre`)}
+                </h3>
+                <p className="mt-2 font-sans text-sm text-encre/70">
+                  {t(`fonctionnalites.${cle}.description`)}
+                </p>
+              </div>
             ))}
           </div>
         </div>
@@ -108,24 +105,25 @@ export default async function AccueilPage() {
 
       <section className="border-t border-encre/10 bg-surface/60 py-16">
         <div className="mx-auto max-w-5xl px-6">
-          <Reveal className="text-center">
+          <div className="text-center">
             <h2 className="font-titre text-2xl text-encre">{t("associationTitre")}</h2>
             <p className="mx-auto mt-2 max-w-2xl font-sans text-sm text-encre/70">
               {t("associationDescription")}
             </p>
-          </Reveal>
+          </div>
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {CLES_FONCTIONNALITES_ASSOCIATION.map((cle, i) => (
-              <Reveal key={cle} delayMs={i * 80}>
-                <div className="h-full rounded-sm p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-surface hover:shadow-xl hover:shadow-encre/10">
-                  <h3 className="font-titre text-lg text-encre">
-                    {t(`associationFonctionnalites.${cle}.titre`)}
-                  </h3>
-                  <p className="mt-2 font-sans text-sm text-encre/70">
-                    {t(`associationFonctionnalites.${cle}.description`)}
-                  </p>
-                </div>
-              </Reveal>
+            {CLES_FONCTIONNALITES_ASSOCIATION.map((cle) => (
+              <div
+                key={cle}
+                className="h-full rounded-sm p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-surface hover:shadow-xl hover:shadow-encre/10"
+              >
+                <h3 className="font-titre text-lg text-encre">
+                  {t(`associationFonctionnalites.${cle}.titre`)}
+                </h3>
+                <p className="mt-2 font-sans text-sm text-encre/70">
+                  {t(`associationFonctionnalites.${cle}.description`)}
+                </p>
+              </div>
             ))}
           </div>
         </div>
@@ -133,43 +131,38 @@ export default async function AccueilPage() {
 
       <section className="py-16">
         <div className="mx-auto max-w-2xl px-6 text-center">
-          <Reveal>
-            <p className="font-mono text-4xl text-encre">
-              <CompteurAnime valeur={nbDocuments} suffixe="+" />
-            </p>
-            <p className="mt-2 font-sans text-sm text-encre/75">{t("statDocuments")}</p>
-          </Reveal>
+          <p className="font-mono text-4xl text-encre">
+            <CompteurAnime valeur={nbDocuments} suffixe="+" />
+          </p>
+          <p className="mt-2 font-sans text-sm text-encre/75">{t("statDocuments")}</p>
         </div>
       </section>
 
       <section className="py-16">
         <div className="mx-auto max-w-4xl px-6 text-center">
-          <Reveal>
-            <h2 className="font-titre text-2xl text-encre">{t("tarifsTitre")}</h2>
-            <p className="mt-2 font-sans text-sm text-encre/70">{t("tarifsDescription")}</p>
-          </Reveal>
+          <h2 className="font-titre text-2xl text-encre">{t("tarifsTitre")}</h2>
+          <p className="mt-2 font-sans text-sm text-encre/70">{t("tarifsDescription")}</p>
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {LISTE_PLANS.map((plan, i) => (
-              <Reveal key={plan.id} delayMs={i * 100}>
-                <div className="flex h-full flex-col rounded-sm border border-encre/20 bg-surface/70 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-encre/40 hover:shadow-xl hover:shadow-encre/10">
-                  {plan.id !== "gratuit" && (
-                    <span className="mb-2 inline-block w-fit rounded-full bg-encre/10 px-2.5 py-0.5 font-sans text-xs font-medium text-encre">
-                      {t("essaiGratuitBadge")}
-                    </span>
-                  )}
-                  <h3 className="font-titre text-xl text-encre">{tPlans(`${plan.id}.label`)}</h3>
-                  <p className="mt-2 font-mono text-2xl text-encre">
-                    {plan.prixMensuel === 0 ? "0 €" : `${plan.prixMensuel} €`}
-                    <span className="font-sans text-sm text-encre/75"> / mois</span>
-                  </p>
-                  <Link
-                    href={`/inscription?plan=${plan.id}`}
-                    className="mt-4 rounded-sm border border-encre/30 px-4 py-2 text-center font-sans text-sm text-encre hover:bg-encre/5"
-                  >
-                    {t("choisir", { plan: tPlans(`${plan.id}.label`) })}
-                  </Link>
-                </div>
-              </Reveal>
+            {LISTE_PLANS.map((plan) => (
+              <div
+                key={plan.id}
+                className="flex h-full flex-col rounded-sm border border-encre/20 bg-surface/70 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-encre/40 hover:shadow-xl hover:shadow-encre/10"
+              >
+                <h3 className="font-titre text-xl text-encre">{tPlans(`${plan.id}.label`)}</h3>
+                <p className="mt-2 font-mono text-2xl text-encre">
+                  {plan.prixMensuel === 0 ? "0 €" : `${plan.prixMensuel} €`}
+                  <span className="font-sans text-sm text-encre/75"> / mois</span>
+                </p>
+                {plan.id !== "gratuit" && (
+                  <p className="mt-1 font-sans text-xs text-encre/70">{t("essaiGratuitBadge")}</p>
+                )}
+                <Link
+                  href={`/inscription?plan=${plan.id}`}
+                  className="mt-4 rounded-sm border border-encre/30 px-4 py-2 text-center font-sans text-sm text-encre hover:bg-encre/5"
+                >
+                  {t("choisir", { plan: tPlans(`${plan.id}.label`) })}
+                </Link>
+              </div>
             ))}
           </div>
           <Link href="/tarifs" className="mt-6 inline-block font-sans text-sm text-encre underline">
@@ -187,16 +180,14 @@ export default async function AccueilPage() {
 
       <section className="border-t border-encre/10 bg-encre py-16">
         <div className="mx-auto max-w-2xl px-6 text-center">
-          <Reveal>
-            <h2 className="font-titre text-2xl text-ivoire">{t("ctaTitre")}</h2>
-            <p className="mt-2 font-sans text-sm text-ivoire/70">{t("ctaDescription")}</p>
-            <Link
-              href="/inscription"
-              className="mt-6 inline-block rounded-sm bg-ivoire px-6 py-3 font-sans text-sm font-medium text-encre transition-transform hover:-translate-y-0.5 hover:bg-ivoire/90"
-            >
-              {t("creerCompte")}
-            </Link>
-          </Reveal>
+          <h2 className="font-titre text-2xl text-ivoire">{t("ctaTitre")}</h2>
+          <p className="mt-2 font-sans text-sm text-ivoire/70">{t("ctaDescription")}</p>
+          <Link
+            href="/inscription"
+            className="mt-6 inline-block rounded-sm bg-ivoire px-6 py-3 font-sans text-sm font-medium text-encre transition-transform hover:-translate-y-0.5 hover:bg-ivoire/90"
+          >
+            {t("creerCompte")}
+          </Link>
         </div>
       </section>
     </main>

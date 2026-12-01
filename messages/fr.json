@@ -27,7 +27,6 @@
       "villeParis": "Logiciel de facturation Paris"
     },
     "accueil": {
-      "surtitre": "Facturation électronique & gestion d'association",
       "titre": "La plateforme de facturation électronique",
       "titreSuite": "et de gestion d'association, tout-en-un.",
       "description": "UniGest gère toute votre chaîne documentaire avec une facturation électronique conforme (format Factur-X) pour les entreprises, ou toute la gestion de votre association - membres, cotisations, réunions, finances - pour les associations loi 1901. Un seul compte, choisi selon votre activité à l'inscription.",
@@ -96,9 +95,8 @@
       "associationNotePart2": "."
     },
     "aPropos": {
-      "surtitre": "À propos",
       "titre": "Pourquoi UniGest",
-      "p1": "UniGest est né d'un constat simple : la gestion d'une petite entreprise ou d'une association - devis, factures, cotisations, comptabilité de base - repose encore souvent sur des tableurs bricolés ou des outils pensés pour de grandes structures, trop lourds pour un auto-entrepreneur, une TPE ou une petite association.",
+      "p1": "La gestion d'une petite entreprise ou d'une association - devis, factures, cotisations, comptabilité de base - repose encore souvent sur des tableurs bricolés ou des outils pensés pour de grandes structures, trop lourds pour un auto-entrepreneur, une TPE ou une petite association. UniGest part de ce constat.",
       "p2": "Pour les entreprises, nous construisons une plateforme qui prend en charge la chaîne documentaire complète - du devis à la facture, en passant par le bon de commande, le bon de livraison, la facture d'acompte et l'avoir - dans le respect des règles françaises et européennes de facturation : numérotation séquentielle sans trou, mentions légales obligatoires, gestion de la franchise en base de TVA (art. 293 B du CGI), pénalités de retard.",
       "p3": "À cela s'ajoute une comptabilité simplifiée : les recettes se génèrent automatiquement lorsqu'une facture est marquée payée, les dépenses se saisissent en quelques clics, et un tableau de bord donne une vue claire du solde et de l'activité mensuelle - sans transformer l'utilisateur en comptable.",
       "sousTitreAssociation": "Et pour les associations ?",
@@ -108,7 +106,6 @@
       "p6": "UniGest génère déjà des factures au format Factur-X (PDF/A-3 avec XML CII embarqué), l'un des formats de facturation électronique reconnus par l'administration fiscale française. La transmission via une Plateforme de Dématérialisation Partenaire (PDP), nécessaire à la réforme complète de la facturation électronique interentreprises, fait partie de notre feuille de route."
     },
     "tarifs": {
-      "surtitre": "UniGest",
       "titre": "Des tarifs simples, sans engagement",
       "dejaInscrit": "Déjà inscrit ?",
       "seConnecter": "Se connecter",
@@ -235,7 +232,6 @@
       "sansCarte": "Aucune carte bancaire requise"
     },
     "villeLyon": {
-      "surtitre": "Gestion commerciale à Lyon et dans le Rhône",
       "titre": "Le logiciel de facturation et de gestion pour les entreprises lyonnaises",
       "intro": "UniGest est édité par QbelyTech, une entreprise basée à Vaulx-en-Velin, au cœur de la métropole de Lyon. Conçu avec et pour les indépendants, artisans et petites entreprises de la région Rhône-Alpes, il réunit devis, factures et comptabilité dans un seul outil, sans rien installer.",
       "p1": "Entre Lyon, Villeurbanne, Vaulx-en-Velin et l'ensemble de la métropole, les indépendants et petites entreprises jonglent souvent entre plusieurs outils (tableurs, modèles Word, logiciels de comptabilité séparés) pour gérer leurs devis et leurs factures. UniGest réunit toute cette chaîne documentaire dans une seule application, accessible depuis un navigateur, sans installation.",
@@ -276,7 +272,6 @@
       "ctaBouton": "Créer mon compte gratuitement"
     },
     "villeParis": {
-      "surtitre": "Gestion commerciale à Paris et en Île-de-France",
       "titre": "Devis, factures et comptabilité pour les entreprises parisiennes",
       "intro": "Entre charges, concurrence et exigences administratives, les indépendants et petites entreprises d'Île-de-France ont besoin d'outils fiables sans perdre de temps en configuration. UniGest réunit devis, factures et comptabilité dans une application en ligne, accessible depuis n'importe où en quelques secondes.",
       "p1": "À Paris comme dans le reste de l'Île-de-France, la densité d'indépendants et de petites entreprises rend la gestion administrative chronophage : devis à envoyer rapidement pour ne pas perdre un client, factures à émettre sans erreur, suivi des dépenses pour la déclaration de TVA ou de résultat. UniGest centralise toute cette chaîne documentaire dans un seul outil.",

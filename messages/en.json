@@ -27,7 +27,6 @@
       "villeParis": "Invoicing software Paris"
     },
     "accueil": {
-      "surtitre": "E-invoicing & association management",
       "titre": "The e-invoicing platform",
       "titreSuite": "and all-in-one association management.",
       "description": "UniGest handles your whole document chain with compliant e-invoicing (Factur-X format) for businesses, or your whole association's management - members, dues, meetings, finances - for French non-profits. One account, chosen for your activity at signup.",
@@ -96,9 +95,8 @@
       "associationNotePart2": "."
     },
     "aPropos": {
-      "surtitre": "About",
       "titre": "Why UniGest",
-      "p1": "UniGest was born from a simple observation: running a small business or an association - quotes, invoices, membership dues, basic bookkeeping - still often relies on makeshift spreadsheets or tools built for large organizations, too heavy for a sole trader, a small business or a small association.",
+      "p1": "Running a small business or an association - quotes, invoices, membership dues, basic bookkeeping - still often relies on makeshift spreadsheets or tools built for large organizations, too heavy for a sole trader, a small business or a small association. UniGest starts from that gap.",
       "p2": "For businesses, we're building a platform that handles the full document chain - from quote to invoice, through purchase orders, delivery notes, deposit invoices and credit notes - in line with French and European invoicing rules: gapless sequential numbering, mandatory legal notices, VAT exemption handling (art. 293 B of the French tax code), late payment penalties.",
       "p3": "On top of that, simplified bookkeeping: revenue entries are generated automatically when an invoice is marked paid, expenses are logged in a few clicks, and a dashboard gives a clear view of the balance and monthly activity - without turning the user into an accountant.",
       "sousTitreAssociation": "And for associations?",
@@ -108,7 +106,6 @@
       "p6": "UniGest already generates invoices in the Factur-X format (PDF/A-3 with embedded CII XML), one of the e-invoicing formats recognised by the French tax authority. Transmission through a Partner Dematerialisation Platform (PDP), required for the full business-to-business e-invoicing reform, is part of our roadmap."
     },
     "tarifs": {
-      "surtitre": "UniGest",
       "titre": "Simple pricing, no commitment",
       "dejaInscrit": "Already have an account?",
       "seConnecter": "Log in",
@@ -235,7 +232,6 @@
       "sansCarte": "No credit card required"
     },
     "villeLyon": {
-      "surtitre": "Business management in Lyon and the Rhône region",
       "titre": "The invoicing and management software for businesses in Lyon",
       "intro": "UniGest is published by QbelyTech, a company based in Vaulx-en-Velin, in the heart of the Lyon metropolitan area. Built with and for freelancers, tradespeople and small businesses in the Rhône-Alpes region, it brings quotes, invoices and accounting together in a single tool, with nothing to install.",
       "p1": "Across Lyon, Villeurbanne, Vaulx-en-Velin and the wider metropolitan area, freelancers and small businesses often juggle several tools (spreadsheets, Word templates, separate accounting software) to manage quotes and invoices. UniGest brings this entire document chain together in a single application, accessible from any browser, with nothing to install.",
@@ -276,7 +272,6 @@
       "ctaBouton": "Create my free account"
     },
     "villeParis": {
-      "surtitre": "Business management in Paris and Île-de-France",
       "titre": "Quotes, invoices and accounting for businesses in Paris",
       "intro": "Between overheads, competition and administrative requirements, freelancers and small businesses in Île-de-France need reliable tools without wasting time on setup. UniGest brings quotes, invoices and accounting together in an online application, accessible from anywhere in seconds.",
       "p1": "In Paris, as across the rest of Île-de-France, the density of freelancers and small businesses makes administrative work time-consuming: quotes that need to go out fast to avoid losing a client, invoices that must be error-free, expense tracking for VAT or tax returns. UniGest centralises this entire document chain in a single tool.",
