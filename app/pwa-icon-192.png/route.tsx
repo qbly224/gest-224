@@ -12,12 +12,13 @@ export function GET() {
           justifyContent: "center",
           background: "#1f3d2c",
           color: "#f6f1e7",
-          fontSize: 115,
+          fontSize: 88,
           fontWeight: 600,
           fontFamily: "serif",
+          letterSpacing: "0.01em",
         }}
       >
-        G
+        UG
       </div>
     ),
     { width: 192, height: 192 }
