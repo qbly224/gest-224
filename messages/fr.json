@@ -664,6 +664,24 @@
       "enregistre": "Étape enregistrée.",
       "confirmSuppression": "Supprimer cette étape ?"
     },
+    "sport": {
+      "titre": "Sport",
+      "nouveauBouton": "Nouvelle séance",
+      "nouveauTitre": "Nouvelle séance",
+      "modifierTitre": "Modifier la séance",
+      "emptyDefault": "Aucune séance pour l'instant.",
+      "nbSeances": "Séances",
+      "dureeTotale": "Durée totale",
+      "minutesCourt": "min",
+      "activite": "Activité",
+      "activitePlaceholder": "Course, musculation, yoga...",
+      "date": "Date",
+      "duree": "Durée (minutes)",
+      "notes": "Notes",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Séance enregistrée.",
+      "confirmSuppression": "Supprimer cette séance ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1589,7 +1607,8 @@
       "logements": "Logement",
       "voyages": "Voyages",
       "achats": "Achats",
-      "carriere": "Carrière"
+      "carriere": "Carrière",
+      "sport": "Sport"
     }
   }
 }

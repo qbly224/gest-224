@@ -253,6 +253,7 @@ model Tenant {
   voyagesPersonnels      VoyagePersonnel[]
   objetsPersonnels       ObjetPersonnel[]
   etapesParcours         EtapeParcours[]
+  seancesSportives       SeanceSportive[]
 
   @@map("tenants")
 }
@@ -1012,6 +1013,26 @@ model EtapeParcours {
 
   @@index([tenantId])
   @@map("etapes_parcours")
+}
+
+// Module 11 du compte "particulier" : séance sportive simple (pas de
+// programmes/exercices détaillés pour ce lot).
+model SeanceSportive {
+  id           String   @id @default(uuid())
+
+  tenantId     String   @map("tenant_id")
+  tenant       Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  activite     String
+  date         DateTime
+  dureeMinutes Int?     @map("duree_minutes")
+  notes        String?
+
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("seances_sportives")
 }
 
 model Tache {

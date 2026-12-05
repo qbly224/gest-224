@@ -664,6 +664,24 @@
       "enregistre": "Entry saved.",
       "confirmSuppression": "Delete this entry?"
     },
+    "sport": {
+      "titre": "Sport",
+      "nouveauBouton": "New session",
+      "nouveauTitre": "New session",
+      "modifierTitre": "Edit session",
+      "emptyDefault": "No sessions yet.",
+      "nbSeances": "Sessions",
+      "dureeTotale": "Total duration",
+      "minutesCourt": "min",
+      "activite": "Activity",
+      "activitePlaceholder": "Running, weight training, yoga...",
+      "date": "Date",
+      "duree": "Duration (minutes)",
+      "notes": "Notes",
+      "enregistrer": "Save",
+      "enregistre": "Session saved.",
+      "confirmSuppression": "Delete this session?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1589,7 +1607,8 @@
       "logements": "Housing",
       "voyages": "Travel",
       "achats": "Purchases",
-      "carriere": "Career"
+      "carriere": "Career",
+      "sport": "Sport"
     }
   }
 }
