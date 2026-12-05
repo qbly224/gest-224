@@ -583,6 +583,24 @@
       "enregistre": "Véhicule enregistré.",
       "confirmSuppression": "Supprimer ce véhicule ?"
     },
+    "logements": {
+      "titre": "Logement",
+      "nouveauBouton": "Nouveau logement",
+      "nouveauTitre": "Nouveau logement",
+      "modifierTitre": "Modifier le logement",
+      "emptyDefault": "Aucun logement pour l'instant.",
+      "nomChamp": "Nom",
+      "type": "Type",
+      "typePrincipale": "Résidence principale",
+      "typeSecondaire": "Résidence secondaire",
+      "typeLocatif": "Bien locatif",
+      "typeAutre": "Autre",
+      "adresse": "Adresse",
+      "notes": "Notes",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Logement enregistré.",
+      "confirmSuppression": "Supprimer ce logement ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1504,7 +1522,8 @@
       "notes": "Notes",
       "objectifs": "Objectifs",
       "mesDocuments": "Mes documents",
-      "vehicules": "Véhicules"
+      "vehicules": "Véhicules",
+      "logements": "Logement"
     }
   }
 }

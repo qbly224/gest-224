@@ -249,6 +249,7 @@ model Tenant {
   objectifsPersonnels    ObjectifPersonnel[]
   documentsPersonnels    DocumentPersonnel[]
   vehiculesPersonnels    VehiculePersonnel[]
+  logementsPersonnels    LogementPersonnel[]
 
   @@map("tenants")
 }
@@ -892,6 +893,34 @@ model VehiculePersonnel {
 
   @@index([tenantId])
   @@map("vehicules_personnels")
+}
+
+enum TypeLogement {
+  principale
+  secondaire
+  locatif
+  autre
+}
+
+// Module 07 du compte "particulier" : fiche logement, simple pour ce
+// lot (pas de suivi factures/travaux détaillé - les dépenses associées
+// passent par /depenses, les documents par /mes-documents).
+model LogementPersonnel {
+  id        String       @id @default(uuid())
+
+  tenantId  String       @map("tenant_id")
+  tenant    Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  nom       String
+  type      TypeLogement @default(principale)
+  adresse   String?
+  notes     String?
+
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("logements_personnels")
 }
 
 model Tache {

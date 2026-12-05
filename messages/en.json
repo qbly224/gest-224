@@ -583,6 +583,24 @@
       "enregistre": "Vehicle saved.",
       "confirmSuppression": "Delete this vehicle?"
     },
+    "logements": {
+      "titre": "Housing",
+      "nouveauBouton": "New home",
+      "nouveauTitre": "New home",
+      "modifierTitre": "Edit home",
+      "emptyDefault": "No homes yet.",
+      "nomChamp": "Name",
+      "type": "Type",
+      "typePrincipale": "Primary residence",
+      "typeSecondaire": "Secondary residence",
+      "typeLocatif": "Rental property",
+      "typeAutre": "Other",
+      "adresse": "Address",
+      "notes": "Notes",
+      "enregistrer": "Save",
+      "enregistre": "Home saved.",
+      "confirmSuppression": "Delete this home?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1504,7 +1522,8 @@
       "notes": "Notes",
       "objectifs": "Goals",
       "mesDocuments": "My documents",
-      "vehicules": "Vehicles"
+      "vehicules": "Vehicles",
+      "logements": "Housing"
     }
   }
 }
