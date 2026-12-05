@@ -15,6 +15,90 @@ const BASE_PATH: Record<TypeDocument, string> = {
   facture_avoir: "/avoirs",
 };
 
+async function RecherchePersonnelle({ terme, t }: { terme?: string; t: Awaited<ReturnType<typeof getTranslations>> }) {
+  const session = await requireSession();
+
+  type Resultat = { id: string; href: string; titre: string; groupe: string };
+  let resultats: Resultat[] = [];
+
+  if (terme) {
+    const filtreTexte = { contains: terme, mode: "insensitive" as const };
+    const [taches, notes, evenements, objectifs, documents, contacts, oeuvres] = await Promise.all([
+      prisma.tache.findMany({
+        where: { tenantId: session.tenantId, titre: filtreTexte },
+        take: 10,
+      }),
+      prisma.notePersonnelle.findMany({
+        where: { tenantId: session.tenantId, OR: [{ titre: filtreTexte }, { contenu: filtreTexte }] },
+        take: 10,
+      }),
+      prisma.evenementPersonnel.findMany({
+        where: { tenantId: session.tenantId, titre: filtreTexte },
+        take: 10,
+      }),
+      prisma.objectifPersonnel.findMany({
+        where: { tenantId: session.tenantId, titre: filtreTexte },
+        take: 10,
+      }),
+      prisma.documentPersonnel.findMany({
+        where: { tenantId: session.tenantId, titre: filtreTexte },
+        take: 10,
+      }),
+      prisma.contactPersonnel.findMany({
+        where: { tenantId: session.tenantId, OR: [{ prenom: filtreTexte }, { nom: filtreTexte }] },
+        take: 10,
+      }),
+      prisma.oeuvreCulturelle.findMany({
+        where: { tenantId: session.tenantId, titre: filtreTexte },
+        take: 10,
+      }),
+    ]);
+
+    resultats = [
+      ...taches.map((x) => ({ id: x.id, href: `/taches/${x.id}`, titre: x.titre, groupe: t("groupeTaches") })),
+      ...notes.map((x) => ({ id: x.id, href: `/notes/${x.id}`, titre: x.titre, groupe: t("groupeNotes") })),
+      ...evenements.map((x) => ({ id: x.id, href: `/calendrier/${x.id}`, titre: x.titre, groupe: t("groupeCalendrier") })),
+      ...objectifs.map((x) => ({ id: x.id, href: `/objectifs/${x.id}`, titre: x.titre, groupe: t("groupeObjectifs") })),
+      ...documents.map((x) => ({ id: x.id, href: `/mes-documents`, titre: x.titre, groupe: t("groupeDocuments") })),
+      ...contacts.map((x) => ({ id: x.id, href: `/contacts/${x.id}`, titre: `${x.prenom} ${x.nom ?? ""}`.trim(), groupe: t("groupeContacts") })),
+      ...oeuvres.map((x) => ({ id: x.id, href: `/culture/${x.id}`, titre: x.titre, groupe: t("groupeCulture") })),
+    ];
+  }
+
+  return (
+    <div>
+      <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
+      <form className="mt-4" method="get">
+        <input
+          type="search"
+          name="q"
+          autoFocus
+          defaultValue={terme ?? ""}
+          placeholder={t("placeholderPersonnel")}
+          className="w-full max-w-md rounded-sm border border-encre/30 bg-ivoire px-3 py-2 font-sans text-sm text-encre placeholder:text-encre/70 focus:border-encre focus:outline-none"
+        />
+      </form>
+
+      {!terme ? (
+        <p className="mt-6 font-sans text-sm text-encre/75">{t("invitePersonnel")}</p>
+      ) : resultats.length === 0 ? (
+        <p className="mt-6 font-sans text-sm text-encre/75">{t("aucunResultat")}</p>
+      ) : (
+        <ul className="mt-8 space-y-2">
+          {resultats.map((r) => (
+            <li key={`${r.groupe}-${r.id}`} className="font-sans text-sm">
+              <Link href={r.href} className="text-encre hover:underline">
+                {r.titre}
+              </Link>
+              <span className="text-encre/70"> - {r.groupe}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default async function RecherchePage({
   searchParams,
 }: {
@@ -26,6 +110,14 @@ export default async function RecherchePage({
   const tTypes = await getTranslations("app.typesDocument");
   const tStatuts = await getTranslations("app.statuts");
   const terme = q?.trim();
+
+  const tenant = await prisma.tenant.findUniqueOrThrow({
+    where: { id: session.tenantId },
+    select: { typeCompte: true },
+  });
+  if (tenant.typeCompte === "particulier") {
+    return <RecherchePersonnelle terme={terme} t={t} />;
+  }
 
   const [clients, documents] = terme
     ? await Promise.all([

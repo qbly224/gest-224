@@ -1552,10 +1552,20 @@
       "titre": "Search",
       "placeholder": "Client name, quote/invoice number…",
       "invite": "Type a client name or document number to start searching.",
+      "placeholderPersonnel": "Task, note, contact, event…",
+      "invitePersonnel": "Type a keyword to search your tasks, notes, contacts and other personal items.",
       "clientsTitre": "Clients ({count})",
       "aucunClient": "No client found.",
       "documentsTitre": "Documents ({count})",
-      "aucunDocument": "No document found."
+      "aucunDocument": "No document found.",
+      "aucunResultat": "No results.",
+      "groupeTaches": "Task",
+      "groupeNotes": "Note",
+      "groupeCalendrier": "Event",
+      "groupeObjectifs": "Goal",
+      "groupeDocuments": "Document",
+      "groupeContacts": "Contact",
+      "groupeCulture": "Culture"
     },
     "facturesRecurrentes": {
       "titre": "Recurring invoices",

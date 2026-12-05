@@ -1552,10 +1552,20 @@
       "titre": "Recherche",
       "placeholder": "Nom de client, numéro de devis/facture…",
       "invite": "Tapez un nom de client ou un numéro de document pour lancer la recherche.",
+      "placeholderPersonnel": "Tâche, note, contact, événement…",
+      "invitePersonnel": "Tapez un mot-clé pour chercher dans vos tâches, notes, contacts et autres éléments personnels.",
       "clientsTitre": "Clients ({count})",
       "aucunClient": "Aucun client trouvé.",
       "documentsTitre": "Documents ({count})",
-      "aucunDocument": "Aucun document trouvé."
+      "aucunDocument": "Aucun document trouvé.",
+      "aucunResultat": "Aucun résultat.",
+      "groupeTaches": "Tâche",
+      "groupeNotes": "Note",
+      "groupeCalendrier": "Événement",
+      "groupeObjectifs": "Objectif",
+      "groupeDocuments": "Document",
+      "groupeContacts": "Contact",
+      "groupeCulture": "Culture"
     },
     "facturesRecurrentes": {
       "titre": "Factures récurrentes",
