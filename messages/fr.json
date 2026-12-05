@@ -621,6 +621,28 @@
       "enregistre": "Voyage enregistré.",
       "confirmSuppression": "Supprimer ce voyage ?"
     },
+    "achats": {
+      "titre": "Achats et inventaire",
+      "nouveauBouton": "Ajouter un objet",
+      "nouveauTitre": "Ajouter un objet",
+      "modifierTitre": "Modifier l'objet",
+      "listeSouhaits": "Liste de souhaits",
+      "emptySouhaits": "Aucun achat prévu pour l'instant.",
+      "inventaire": "Inventaire",
+      "emptyInventaire": "Aucun objet dans l'inventaire pour l'instant.",
+      "nomChamp": "Nom",
+      "statut": "Statut",
+      "statutSouhaite": "À acheter",
+      "statutAchete": "Possédé",
+      "prix": "Prix",
+      "dateAchat": "Date d'achat",
+      "finGarantie": "Fin de garantie",
+      "garantieJusqua": "garantie jusqu'au",
+      "notes": "Notes",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Objet enregistré.",
+      "confirmSuppression": "Supprimer cet objet ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1544,7 +1566,8 @@
       "mesDocuments": "Mes documents",
       "vehicules": "Véhicules",
       "logements": "Logement",
-      "voyages": "Voyages"
+      "voyages": "Voyages",
+      "achats": "Achats"
     }
   }
 }

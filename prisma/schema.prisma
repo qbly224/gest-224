@@ -251,6 +251,7 @@ model Tenant {
   vehiculesPersonnels    VehiculePersonnel[]
   logementsPersonnels    LogementPersonnel[]
   voyagesPersonnels      VoyagePersonnel[]
+  objetsPersonnels       ObjetPersonnel[]
 
   @@map("tenants")
 }
@@ -952,6 +953,35 @@ model VoyagePersonnel {
 
   @@index([tenantId])
   @@map("voyages_personnels")
+}
+
+enum StatutObjet {
+  souhaite
+  achete
+}
+
+// Module 09 du compte "particulier" : fusionne liste de souhaits et
+// inventaire (cf. cahier des charges) en un seul modèle - le statut
+// distingue "à acheter" de "possédé", avec une date de fin de garantie
+// optionnelle pour ce second cas.
+model ObjetPersonnel {
+  id           String      @id @default(uuid())
+
+  tenantId     String      @map("tenant_id")
+  tenant       Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  nom          String
+  statut       StatutObjet @default(souhaite)
+  prix         Decimal?    @db.Decimal(10, 2)
+  dateAchat    DateTime?   @map("date_achat")
+  finGarantie  DateTime?   @map("fin_garantie")
+  notes        String?
+
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("objets_personnels")
 }
 
 model Tache {

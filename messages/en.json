@@ -621,6 +621,28 @@
       "enregistre": "Trip saved.",
       "confirmSuppression": "Delete this trip?"
     },
+    "achats": {
+      "titre": "Purchases and inventory",
+      "nouveauBouton": "Add an item",
+      "nouveauTitre": "Add an item",
+      "modifierTitre": "Edit item",
+      "listeSouhaits": "Wish list",
+      "emptySouhaits": "No planned purchases yet.",
+      "inventaire": "Inventory",
+      "emptyInventaire": "No items in inventory yet.",
+      "nomChamp": "Name",
+      "statut": "Status",
+      "statutSouhaite": "To buy",
+      "statutAchete": "Owned",
+      "prix": "Price",
+      "dateAchat": "Purchase date",
+      "finGarantie": "Warranty end",
+      "garantieJusqua": "warranty until",
+      "notes": "Notes",
+      "enregistrer": "Save",
+      "enregistre": "Item saved.",
+      "confirmSuppression": "Delete this item?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1544,7 +1566,8 @@
       "mesDocuments": "My documents",
       "vehicules": "Vehicles",
       "logements": "Housing",
-      "voyages": "Travel"
+      "voyages": "Travel",
+      "achats": "Purchases"
     }
   }
 }
