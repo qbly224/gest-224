@@ -542,6 +542,29 @@
       "enregistre": "Goal saved.",
       "confirmSuppression": "Delete this goal?"
     },
+    "mesDocuments": {
+      "titre": "My documents",
+      "nouveauBouton": "Add a document",
+      "nouveauTitre": "Add a document",
+      "emptyDefault": "No documents yet.",
+      "titreChamp": "Title",
+      "categorie": "Category",
+      "categories": {
+        "identite": "Identity",
+        "sante": "Health",
+        "finance": "Finances",
+        "logement": "Housing",
+        "vehicule": "Vehicle",
+        "autre": "Other"
+      },
+      "fichier": "File (PDF, PNG, JPEG or WebP, 5 MB max)",
+      "ajouter": "Add",
+      "tousCategories": "All categories",
+      "filtrer": "Filter",
+      "reinitialiser": "Reset",
+      "telecharger": "Download",
+      "confirmSuppression": "Delete this document?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1461,7 +1484,8 @@
       "finances": "Finances",
       "calendrier": "Calendar",
       "notes": "Notes",
-      "objectifs": "Goals"
+      "objectifs": "Goals",
+      "mesDocuments": "My documents"
     }
   }
 }

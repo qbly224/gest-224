@@ -542,6 +542,29 @@
       "enregistre": "Objectif enregistré.",
       "confirmSuppression": "Supprimer cet objectif ?"
     },
+    "mesDocuments": {
+      "titre": "Mes documents",
+      "nouveauBouton": "Ajouter un document",
+      "nouveauTitre": "Ajouter un document",
+      "emptyDefault": "Aucun document pour l'instant.",
+      "titreChamp": "Titre",
+      "categorie": "Catégorie",
+      "categories": {
+        "identite": "Identité",
+        "sante": "Santé",
+        "finance": "Finances",
+        "logement": "Logement",
+        "vehicule": "Véhicule",
+        "autre": "Autre"
+      },
+      "fichier": "Fichier (PDF, PNG, JPEG ou WebP, 5 Mo max)",
+      "ajouter": "Ajouter",
+      "tousCategories": "Toutes les catégories",
+      "filtrer": "Filtrer",
+      "reinitialiser": "Réinitialiser",
+      "telecharger": "Télécharger",
+      "confirmSuppression": "Supprimer ce document ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1461,7 +1484,8 @@
       "finances": "Finances",
       "calendrier": "Calendrier",
       "notes": "Notes",
-      "objectifs": "Objectifs"
+      "objectifs": "Objectifs",
+      "mesDocuments": "Mes documents"
     }
   }
 }

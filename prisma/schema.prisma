@@ -247,6 +247,7 @@ model Tenant {
   evenementsPersonnels   EvenementPersonnel[]
   notesPersonnelles      NotePersonnelle[]
   objectifsPersonnels    ObjectifPersonnel[]
+  documentsPersonnels    DocumentPersonnel[]
 
   @@map("tenants")
 }
@@ -834,6 +835,38 @@ model ObjectifPersonnel {
 
   @@index([tenantId])
   @@map("objectifs_personnels")
+}
+
+enum CategorieDocumentPersonnel {
+  identite
+  sante
+  finance
+  logement
+  vehicule
+  autre
+}
+
+// Module 05 du compte "particulier" : coffre documentaire personnel,
+// même mécanique de stockage que DocumentAssociatif (contenu en base,
+// pas de stockage objet séparé pour ce volume) mais catégories adaptées
+// à un usage individuel plutôt qu'associatif.
+model DocumentPersonnel {
+  id           String                     @id @default(uuid())
+
+  tenantId     String                     @map("tenant_id")
+  tenant       Tenant                     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  categorie    CategorieDocumentPersonnel @default(autre)
+  titre        String
+  nomFichier   String                     @map("nom_fichier")
+  typeMime     String                     @map("type_mime")
+  tailleOctets Int                        @map("taille_octets")
+  contenu      Bytes
+
+  createdAt    DateTime                   @default(now()) @map("created_at")
+
+  @@index([tenantId])
+  @@map("documents_personnels")
 }
 
 model Tache {
