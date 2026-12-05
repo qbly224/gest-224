@@ -682,6 +682,34 @@
       "enregistre": "Session saved.",
       "confirmSuppression": "Delete this session?"
     },
+    "culture": {
+      "titre": "Library and culture",
+      "nouveauBouton": "Add an entry",
+      "nouveauTitre": "Add an entry",
+      "modifierTitre": "Edit entry",
+      "emptyDefault": "No entries yet.",
+      "titreChamp": "Title",
+      "type": "Type",
+      "typeLivre": "Book",
+      "typeFilm": "Movie",
+      "typeSerie": "TV show",
+      "typePodcast": "Podcast",
+      "typeJeuVideo": "Video game",
+      "typeMusique": "Music",
+      "typeAutre": "Other",
+      "auteur": "Author / director / artist",
+      "statut": "Status",
+      "statutADecouvrir": "To discover",
+      "statutEnCours": "In progress",
+      "statutTermine": "Finished",
+      "statutAbandonne": "Dropped",
+      "note": "Rating",
+      "sansNote": "No rating",
+      "notesChamp": "Notes / review",
+      "enregistrer": "Save",
+      "enregistre": "Entry saved.",
+      "confirmSuppression": "Delete this entry?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1608,7 +1636,8 @@
       "voyages": "Travel",
       "achats": "Purchases",
       "carriere": "Career",
-      "sport": "Sport"
+      "sport": "Sport",
+      "culture": "Culture"
     }
   }
 }

@@ -254,6 +254,7 @@ model Tenant {
   objetsPersonnels       ObjetPersonnel[]
   etapesParcours         EtapeParcours[]
   seancesSportives       SeanceSportive[]
+  oeuvresCulturelles     OeuvreCulturelle[]
 
   @@map("tenants")
 }
@@ -1033,6 +1034,48 @@ model SeanceSportive {
 
   @@index([tenantId])
   @@map("seances_sportives")
+}
+
+enum TypeOeuvre {
+  livre
+  film
+  serie
+  podcast
+  jeu_video
+  musique
+  autre
+}
+
+enum StatutOeuvre {
+  a_decouvrir
+  en_cours
+  termine
+  abandonne
+}
+
+// Module 12 du compte "particulier" : fusionne bibliothèque et culture
+// (cf. cahier des charges) en une seule collection générique plutôt que
+// des modèles séparés par type d'œuvre.
+model OeuvreCulturelle {
+  id        String       @id @default(uuid())
+
+  tenantId  String       @map("tenant_id")
+  tenant    Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  type      TypeOeuvre   @default(livre)
+  titre     String
+  auteur    String?
+  statut    StatutOeuvre @default(a_decouvrir)
+  // 1 à 5, optionnel - validé côté applicatif (cf.
+  // lib/validation/oeuvre-culturelle.ts).
+  note      Int?
+  notes     String?
+
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("oeuvres_culturelles")
 }
 
 model Tache {

@@ -682,6 +682,34 @@
       "enregistre": "Séance enregistrée.",
       "confirmSuppression": "Supprimer cette séance ?"
     },
+    "culture": {
+      "titre": "Bibliothèque et culture",
+      "nouveauBouton": "Ajouter une œuvre",
+      "nouveauTitre": "Ajouter une œuvre",
+      "modifierTitre": "Modifier l'œuvre",
+      "emptyDefault": "Aucune œuvre pour l'instant.",
+      "titreChamp": "Titre",
+      "type": "Type",
+      "typeLivre": "Livre",
+      "typeFilm": "Film",
+      "typeSerie": "Série",
+      "typePodcast": "Podcast",
+      "typeJeuVideo": "Jeu vidéo",
+      "typeMusique": "Musique",
+      "typeAutre": "Autre",
+      "auteur": "Auteur / réalisateur / artiste",
+      "statut": "Statut",
+      "statutADecouvrir": "À découvrir",
+      "statutEnCours": "En cours",
+      "statutTermine": "Terminé",
+      "statutAbandonne": "Abandonné",
+      "note": "Note",
+      "sansNote": "Sans note",
+      "notesChamp": "Notes / avis",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Œuvre enregistrée.",
+      "confirmSuppression": "Supprimer cette œuvre ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1608,7 +1636,8 @@
       "voyages": "Voyages",
       "achats": "Achats",
       "carriere": "Carrière",
-      "sport": "Sport"
+      "sport": "Sport",
+      "culture": "Culture"
     }
   }
 }
