@@ -511,6 +511,19 @@
       "enregistre": "Event saved.",
       "confirmSuppression": "Delete this event?"
     },
+    "notes": {
+      "titre": "Notes",
+      "nouveauBouton": "New note",
+      "nouveauTitre": "New note",
+      "modifierTitre": "Edit note",
+      "emptyDefault": "No notes yet.",
+      "titreChamp": "Title",
+      "contenu": "Content",
+      "epingler": "Pin",
+      "enregistrer": "Save",
+      "enregistre": "Note saved.",
+      "confirmSuppression": "Delete this note?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1428,7 +1441,8 @@
       "association": "Association",
       "taches": "Tasks",
       "finances": "Finances",
-      "calendrier": "Calendar"
+      "calendrier": "Calendar",
+      "notes": "Notes"
     }
   }
 }

@@ -245,6 +245,7 @@ model Tenant {
   generationsPdf         GenerationPdf[]
   taches                 Tache[]
   evenementsPersonnels   EvenementPersonnel[]
+  notesPersonnelles      NotePersonnelle[]
 
   @@map("tenants")
 }
@@ -783,6 +784,26 @@ model EvenementPersonnel {
 
   @@index([tenantId])
   @@map("evenements_personnels")
+}
+
+// Module 03 du compte "particulier" : note personnelle libre (pas de
+// carnets/catégories pour ce premier lot - cf. cahier des charges fourni,
+// cette structuration plus fine viendra plus tard si besoin).
+model NotePersonnelle {
+  id          String   @id @default(uuid())
+
+  tenantId    String   @map("tenant_id")
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  titre       String
+  contenu     String
+  epinglee    Boolean  @default(false)
+
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("notes_personnelles")
 }
 
 model Tache {

@@ -511,6 +511,19 @@
       "enregistre": "Événement enregistré.",
       "confirmSuppression": "Supprimer cet événement ?"
     },
+    "notes": {
+      "titre": "Notes",
+      "nouveauBouton": "Nouvelle note",
+      "nouveauTitre": "Nouvelle note",
+      "modifierTitre": "Modifier la note",
+      "emptyDefault": "Aucune note pour l'instant.",
+      "titreChamp": "Titre",
+      "contenu": "Contenu",
+      "epingler": "Épingler",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Note enregistrée.",
+      "confirmSuppression": "Supprimer cette note ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1428,7 +1441,8 @@
       "association": "Association",
       "taches": "Tâches",
       "finances": "Finances",
-      "calendrier": "Calendrier"
+      "calendrier": "Calendrier",
+      "notes": "Notes"
     }
   }
 }
