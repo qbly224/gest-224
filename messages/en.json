@@ -710,6 +710,24 @@
       "enregistre": "Entry saved.",
       "confirmSuppression": "Delete this entry?"
     },
+    "sante": {
+      "titre": "Health",
+      "nouveauBouton": "New appointment",
+      "nouveauTitre": "New appointment",
+      "modifierTitre": "Edit appointment",
+      "emptyDefault": "No upcoming appointment.",
+      "aVenir": "Upcoming",
+      "passes": "Past",
+      "motif": "Reason",
+      "motifPlaceholder": "Dentist, GP...",
+      "professionnel": "Healthcare professional",
+      "date": "Date",
+      "lieu": "Location",
+      "notes": "Notes",
+      "enregistrer": "Save",
+      "enregistre": "Appointment saved.",
+      "confirmSuppression": "Delete this appointment?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1637,7 +1655,8 @@
       "achats": "Purchases",
       "carriere": "Career",
       "sport": "Sport",
-      "culture": "Culture"
+      "culture": "Culture",
+      "sante": "Health"
     }
   }
 }

@@ -710,6 +710,24 @@
       "enregistre": "Œuvre enregistrée.",
       "confirmSuppression": "Supprimer cette œuvre ?"
     },
+    "sante": {
+      "titre": "Santé",
+      "nouveauBouton": "Nouveau rendez-vous",
+      "nouveauTitre": "Nouveau rendez-vous",
+      "modifierTitre": "Modifier le rendez-vous",
+      "emptyDefault": "Aucun rendez-vous à venir.",
+      "aVenir": "À venir",
+      "passes": "Passés",
+      "motif": "Motif",
+      "motifPlaceholder": "Dentiste, médecin généraliste...",
+      "professionnel": "Professionnel de santé",
+      "date": "Date",
+      "lieu": "Lieu",
+      "notes": "Notes",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Rendez-vous enregistré.",
+      "confirmSuppression": "Supprimer ce rendez-vous ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1637,7 +1655,8 @@
       "achats": "Achats",
       "carriere": "Carrière",
       "sport": "Sport",
-      "culture": "Culture"
+      "culture": "Culture",
+      "sante": "Santé"
     }
   }
 }

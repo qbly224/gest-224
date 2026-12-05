@@ -255,6 +255,7 @@ model Tenant {
   etapesParcours         EtapeParcours[]
   seancesSportives       SeanceSportive[]
   oeuvresCulturelles     OeuvreCulturelle[]
+  rendezVousSante        RendezVousSante[]
 
   @@map("tenants")
 }
@@ -1076,6 +1077,29 @@ model OeuvreCulturelle {
 
   @@index([tenantId])
   @@map("oeuvres_culturelles")
+}
+
+// Module 13 du compte "particulier" : rendez-vous médicaux uniquement
+// pour ce lot (pas de santé féminine, ni de suivi poids/symptômes -
+// données de santé plus sensibles, délibérément différées - cf. cahier
+// des charges fourni sur la protection renforcée de ces données).
+model RendezVousSante {
+  id            String    @id @default(uuid())
+
+  tenantId      String    @map("tenant_id")
+  tenant        Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  motif         String
+  professionnel String?
+  date          DateTime
+  lieu          String?
+  notes         String?
+
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("rendez_vous_sante")
 }
 
 model Tache {
