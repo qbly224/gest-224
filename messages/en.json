@@ -565,6 +565,24 @@
       "telecharger": "Download",
       "confirmSuppression": "Delete this document?"
     },
+    "vehicules": {
+      "titre": "Vehicles",
+      "nouveauBouton": "New vehicle",
+      "nouveauTitre": "New vehicle",
+      "modifierTitre": "Edit vehicle",
+      "emptyDefault": "No vehicles yet.",
+      "marque": "Make",
+      "modele": "Model",
+      "immatriculation": "License plate",
+      "kilometrage": "Mileage",
+      "dateAssurance": "Insurance due date",
+      "dateControleTechnique": "Inspection due date",
+      "controleTechniqueCourt": "Inspection",
+      "notes": "Notes",
+      "enregistrer": "Save",
+      "enregistre": "Vehicle saved.",
+      "confirmSuppression": "Delete this vehicle?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1485,7 +1503,8 @@
       "calendrier": "Calendar",
       "notes": "Notes",
       "objectifs": "Goals",
-      "mesDocuments": "My documents"
+      "mesDocuments": "My documents",
+      "vehicules": "Vehicles"
     }
   }
 }

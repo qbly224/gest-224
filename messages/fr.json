@@ -565,6 +565,24 @@
       "telecharger": "Télécharger",
       "confirmSuppression": "Supprimer ce document ?"
     },
+    "vehicules": {
+      "titre": "Véhicules",
+      "nouveauBouton": "Nouveau véhicule",
+      "nouveauTitre": "Nouveau véhicule",
+      "modifierTitre": "Modifier le véhicule",
+      "emptyDefault": "Aucun véhicule pour l'instant.",
+      "marque": "Marque",
+      "modele": "Modèle",
+      "immatriculation": "Immatriculation",
+      "kilometrage": "Kilométrage",
+      "dateAssurance": "Échéance assurance",
+      "dateControleTechnique": "Échéance contrôle technique",
+      "controleTechniqueCourt": "CT",
+      "notes": "Notes",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Véhicule enregistré.",
+      "confirmSuppression": "Supprimer ce véhicule ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1485,7 +1503,8 @@
       "calendrier": "Calendrier",
       "notes": "Notes",
       "objectifs": "Objectifs",
-      "mesDocuments": "Mes documents"
+      "mesDocuments": "Mes documents",
+      "vehicules": "Véhicules"
     }
   }
 }

@@ -248,6 +248,7 @@ model Tenant {
   notesPersonnelles      NotePersonnelle[]
   objectifsPersonnels    ObjectifPersonnel[]
   documentsPersonnels    DocumentPersonnel[]
+  vehiculesPersonnels    VehiculePersonnel[]
 
   @@map("tenants")
 }
@@ -867,6 +868,30 @@ model DocumentPersonnel {
 
   @@index([tenantId])
   @@map("documents_personnels")
+}
+
+// Module 06 du compte "particulier" : fiche véhicule, échéances
+// d'entretien/assurance/contrôle technique en dates simples (pas de
+// rappels automatiques pour ce lot).
+model VehiculePersonnel {
+  id                        String    @id @default(uuid())
+
+  tenantId                  String    @map("tenant_id")
+  tenant                    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  marque                    String
+  modele                    String
+  immatriculation           String?
+  kilometrage               Int?
+  dateAssurance             DateTime? @map("date_assurance")
+  dateControleTechnique     DateTime? @map("date_controle_technique")
+  notes                     String?
+
+  createdAt                 DateTime  @default(now()) @map("created_at")
+  updatedAt                 DateTime  @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("vehicules_personnels")
 }
 
 model Tache {
