@@ -2,18 +2,20 @@ import { z } from "zod";
 
 export const regimeTvaSchema = z.enum(["normal", "franchise"]);
 export const planSchema = z.enum(["gratuit", "starter", "pro"]);
-export const typeCompteSchema = z.enum(["entreprise", "association"]);
+export const typeCompteSchema = z.enum(["entreprise", "association", "particulier"]);
 
 export const signUpSchema = z
   .object({
     typeCompte: typeCompteSchema.default("entreprise"),
 
-    // Entreprise ou association - "raisonSociale" sert de nom dans les
-    // deux cas (cf. prisma/schema.prisma, Tenant.raisonSociale).
+    // Entreprise, association ou nom de l'espace personnel - "raisonSociale"
+    // sert de nom dans les trois cas (cf. prisma/schema.prisma,
+    // Tenant.raisonSociale).
     raisonSociale: z.string().trim().min(1, "Ce champ est requis.").max(200),
     plan: planSchema.default("gratuit"),
     // Requis uniquement pour un compte entreprise (cf. superRefine
-    // ci-dessous) - une association loi 1901 n'a pas toujours de SIRET.
+    // ci-dessous) - une association loi 1901 n'a pas toujours de SIRET, un
+    // particulier n'en a jamais.
     siret: z
       .string()
       .trim()
@@ -22,10 +24,12 @@ export const signUpSchema = z
       .or(z.literal("")),
     numeroRna: z.string().trim().max(20).optional().or(z.literal("")),
     regimeTva: regimeTvaSchema.optional(),
-    adresseLigne1: z.string().trim().min(1, "L'adresse est requise.").max(200),
+    // Requis uniquement pour entreprise/association (cf. superRefine) - un
+    // compte particulier n'a pas d'adresse fiscale à déclarer.
+    adresseLigne1: z.string().trim().max(200).optional().or(z.literal("")),
     adresseLigne2: z.string().trim().max(200).optional(),
-    codePostal: z.string().trim().min(1, "Le code postal est requis.").max(10),
-    ville: z.string().trim().min(1, "La ville est requise.").max(100),
+    codePostal: z.string().trim().max(10).optional().or(z.literal("")),
+    ville: z.string().trim().max(100).optional().or(z.literal("")),
     pays: z.string().trim().min(1).max(100).default("France"),
 
     // Compte utilisateur
@@ -47,6 +51,29 @@ export const signUpSchema = z
         path: ["siret"],
         message: "Le SIRET est requis pour un compte entreprise.",
       });
+    }
+    if (data.typeCompte !== "particulier") {
+      if (!data.adresseLigne1) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["adresseLigne1"],
+          message: "L'adresse est requise.",
+        });
+      }
+      if (!data.codePostal) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["codePostal"],
+          message: "Le code postal est requis.",
+        });
+      }
+      if (!data.ville) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["ville"],
+          message: "La ville est requise.",
+        });
+      }
     }
   });
 

@@ -11,7 +11,7 @@ import { ledgerInputClass, ledgerLabelClass, ledgerSelectClass, ledgerErrorClass
 import { LISTE_PLANS, PLANS } from "@/lib/plans";
 import type { PlanAbonnement } from "@prisma/client";
 
-type TypeCompte = "entreprise" | "association";
+type TypeCompte = "entreprise" | "association" | "particulier";
 
 export function SignUpForm({
   planInitial,
@@ -34,17 +34,19 @@ export function SignUpForm({
 
       <fieldset className="space-y-2">
         <legend className="font-titre text-lg text-encre">{t("typeCompte")}</legend>
-        <div className="grid grid-cols-2 gap-2">
-          {(["entreprise", "association"] as const).map((tc) => (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          {(["entreprise", "association", "particulier"] as const).map((tc) => (
             <button
               key={tc}
               type="button"
               onClick={() => {
                 setTypeCompte(tc);
                 // Un compte association n'a qu'un seul plan, payant, sans
-                // palier (cf. lib/plans.ts, limitesEffectives) : pas de
-                // choix à faire, contrairement à une entreprise.
+                // palier ; un compte particulier est toujours gratuit (cf.
+                // lib/plans.ts, limitesEffectives) : pas de choix de plan à
+                // faire dans les deux cas, contrairement à une entreprise.
                 if (tc === "association") setPlan("starter");
+                else if (tc === "particulier") setPlan("gratuit");
                 else setPlan(planInitial);
               }}
               className={`rounded-sm border px-3 py-2 text-center font-sans text-sm transition-colors ${
@@ -53,14 +55,28 @@ export function SignUpForm({
                   : "border-encre/30 text-encre hover:bg-encre/5"
               }`}
             >
-              {tc === "entreprise" ? t("typeCompteEntreprise") : t("typeCompteAssociation")}
+              {tc === "entreprise"
+                ? t("typeCompteEntreprise")
+                : tc === "association"
+                  ? t("typeCompteAssociation")
+                  : t("typeCompteParticulier")}
             </button>
           ))}
         </div>
         <input type="hidden" name="typeCompte" value={typeCompte} />
       </fieldset>
 
-      {typeCompte === "entreprise" ? (
+      {typeCompte === "particulier" ? (
+        <fieldset className="space-y-2">
+          <legend className="font-titre text-lg text-encre">{t("plan")}</legend>
+          <input type="hidden" name="plan" value="gratuit" />
+          <div className="rounded-sm border border-encre/20 bg-surface/70 px-4 py-4 text-center">
+            <p className="font-sans text-sm font-medium text-encre">{t("planParticulierTitre")}</p>
+            <p className="mt-1 font-mono text-2xl text-encre">0 €</p>
+            <p className="mt-2 font-sans text-xs text-encre/75">{t("planParticulierDescription")}</p>
+          </div>
+        </fieldset>
+      ) : typeCompte === "entreprise" ? (
         <fieldset className="space-y-2">
           <legend className="font-titre text-lg text-encre">{t("plan")}</legend>
           <input type="hidden" name="plan" value={plan} />
@@ -119,17 +135,26 @@ export function SignUpForm({
 
       <fieldset className="space-y-4 border-t border-encre/10 pt-5">
         <legend className="font-titre text-lg text-encre">
-          {typeCompte === "entreprise" ? t("entreprise") : t("association")}
+          {typeCompte === "entreprise"
+            ? t("entreprise")
+            : typeCompte === "association"
+              ? t("association")
+              : t("espacePersonnel")}
         </legend>
 
         <div>
           <label className={ledgerLabelClass} htmlFor="raisonSociale">
-            {typeCompte === "entreprise" ? t("raisonSociale") : t("raisonSocialeAssociation")}
+            {typeCompte === "entreprise"
+              ? t("raisonSociale")
+              : typeCompte === "association"
+                ? t("raisonSocialeAssociation")
+                : t("nomEspacePersonnel")}
           </label>
           <input
             id="raisonSociale"
             name="raisonSociale"
             required
+            placeholder={typeCompte === "particulier" ? t("nomEspacePersonnelPlaceholder") : undefined}
             className={ledgerInputClass}
           />
           <FieldError messages={state.fieldErrors?.raisonSociale} />
@@ -171,7 +196,7 @@ export function SignUpForm({
               <FieldError messages={state.fieldErrors?.regimeTva} />
             </div>
           </div>
-        ) : (
+        ) : typeCompte === "association" ? (
           <div>
             <label className={ledgerLabelClass} htmlFor="numeroRna">
               {t("numeroRna")}
@@ -186,42 +211,46 @@ export function SignUpForm({
             <p className="mt-1 font-sans text-xs text-encre/70">{t("numeroRnaAide")}</p>
             <FieldError messages={state.fieldErrors?.numeroRna} />
           </div>
+        ) : null}
+
+        {typeCompte !== "particulier" && (
+          <>
+            <div>
+              <label className={ledgerLabelClass} htmlFor="adresseLigne1">
+                {t("adresse")}
+              </label>
+              <input
+                id="adresseLigne1"
+                name="adresseLigne1"
+                required
+                className={ledgerInputClass}
+              />
+              <FieldError messages={state.fieldErrors?.adresseLigne1} />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className={ledgerLabelClass} htmlFor="codePostal">
+                  {t("codePostal")}
+                </label>
+                <input
+                  id="codePostal"
+                  name="codePostal"
+                  required
+                  className={ledgerInputClass}
+                />
+                <FieldError messages={state.fieldErrors?.codePostal} />
+              </div>
+              <div className="col-span-2">
+                <label className={ledgerLabelClass} htmlFor="ville">
+                  {t("ville")}
+                </label>
+                <input id="ville" name="ville" required className={ledgerInputClass} />
+                <FieldError messages={state.fieldErrors?.ville} />
+              </div>
+            </div>
+          </>
         )}
-
-        <div>
-          <label className={ledgerLabelClass} htmlFor="adresseLigne1">
-            {t("adresse")}
-          </label>
-          <input
-            id="adresseLigne1"
-            name="adresseLigne1"
-            required
-            className={ledgerInputClass}
-          />
-          <FieldError messages={state.fieldErrors?.adresseLigne1} />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className={ledgerLabelClass} htmlFor="codePostal">
-              {t("codePostal")}
-            </label>
-            <input
-              id="codePostal"
-              name="codePostal"
-              required
-              className={ledgerInputClass}
-            />
-            <FieldError messages={state.fieldErrors?.codePostal} />
-          </div>
-          <div className="col-span-2">
-            <label className={ledgerLabelClass} htmlFor="ville">
-              {t("ville")}
-            </label>
-            <input id="ville" name="ville" required className={ledgerInputClass} />
-            <FieldError messages={state.fieldErrors?.ville} />
-          </div>
-        </div>
         <input type="hidden" name="pays" value="France" />
       </fieldset>
 

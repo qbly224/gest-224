@@ -100,6 +100,18 @@ export function limitesEffectives(tenant: {
       limiteMembres: null,
     };
   }
+  // Toujours gratuit et illimité (cf. lib/actions/auth.ts : signUp force
+  // plan="gratuit" pour ce type de compte, jamais de Checkout Stripe).
+  if (tenant.typeCompte === "particulier") {
+    return {
+      ...PLANS.gratuit,
+      limiteDocumentsParMois: null,
+      limiteClients: null,
+      limiteDepensesParMois: null,
+      limitePdfParMois: null,
+      limiteMembres: null,
+    };
+  }
   return PLANS[tenant.plan];
 }
 

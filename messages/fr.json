@@ -345,10 +345,16 @@
       "typeCompte": "Type de compte",
       "typeCompteEntreprise": "Entreprise",
       "typeCompteAssociation": "Association",
+      "typeCompteParticulier": "Particulier",
       "entreprise": "Entreprise",
       "association": "Association",
+      "espacePersonnel": "Votre espace",
+      "planParticulierTitre": "Toujours gratuit",
+      "planParticulierDescription": "Gestion de vie personnelle (tâches, finances, et plus à venir) sans limite, sans carte bancaire.",
       "raisonSociale": "Raison sociale",
       "raisonSocialeAssociation": "Nom de l'association",
+      "nomEspacePersonnel": "Nom de votre espace",
+      "nomEspacePersonnelPlaceholder": "Ex. Mon espace, Famille Dupont...",
       "siret": "SIRET",
       "siretPlaceholder": "14 chiffres",
       "siretAide": "Sans espaces, sur votre extrait Kbis ou sur annuaire-entreprises.data.gouv.fr.",
@@ -478,7 +484,34 @@
       "voirTout": "Voir tout",
       "aucuneReunion": "Aucune réunion à venir.",
       "aucuneCotisationImpayee": "Aucune cotisation impayée.",
-      "montantTotalImpaye": "Montant total impayé : {montant}"
+      "montantTotalImpaye": "Montant total impayé : {montant}",
+      "tachesEnCours": "Tâches en cours",
+      "finances": "Finances",
+      "voirDepenses": "Voir mes dépenses",
+      "prochainesEcheances": "Prochaines échéances",
+      "aucuneTache": "Aucune tâche avec échéance à venir."
+    },
+    "taches": {
+      "titre": "Tâches",
+      "nouveauBouton": "Nouvelle tâche",
+      "nouveauTitre": "Nouvelle tâche",
+      "modifierTitre": "Modifier la tâche",
+      "emptyDefault": "Aucune tâche pour l'instant.",
+      "titreChamp": "Titre",
+      "description": "Description",
+      "echeance": "Échéance",
+      "priorite": "Priorité",
+      "prioriteBasse": "Basse",
+      "prioriteNormale": "Normale",
+      "prioriteHaute": "Haute",
+      "statut": "Statut",
+      "statutAFaire": "À faire",
+      "statutEnCours": "En cours",
+      "statutTerminee": "Terminée",
+      "basculerStatut": "Marquer comme terminée",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Tâche enregistrée.",
+      "confirmSuppression": "Supprimer cette tâche ?"
     },
     "statuts": {
       "brouillon": "Brouillon",
@@ -1372,7 +1405,9 @@
       "dons": "Dons et subventions",
       "budget": "Budget prévisionnel",
       "equipe": "Équipe",
-      "association": "Association"
+      "association": "Association",
+      "taches": "Tâches",
+      "finances": "Finances"
     }
   }
 }

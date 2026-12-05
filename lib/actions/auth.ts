@@ -80,6 +80,12 @@ export async function signUp(
   if (data.typeCompte === "association") {
     data.plan = "starter";
   }
+  // Un compte particulier est toujours gratuit et illimité (cf.
+  // lib/plans.ts : limitesEffectives) - jamais de Checkout Stripe déclenché
+  // pour ce type de compte (cf. plus bas, "if (data.plan !== "gratuit")").
+  if (data.typeCompte === "particulier") {
+    data.plan = "gratuit";
+  }
 
   const [emailExists, siretExists] = await Promise.all([
     prisma.user.findUnique({ where: { email: data.email } }),
@@ -111,10 +117,15 @@ export async function signUp(
           siret: data.siret || null,
           numeroRna: data.numeroRna || null,
           regimeTva: data.regimeTva || "franchise",
-          adresseLigne1: data.adresseLigne1,
+          // Un compte particulier n'a pas d'adresse fiscale à déclarer (cf.
+          // lib/validation/auth.ts, superRefine) : valeurs neutres jamais
+          // affichées (aucun document/facture généré pour ce type de
+          // compte), seulement présentes pour satisfaire les colonnes NOT
+          // NULL existantes sans migration de schéma.
+          adresseLigne1: data.adresseLigne1 || "-",
           adresseLigne2: data.adresseLigne2 || null,
-          codePostal: data.codePostal,
-          ville: data.ville,
+          codePostal: data.codePostal || "00000",
+          ville: data.ville || "-",
           pays: data.pays,
         },
       });
@@ -145,6 +156,9 @@ export async function signUp(
             role: "membre",
           },
         });
+      } else if (data.typeCompte === "particulier") {
+        // Pas de fiche de démonstration pour un espace personnel : rien
+        // d'équivalent à un client/article à y mettre.
       } else {
         await tx.client.create({
           data: {

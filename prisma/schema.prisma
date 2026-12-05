@@ -93,6 +93,22 @@ enum FrequenceRecurrence {
 enum TypeCompte {
   entreprise
   association
+  // Espace de gestion de vie personnelle (hors entreprise/association) -
+  // toujours gratuit et illimité, jamais facturé via Stripe (cf.
+  // lib/plans.ts : limitesEffectives, lib/actions/auth.ts : signUp).
+  particulier
+}
+
+enum StatutTache {
+  a_faire
+  en_cours
+  terminee
+}
+
+enum PrioriteTache {
+  basse
+  normale
+  haute
 }
 
 enum RoleMembre {
@@ -227,6 +243,7 @@ model Tenant {
   documentsAssociatifs   DocumentAssociatif[]
   jobsEmail              JobEmail[]
   generationsPdf         GenerationPdf[]
+  taches                 Tache[]
 
   @@map("tenants")
 }
@@ -741,6 +758,27 @@ model Cotisation {
   @@index([tenantId])
   @@index([membreId])
   @@map("cotisations")
+}
+
+// Module 01 du compte "particulier" (gestion de vie personnelle) : une
+// tâche personnelle, indépendante des projets/chantiers côté entreprise.
+model Tache {
+  id          String        @id @default(uuid())
+
+  tenantId    String        @map("tenant_id")
+  tenant      Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  titre       String
+  description String?
+  echeance    DateTime?
+  priorite    PrioriteTache @default(normale)
+  statut      StatutTache   @default(a_faire)
+
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("taches")
 }
 
 model Reunion {

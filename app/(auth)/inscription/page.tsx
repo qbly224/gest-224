@@ -9,7 +9,8 @@ export default async function InscriptionPage({
 }) {
   const { plan, type } = await searchParams;
   const planInitial = plan && estPlanValide(plan) ? plan : "gratuit";
-  const typeCompteInitial = type === "association" ? "association" : "entreprise";
+  const typeCompteInitial =
+    type === "association" ? "association" : type === "particulier" ? "particulier" : "entreprise";
   const t = await getTranslations("auth.inscription");
 
   return (

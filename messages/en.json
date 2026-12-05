@@ -345,10 +345,16 @@
       "typeCompte": "Account type",
       "typeCompteEntreprise": "Company",
       "typeCompteAssociation": "Association",
+      "typeCompteParticulier": "Individual",
       "entreprise": "Company",
       "association": "Association",
+      "espacePersonnel": "Your space",
+      "planParticulierTitre": "Always free",
+      "planParticulierDescription": "Personal life management (tasks, finances, and more to come) with no limits, no card required.",
       "raisonSociale": "Company name",
       "raisonSocialeAssociation": "Association name",
+      "nomEspacePersonnel": "Name of your space",
+      "nomEspacePersonnelPlaceholder": "E.g. My space, The Smith family...",
       "siret": "SIRET",
       "siretPlaceholder": "14 digits",
       "siretAide": "No spaces, found on your Kbis extract or at annuaire-entreprises.data.gouv.fr.",
@@ -478,7 +484,34 @@
       "voirTout": "View all",
       "aucuneReunion": "No upcoming meeting.",
       "aucuneCotisationImpayee": "No unpaid membership dues.",
-      "montantTotalImpaye": "Total unpaid amount: {montant}"
+      "montantTotalImpaye": "Total unpaid amount: {montant}",
+      "tachesEnCours": "Tasks in progress",
+      "finances": "Finances",
+      "voirDepenses": "View my expenses",
+      "prochainesEcheances": "Upcoming deadlines",
+      "aucuneTache": "No upcoming task with a due date."
+    },
+    "taches": {
+      "titre": "Tasks",
+      "nouveauBouton": "New task",
+      "nouveauTitre": "New task",
+      "modifierTitre": "Edit task",
+      "emptyDefault": "No tasks yet.",
+      "titreChamp": "Title",
+      "description": "Description",
+      "echeance": "Due date",
+      "priorite": "Priority",
+      "prioriteBasse": "Low",
+      "prioriteNormale": "Normal",
+      "prioriteHaute": "High",
+      "statut": "Status",
+      "statutAFaire": "To do",
+      "statutEnCours": "In progress",
+      "statutTerminee": "Done",
+      "basculerStatut": "Mark as done",
+      "enregistrer": "Save",
+      "enregistre": "Task saved.",
+      "confirmSuppression": "Delete this task?"
     },
     "statuts": {
       "brouillon": "Draft",
@@ -1372,7 +1405,9 @@
       "dons": "Donations & grants",
       "budget": "Budget forecast",
       "equipe": "Team",
-      "association": "Association"
+      "association": "Association",
+      "taches": "Tasks",
+      "finances": "Finances"
     }
   }
 }

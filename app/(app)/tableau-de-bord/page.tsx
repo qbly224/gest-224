@@ -15,6 +15,7 @@ import { PLANS } from "@/lib/plans";
 import { formatEuros } from "@/lib/format";
 import { obtenirLocale } from "@/i18n/request";
 import { DashboardAssociation } from "@/components/dashboard/dashboard-association";
+import { DashboardParticulier } from "@/components/dashboard/dashboard-particulier";
 import type { SessionPayload } from "@/lib/session";
 
 const COULEUR_DOCUMENTS = "#2a78d6";
@@ -36,6 +37,9 @@ export default async function TableauDeBordPage({
 
   if (typeCompte === "association") {
     return <DashboardAssociation session={session} />;
+  }
+  if (typeCompte === "particulier") {
+    return <DashboardParticulier session={session} />;
   }
 
   return <TableauDeBordEntreprise session={session} searchParams={searchParams} />;

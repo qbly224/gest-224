@@ -16,6 +16,7 @@ const ROLES_PAR_TYPE: Record<TypeCompte, { value: string; cle: string }[]> = {
     { value: "communication", cle: "communication" },
     { value: "secretaire", cle: "secretaire" },
   ],
+  particulier: [],
 };
 
 export function InviteForm({ typeCompte }: { typeCompte: TypeCompte }) {

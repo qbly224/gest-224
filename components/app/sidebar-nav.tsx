@@ -32,6 +32,7 @@ import {
   UserCog,
   Megaphone,
   Archive,
+  ListChecks,
 } from "lucide-react";
 import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { signOut } from "@/lib/actions/auth";
@@ -86,6 +87,16 @@ const LIENS_ASSOCIATION: readonly {
   { href: "/abonnement", cle: "abonnement", Icon: Star, domaine: "abonnement" },
   { href: "/equipe", cle: "equipe", Icon: UserCog, domaine: "equipe" },
 ];
+
+// Espace de gestion de vie personnelle : premier lot (tâches), les autres
+// modules du cahier des charges (calendrier, notes, objectifs...) viennent
+// s'ajouter ici au fur et à mesure - toujours gratuit, jamais de lien vers
+// /abonnement (cf. lib/plans.ts : limitesEffectives).
+const LIENS_PARTICULIER = [
+  { href: "/tableau-de-bord", cle: "tableauDeBord", Icon: LayoutDashboard },
+  { href: "/taches", cle: "taches", Icon: ListChecks },
+  { href: "/depenses", cle: "finances", Icon: Wallet },
+] as const;
 
 export function SidebarNav({
   raisonSociale,
@@ -146,6 +157,18 @@ export function SidebarNav({
               </Link>
             )
           )
+        ) : typeCompte === "particulier" ? (
+          LIENS_PARTICULIER.map(({ href, cle, Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={onNavigate}
+              className="flex items-center gap-3 rounded-sm px-3 py-2 font-sans text-sm text-encre/80 hover:bg-encre/10 hover:text-encre"
+            >
+              <Icon size={17} strokeWidth={1.75} className="shrink-0 text-encre/75" />
+              {t(`nav.${cle}`)}
+            </Link>
+          ))
         ) : (
           <>
             {AVANT_DOCUMENTS.map(({ href, cle, Icon }) => (

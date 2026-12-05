@@ -3,7 +3,7 @@
 import { randomBytes, createHash } from "crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { RoleUtilisateur } from "@prisma/client";
+import { RoleUtilisateur, type TypeCompte } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/auth";
 import { hashPassword } from "@/lib/auth";
@@ -19,9 +19,13 @@ function hasherToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
 
-const ROLES_INVITABLES: Record<"entreprise" | "association", RoleUtilisateur[]> = {
+const ROLES_INVITABLES: Record<TypeCompte, RoleUtilisateur[]> = {
   entreprise: [RoleUtilisateur.membre],
   association: [RoleUtilisateur.tresorier, RoleUtilisateur.communication, RoleUtilisateur.secretaire],
+  // Pas d'invitation d'équipe pour un espace personnel pour l'instant (cf.
+  // components/app/sidebar-nav.tsx : aucun lien /equipe n'est affiché pour
+  // ce type de compte).
+  particulier: [],
 };
 
 async function exigerOwner() {
