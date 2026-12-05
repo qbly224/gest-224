@@ -1,0 +1,93 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { requireSession } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { objectifPersonnelSchema } from "@/lib/validation/objectif-personnel";
+import { withToast } from "@/lib/toast";
+import type { ActionState } from "@/lib/actions/types";
+
+function parseObjectifForm(formData: FormData) {
+  return objectifPersonnelSchema.safeParse({
+    titre: formData.get("titre"),
+    description: formData.get("description") || undefined,
+    echeance: formData.get("echeance") || undefined,
+    statut: formData.get("statut") || "en_cours",
+    progression: formData.get("progression") || 0,
+  });
+}
+
+export async function createObjectifPersonnel(
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const session = await requireSession();
+  const parsed = parseObjectifForm(formData);
+  if (!parsed.success) {
+    return { fieldErrors: parsed.error.flatten().fieldErrors };
+  }
+  const data = parsed.data;
+
+  await prisma.objectifPersonnel.create({
+    data: {
+      tenantId: session.tenantId,
+      titre: data.titre,
+      description: data.description || null,
+      echeance: data.echeance ? new Date(data.echeance) : null,
+      statut: data.statut,
+      progression: data.progression,
+    },
+  });
+
+  revalidatePath("/objectifs");
+  redirect(withToast("/objectifs", "Objectif enregistré."));
+}
+
+export async function updateObjectifPersonnel(
+  objectifId: string,
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const session = await requireSession();
+  const parsed = parseObjectifForm(formData);
+  if (!parsed.success) {
+    return { fieldErrors: parsed.error.flatten().fieldErrors };
+  }
+  const data = parsed.data;
+
+  const existing = await prisma.objectifPersonnel.findFirst({
+    where: { id: objectifId, tenantId: session.tenantId },
+  });
+  if (!existing) {
+    return { error: "Objectif introuvable." };
+  }
+
+  await prisma.objectifPersonnel.update({
+    where: { id: objectifId },
+    data: {
+      titre: data.titre,
+      description: data.description || null,
+      echeance: data.echeance ? new Date(data.echeance) : null,
+      statut: data.statut,
+      progression: data.progression,
+    },
+  });
+
+  revalidatePath("/objectifs");
+  revalidatePath(`/objectifs/${objectifId}`);
+  return { success: true };
+}
+
+export async function supprimerObjectifPersonnel(objectifId: string): Promise<void> {
+  const session = await requireSession();
+  const existing = await prisma.objectifPersonnel.findFirst({
+    where: { id: objectifId, tenantId: session.tenantId },
+  });
+  if (!existing) return;
+
+  await prisma.objectifPersonnel.delete({ where: { id: objectifId } });
+
+  revalidatePath("/objectifs");
+  redirect(withToast("/objectifs", "Objectif supprimé."));
+}

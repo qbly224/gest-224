@@ -246,6 +246,7 @@ model Tenant {
   taches                 Tache[]
   evenementsPersonnels   EvenementPersonnel[]
   notesPersonnelles      NotePersonnelle[]
+  objectifsPersonnels    ObjectifPersonnel[]
 
   @@map("tenants")
 }
@@ -804,6 +805,35 @@ model NotePersonnelle {
 
   @@index([tenantId])
   @@map("notes_personnelles")
+}
+
+enum StatutObjectif {
+  en_cours
+  atteint
+  abandonne
+}
+
+// Module 04 du compte "particulier" : objectif personnel avec suivi de
+// progression simple (0-100), sans sous-étapes pour ce premier lot.
+model ObjectifPersonnel {
+  id          String         @id @default(uuid())
+
+  tenantId    String         @map("tenant_id")
+  tenant      Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  titre       String
+  description String?
+  echeance    DateTime?
+  statut      StatutObjectif @default(en_cours)
+  // Pourcentage 0-100, saisi manuellement (pas de calcul automatique pour
+  // l'instant - cf. lib/validation/objectif-personnel.ts).
+  progression Int            @default(0)
+
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("objectifs_personnels")
 }
 
 model Tache {

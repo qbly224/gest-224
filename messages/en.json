@@ -524,6 +524,24 @@
       "enregistre": "Note saved.",
       "confirmSuppression": "Delete this note?"
     },
+    "objectifs": {
+      "titre": "Goals",
+      "nouveauBouton": "New goal",
+      "nouveauTitre": "New goal",
+      "modifierTitre": "Edit goal",
+      "emptyDefault": "No goals yet.",
+      "titreChamp": "Title",
+      "description": "Description",
+      "echeance": "Due date",
+      "statut": "Status",
+      "statutEnCours": "In progress",
+      "statutAtteint": "Achieved",
+      "statutAbandonne": "Abandoned",
+      "progression": "Progress (%)",
+      "enregistrer": "Save",
+      "enregistre": "Goal saved.",
+      "confirmSuppression": "Delete this goal?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1442,7 +1460,8 @@
       "taches": "Tasks",
       "finances": "Finances",
       "calendrier": "Calendar",
-      "notes": "Notes"
+      "notes": "Notes",
+      "objectifs": "Goals"
     }
   }
 }

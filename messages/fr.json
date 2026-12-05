@@ -524,6 +524,24 @@
       "enregistre": "Note enregistrée.",
       "confirmSuppression": "Supprimer cette note ?"
     },
+    "objectifs": {
+      "titre": "Objectifs",
+      "nouveauBouton": "Nouvel objectif",
+      "nouveauTitre": "Nouvel objectif",
+      "modifierTitre": "Modifier l'objectif",
+      "emptyDefault": "Aucun objectif pour l'instant.",
+      "titreChamp": "Titre",
+      "description": "Description",
+      "echeance": "Échéance",
+      "statut": "Statut",
+      "statutEnCours": "En cours",
+      "statutAtteint": "Atteint",
+      "statutAbandonne": "Abandonné",
+      "progression": "Progression (%)",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Objectif enregistré.",
+      "confirmSuppression": "Supprimer cet objectif ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1442,7 +1460,8 @@
       "taches": "Tâches",
       "finances": "Finances",
       "calendrier": "Calendrier",
-      "notes": "Notes"
+      "notes": "Notes",
+      "objectifs": "Objectifs"
     }
   }
 }

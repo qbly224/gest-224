@@ -35,6 +35,7 @@ import {
   ListChecks,
   CalendarRange,
   StickyNote,
+  Target,
 } from "lucide-react";
 import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { signOut } from "@/lib/actions/auth";
@@ -99,6 +100,7 @@ const LIENS_PARTICULIER = [
   { href: "/calendrier", cle: "calendrier", Icon: CalendarRange },
   { href: "/taches", cle: "taches", Icon: ListChecks },
   { href: "/notes", cle: "notes", Icon: StickyNote },
+  { href: "/objectifs", cle: "objectifs", Icon: Target },
   { href: "/depenses", cle: "finances", Icon: Wallet },
 ] as const;
 
