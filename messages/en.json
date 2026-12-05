@@ -489,7 +489,27 @@
       "finances": "Finances",
       "voirDepenses": "View my expenses",
       "prochainesEcheances": "Upcoming deadlines",
-      "aucuneTache": "No upcoming task with a due date."
+      "aucuneTache": "No upcoming task with a due date.",
+      "prochainsEvenements": "Upcoming events",
+      "aucunEvenement": "No upcoming event."
+    },
+    "calendrier": {
+      "titre": "Calendar",
+      "nouveauBouton": "New event",
+      "nouveauTitre": "New event",
+      "modifierTitre": "Edit event",
+      "emptyDefault": "No upcoming event.",
+      "aVenir": "Upcoming",
+      "passes": "Past",
+      "titreChamp": "Title",
+      "debut": "Start",
+      "fin": "End (optional)",
+      "lieu": "Location",
+      "lieuPlaceholder": "Optional",
+      "description": "Description",
+      "enregistrer": "Save",
+      "enregistre": "Event saved.",
+      "confirmSuppression": "Delete this event?"
     },
     "taches": {
       "titre": "Tasks",
@@ -1407,7 +1427,8 @@
       "equipe": "Team",
       "association": "Association",
       "taches": "Tasks",
-      "finances": "Finances"
+      "finances": "Finances",
+      "calendrier": "Calendar"
     }
   }
 }

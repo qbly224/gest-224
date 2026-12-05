@@ -244,6 +244,7 @@ model Tenant {
   jobsEmail              JobEmail[]
   generationsPdf         GenerationPdf[]
   taches                 Tache[]
+  evenementsPersonnels   EvenementPersonnel[]
 
   @@map("tenants")
 }
@@ -762,6 +763,28 @@ model Cotisation {
 
 // Module 01 du compte "particulier" (gestion de vie personnelle) : une
 // tâche personnelle, indépendante des projets/chantiers côté entreprise.
+// Module 02 du compte "particulier" : un événement de calendrier
+// personnel, plus simple qu'une Reunion (pas de participants/compte-rendu
+// - ça n'a pas de sens pour un usage individuel).
+model EvenementPersonnel {
+  id          String    @id @default(uuid())
+
+  tenantId    String    @map("tenant_id")
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  titre       String
+  description String?
+  debut       DateTime
+  fin         DateTime?
+  lieu        String?
+
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("evenements_personnels")
+}
+
 model Tache {
   id          String        @id @default(uuid())
 

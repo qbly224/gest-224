@@ -33,6 +33,7 @@ import {
   Megaphone,
   Archive,
   ListChecks,
+  CalendarRange,
 } from "lucide-react";
 import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { signOut } from "@/lib/actions/auth";
@@ -94,6 +95,7 @@ const LIENS_ASSOCIATION: readonly {
 // /abonnement (cf. lib/plans.ts : limitesEffectives).
 const LIENS_PARTICULIER = [
   { href: "/tableau-de-bord", cle: "tableauDeBord", Icon: LayoutDashboard },
+  { href: "/calendrier", cle: "calendrier", Icon: CalendarRange },
   { href: "/taches", cle: "taches", Icon: ListChecks },
   { href: "/depenses", cle: "finances", Icon: Wallet },
 ] as const;

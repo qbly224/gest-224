@@ -489,7 +489,27 @@
       "finances": "Finances",
       "voirDepenses": "Voir mes dépenses",
       "prochainesEcheances": "Prochaines échéances",
-      "aucuneTache": "Aucune tâche avec échéance à venir."
+      "aucuneTache": "Aucune tâche avec échéance à venir.",
+      "prochainsEvenements": "Prochains événements",
+      "aucunEvenement": "Aucun événement à venir."
+    },
+    "calendrier": {
+      "titre": "Calendrier",
+      "nouveauBouton": "Nouvel événement",
+      "nouveauTitre": "Nouvel événement",
+      "modifierTitre": "Modifier l'événement",
+      "emptyDefault": "Aucun événement à venir.",
+      "aVenir": "À venir",
+      "passes": "Passés",
+      "titreChamp": "Titre",
+      "debut": "Début",
+      "fin": "Fin (optionnel)",
+      "lieu": "Lieu",
+      "lieuPlaceholder": "Optionnel",
+      "description": "Description",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Événement enregistré.",
+      "confirmSuppression": "Supprimer cet événement ?"
     },
     "taches": {
       "titre": "Tâches",
@@ -1407,7 +1427,8 @@
       "equipe": "Équipe",
       "association": "Association",
       "taches": "Tâches",
-      "finances": "Finances"
+      "finances": "Finances",
+      "calendrier": "Calendrier"
     }
   }
 }
