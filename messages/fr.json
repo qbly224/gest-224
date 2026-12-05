@@ -643,6 +643,27 @@
       "enregistre": "Objet enregistré.",
       "confirmSuppression": "Supprimer cet objet ?"
     },
+    "carriere": {
+      "titre": "Carrière et formation",
+      "nouveauBouton": "Ajouter une étape",
+      "nouveauTitre": "Ajouter une étape",
+      "modifierTitre": "Modifier l'étape",
+      "emptyDefault": "Aucune étape pour l'instant.",
+      "titreChamp": "Titre (poste ou formation)",
+      "type": "Type",
+      "typeEmploi": "Emploi",
+      "typeFormation": "Formation",
+      "typeCertification": "Certification",
+      "organisation": "Organisation",
+      "dateDebut": "Date de début",
+      "dateFin": "Date de fin",
+      "dateFinAide": "Laisser vide si en cours.",
+      "enCours": "en cours",
+      "description": "Description",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Étape enregistrée.",
+      "confirmSuppression": "Supprimer cette étape ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1567,7 +1588,8 @@
       "vehicules": "Véhicules",
       "logements": "Logement",
       "voyages": "Voyages",
-      "achats": "Achats"
+      "achats": "Achats",
+      "carriere": "Carrière"
     }
   }
 }

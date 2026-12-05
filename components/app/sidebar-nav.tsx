@@ -41,6 +41,7 @@ import {
   Home,
   Plane,
   ShoppingBag,
+  Briefcase,
 } from "lucide-react";
 import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { signOut } from "@/lib/actions/auth";
@@ -112,6 +113,7 @@ const LIENS_PARTICULIER = [
   { href: "/logements", cle: "logements", Icon: Home },
   { href: "/voyages", cle: "voyages", Icon: Plane },
   { href: "/achats", cle: "achats", Icon: ShoppingBag },
+  { href: "/carriere", cle: "carriere", Icon: Briefcase },
 ] as const;
 
 export function SidebarNav({

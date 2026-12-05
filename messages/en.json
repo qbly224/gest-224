@@ -643,6 +643,27 @@
       "enregistre": "Item saved.",
       "confirmSuppression": "Delete this item?"
     },
+    "carriere": {
+      "titre": "Career and education",
+      "nouveauBouton": "Add an entry",
+      "nouveauTitre": "Add an entry",
+      "modifierTitre": "Edit entry",
+      "emptyDefault": "No entries yet.",
+      "titreChamp": "Title (role or course)",
+      "type": "Type",
+      "typeEmploi": "Job",
+      "typeFormation": "Course",
+      "typeCertification": "Certification",
+      "organisation": "Organization",
+      "dateDebut": "Start date",
+      "dateFin": "End date",
+      "dateFinAide": "Leave blank if ongoing.",
+      "enCours": "ongoing",
+      "description": "Description",
+      "enregistrer": "Save",
+      "enregistre": "Entry saved.",
+      "confirmSuppression": "Delete this entry?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1567,7 +1588,8 @@
       "vehicules": "Vehicles",
       "logements": "Housing",
       "voyages": "Travel",
-      "achats": "Purchases"
+      "achats": "Purchases",
+      "carriere": "Career"
     }
   }
 }

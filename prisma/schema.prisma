@@ -252,6 +252,7 @@ model Tenant {
   logementsPersonnels    LogementPersonnel[]
   voyagesPersonnels      VoyagePersonnel[]
   objetsPersonnels       ObjetPersonnel[]
+  etapesParcours         EtapeParcours[]
 
   @@map("tenants")
 }
@@ -982,6 +983,35 @@ model ObjetPersonnel {
 
   @@index([tenantId])
   @@map("objets_personnels")
+}
+
+enum TypeEtapeParcours {
+  emploi
+  formation
+  certification
+}
+
+// Module 10 du compte "particulier" : fusionne carrière et formation
+// (cf. cahier des charges) en une seule timeline, le type distingue un
+// emploi d'une formation/certification.
+model EtapeParcours {
+  id             String            @id @default(uuid())
+
+  tenantId       String            @map("tenant_id")
+  tenant         Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  type           TypeEtapeParcours @default(emploi)
+  titre          String
+  organisation   String?
+  dateDebut      DateTime?         @map("date_debut")
+  dateFin        DateTime?         @map("date_fin")
+  description    String?
+
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("etapes_parcours")
 }
 
 model Tache {
