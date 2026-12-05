@@ -728,6 +728,28 @@
       "enregistre": "Appointment saved.",
       "confirmSuppression": "Delete this appointment?"
     },
+    "contacts": {
+      "titre": "Contacts",
+      "nouveauBouton": "New contact",
+      "nouveauTitre": "New contact",
+      "modifierTitre": "Edit contact",
+      "emptyDefault": "No contacts yet.",
+      "prenom": "First name",
+      "nom": "Last name",
+      "relation": "Relation",
+      "relationFamille": "Family",
+      "relationAmi": "Friend",
+      "relationCollegue": "Colleague",
+      "relationConnaissance": "Acquaintance",
+      "relationAutre": "Other",
+      "dateAnniversaire": "Birthday",
+      "email": "Email",
+      "telephone": "Phone",
+      "notes": "Notes",
+      "enregistrer": "Save",
+      "enregistre": "Contact saved.",
+      "confirmSuppression": "Delete this contact?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1656,7 +1678,8 @@
       "carriere": "Career",
       "sport": "Sport",
       "culture": "Culture",
-      "sante": "Health"
+      "sante": "Health",
+      "contacts": "Contacts"
     }
   }
 }

@@ -120,6 +120,7 @@ const LIENS_PARTICULIER = [
   { href: "/sport", cle: "sport", Icon: Dumbbell },
   { href: "/culture", cle: "culture", Icon: BookOpen },
   { href: "/sante", cle: "sante", Icon: HeartPulse },
+  { href: "/contacts", cle: "contacts", Icon: Users },
 ] as const;
 
 export function SidebarNav({

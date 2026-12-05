@@ -728,6 +728,28 @@
       "enregistre": "Rendez-vous enregistré.",
       "confirmSuppression": "Supprimer ce rendez-vous ?"
     },
+    "contacts": {
+      "titre": "Contacts",
+      "nouveauBouton": "Nouveau contact",
+      "nouveauTitre": "Nouveau contact",
+      "modifierTitre": "Modifier le contact",
+      "emptyDefault": "Aucun contact pour l'instant.",
+      "prenom": "Prénom",
+      "nom": "Nom",
+      "relation": "Relation",
+      "relationFamille": "Famille",
+      "relationAmi": "Ami",
+      "relationCollegue": "Collègue",
+      "relationConnaissance": "Connaissance",
+      "relationAutre": "Autre",
+      "dateAnniversaire": "Date d'anniversaire",
+      "email": "Email",
+      "telephone": "Téléphone",
+      "notes": "Notes",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Contact enregistré.",
+      "confirmSuppression": "Supprimer ce contact ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1656,7 +1678,8 @@
       "carriere": "Carrière",
       "sport": "Sport",
       "culture": "Culture",
-      "sante": "Santé"
+      "sante": "Santé",
+      "contacts": "Contacts"
     }
   }
 }

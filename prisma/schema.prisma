@@ -256,6 +256,7 @@ model Tenant {
   seancesSportives       SeanceSportive[]
   oeuvresCulturelles     OeuvreCulturelle[]
   rendezVousSante        RendezVousSante[]
+  contactsPersonnels     ContactPersonnel[]
 
   @@map("tenants")
 }
@@ -1100,6 +1101,38 @@ model RendezVousSante {
 
   @@index([tenantId])
   @@map("rendez_vous_sante")
+}
+
+enum RelationContact {
+  famille
+  ami
+  collegue
+  connaissance
+  autre
+}
+
+// Module 14 du compte "particulier" : carnet de contacts personnel,
+// distinct des Client (entreprise) et Membre (association) - pas de
+// lien commercial ou associatif, juste un répertoire de proches.
+model ContactPersonnel {
+  id               String           @id @default(uuid())
+
+  tenantId         String           @map("tenant_id")
+  tenant           Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  prenom           String
+  nom              String?
+  relation         RelationContact  @default(ami)
+  email            String?
+  telephone        String?
+  dateAnniversaire DateTime?        @map("date_anniversaire")
+  notes            String?
+
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("contacts_personnels")
 }
 
 model Tache {
