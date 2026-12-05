@@ -250,6 +250,7 @@ model Tenant {
   documentsPersonnels    DocumentPersonnel[]
   vehiculesPersonnels    VehiculePersonnel[]
   logementsPersonnels    LogementPersonnel[]
+  voyagesPersonnels      VoyagePersonnel[]
 
   @@map("tenants")
 }
@@ -921,6 +922,36 @@ model LogementPersonnel {
 
   @@index([tenantId])
   @@map("logements_personnels")
+}
+
+enum StatutVoyage {
+  projet
+  reserve
+  en_cours
+  termine
+}
+
+// Module 08 du compte "particulier" : fiche voyage (pas d'itinéraire
+// détaillé/réservations pour ce lot - cf. cahier des charges, réservé à
+// une évolution ultérieure si besoin).
+model VoyagePersonnel {
+  id          String       @id @default(uuid())
+
+  tenantId    String       @map("tenant_id")
+  tenant      Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  destination String
+  dateDebut   DateTime?    @map("date_debut")
+  dateFin     DateTime?    @map("date_fin")
+  budget      Decimal?     @db.Decimal(10, 2)
+  statut      StatutVoyage @default(projet)
+  notes       String?
+
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("voyages_personnels")
 }
 
 model Tache {

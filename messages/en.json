@@ -601,6 +601,26 @@
       "enregistre": "Home saved.",
       "confirmSuppression": "Delete this home?"
     },
+    "voyages": {
+      "titre": "Travel",
+      "nouveauBouton": "New trip",
+      "nouveauTitre": "New trip",
+      "modifierTitre": "Edit trip",
+      "emptyDefault": "No trips yet.",
+      "destination": "Destination",
+      "dateDebut": "Start date",
+      "dateFin": "End date",
+      "budget": "Budget",
+      "statut": "Status",
+      "statutProjet": "Planned",
+      "statutReserve": "Booked",
+      "statutEnCours": "Ongoing",
+      "statutTermine": "Done",
+      "notes": "Notes / travel journal",
+      "enregistrer": "Save",
+      "enregistre": "Trip saved.",
+      "confirmSuppression": "Delete this trip?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1523,7 +1543,8 @@
       "objectifs": "Goals",
       "mesDocuments": "My documents",
       "vehicules": "Vehicles",
-      "logements": "Housing"
+      "logements": "Housing",
+      "voyages": "Travel"
     }
   }
 }

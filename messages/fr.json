@@ -601,6 +601,26 @@
       "enregistre": "Logement enregistré.",
       "confirmSuppression": "Supprimer ce logement ?"
     },
+    "voyages": {
+      "titre": "Voyages",
+      "nouveauBouton": "Nouveau voyage",
+      "nouveauTitre": "Nouveau voyage",
+      "modifierTitre": "Modifier le voyage",
+      "emptyDefault": "Aucun voyage pour l'instant.",
+      "destination": "Destination",
+      "dateDebut": "Date de départ",
+      "dateFin": "Date de retour",
+      "budget": "Budget",
+      "statut": "Statut",
+      "statutProjet": "Projet",
+      "statutReserve": "Réservé",
+      "statutEnCours": "En cours",
+      "statutTermine": "Terminé",
+      "notes": "Notes / carnet de voyage",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Voyage enregistré.",
+      "confirmSuppression": "Supprimer ce voyage ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1523,7 +1543,8 @@
       "objectifs": "Objectifs",
       "mesDocuments": "Mes documents",
       "vehicules": "Véhicules",
-      "logements": "Logement"
+      "logements": "Logement",
+      "voyages": "Voyages"
     }
   }
 }
