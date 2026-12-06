@@ -263,6 +263,7 @@ model Tenant {
   rendezVousSante        RendezVousSante[]
   contactsPersonnels     ContactPersonnel[]
   suivisCycle            SuiviCycle[]
+  automatisationsPersonnelles AutomatisationPersonnelle[]
 
   @@map("tenants")
 }
@@ -1173,6 +1174,39 @@ model SuiviCycle {
 
   @@index([tenantId])
   @@map("suivis_cycle")
+}
+
+enum DeclencheurAutomatisation {
+  echeance_tache
+  echeance_objectif
+  assurance_vehicule
+  controle_technique_vehicule
+  depart_voyage
+}
+
+// Module Automatisations (compte "particulier") : règles SI/ALORS
+// simples, une seule action pour ce lot (email de rappel avant
+// échéance) - cf. lib/automatisations/executer.ts, exécuté
+// quotidiennement par un job planifié (cf. app/api/cron/automatisations).
+model AutomatisationPersonnelle {
+  id                String                   @id @default(uuid())
+
+  tenantId          String                   @map("tenant_id")
+  tenant            Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  nom               String
+  declencheur       DeclencheurAutomatisation
+  joursAvant        Int                      @default(1) @map("jours_avant")
+  actif             Boolean                  @default(true)
+  // Dernière date (jour civil) où cette règle a déjà envoyé son rappel -
+  // évite un doublon si le job tourne plusieurs fois le même jour.
+  derniereExecution DateTime?                @map("derniere_execution")
+
+  createdAt         DateTime                 @default(now()) @map("created_at")
+  updatedAt         DateTime                 @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("automatisations_personnelles")
 }
 
 model Tache {

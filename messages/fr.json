@@ -776,6 +776,29 @@
       "enregistre": "Contact enregistré.",
       "confirmSuppression": "Supprimer ce contact ?"
     },
+    "automatisations": {
+      "titre": "Automatisations",
+      "nouveauBouton": "Nouvelle automatisation",
+      "nouveauTitre": "Nouvelle automatisation",
+      "modifierTitre": "Modifier l'automatisation",
+      "emptyDefault": "Aucune automatisation pour l'instant.",
+      "nom": "Nom",
+      "declencheur": "Déclencheur",
+      "declencheurs": {
+        "echeance_tache": "Échéance d'une tâche",
+        "echeance_objectif": "Échéance d'un objectif",
+        "assurance_vehicule": "Échéance d'assurance véhicule",
+        "controle_technique_vehicule": "Échéance de contrôle technique",
+        "depart_voyage": "Départ en voyage"
+      },
+      "joursAvant": "Jours avant l'échéance",
+      "joursAvantCourt": "{nombre} jour(s) avant",
+      "explication": "Un email de rappel vous sera envoyé dès qu'un élément correspondant arrive à échéance dans ce délai.",
+      "basculerActif": "Activer ou désactiver",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Automatisation enregistrée.",
+      "confirmSuppression": "Supprimer cette automatisation ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1715,7 +1738,8 @@
       "sport": "Sport",
       "culture": "Culture",
       "sante": "Santé",
-      "contacts": "Contacts"
+      "contacts": "Contacts",
+      "automatisations": "Automatisations"
     }
   }
 }

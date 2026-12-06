@@ -45,6 +45,7 @@ import {
   Dumbbell,
   BookOpen,
   HeartPulse,
+  Zap,
 } from "lucide-react";
 import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { signOut } from "@/lib/actions/auth";
@@ -121,6 +122,7 @@ const LIENS_PARTICULIER = [
   { href: "/culture", cle: "culture", Icon: BookOpen },
   { href: "/sante", cle: "sante", Icon: HeartPulse },
   { href: "/contacts", cle: "contacts", Icon: Users },
+  { href: "/automatisations", cle: "automatisations", Icon: Zap },
 ] as const;
 
 export function SidebarNav({

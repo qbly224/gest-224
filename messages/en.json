@@ -776,6 +776,29 @@
       "enregistre": "Contact saved.",
       "confirmSuppression": "Delete this contact?"
     },
+    "automatisations": {
+      "titre": "Automations",
+      "nouveauBouton": "New automation",
+      "nouveauTitre": "New automation",
+      "modifierTitre": "Edit automation",
+      "emptyDefault": "No automations yet.",
+      "nom": "Name",
+      "declencheur": "Trigger",
+      "declencheurs": {
+        "echeance_tache": "Task due date",
+        "echeance_objectif": "Goal due date",
+        "assurance_vehicule": "Vehicle insurance due date",
+        "controle_technique_vehicule": "Vehicle inspection due date",
+        "depart_voyage": "Trip departure"
+      },
+      "joursAvant": "Days before due date",
+      "joursAvantCourt": "{nombre} day(s) before",
+      "explication": "A reminder email will be sent as soon as a matching item is due within this timeframe.",
+      "basculerActif": "Turn on or off",
+      "enregistrer": "Save",
+      "enregistre": "Automation saved.",
+      "confirmSuppression": "Delete this automation?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1715,7 +1738,8 @@
       "sport": "Sport",
       "culture": "Culture",
       "sante": "Health",
-      "contacts": "Contacts"
+      "contacts": "Contacts",
+      "automatisations": "Automations"
     }
   }
 }
