@@ -882,6 +882,24 @@
       "enregistre": "Vêtement enregistré.",
       "confirmSuppression": "Supprimer ce vêtement ?"
     },
+    "jardinage": {
+      "titre": "Jardinage",
+      "nouveauBouton": "Nouvelle plante",
+      "nouveauTitre": "Nouvelle plante",
+      "modifierTitre": "Modifier la plante",
+      "emptyDefault": "Aucune plante pour l'instant.",
+      "nomChamp": "Nom",
+      "espece": "Espèce",
+      "emplacement": "Emplacement",
+      "frequenceArrosage": "Fréquence d'arrosage (jours)",
+      "dernierArrosage": "Dernier arrosage",
+      "dernierArrosageCourt": "Arrosée le",
+      "derniereTaille": "Dernière taille",
+      "notes": "Notes",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Plante enregistrée.",
+      "confirmSuppression": "Supprimer cette plante ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1825,7 +1843,8 @@
       "automatisations": "Automatisations",
       "patrimoine": "Patrimoine",
       "succession": "Succession",
-      "gardeRobe": "Garde-robe"
+      "gardeRobe": "Garde-robe",
+      "jardinage": "Jardinage"
     }
   }
 }

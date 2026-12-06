@@ -268,6 +268,7 @@ model Tenant {
   biensSuccession        BienSuccession[]
   personnesConfianceSuccession PersonneConfianceSuccession[]
   vetementsPersonnels    VetementPersonnel[]
+  plantesPersonnelles    PlantePersonnelle[]
 
   @@map("tenants")
 }
@@ -1330,6 +1331,26 @@ model VetementPersonnel {
 
   @@index([tenantId])
   @@map("vetements_personnels")
+}
+
+model PlantePersonnelle {
+  id                     String    @id @default(uuid())
+  tenantId               String    @map("tenant_id")
+  tenant                 Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  nom                    String
+  espece                 String?
+  emplacement            String?
+  frequenceArrosageJours Int?      @map("frequence_arrosage_jours")
+  dernierArrosage        DateTime? @map("dernier_arrosage")
+  derniereTaille         DateTime? @map("derniere_taille")
+  notes                  String?
+
+  createdAt              DateTime  @default(now()) @map("created_at")
+  updatedAt               DateTime @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("plantes_personnelles")
 }
 
 model Tache {

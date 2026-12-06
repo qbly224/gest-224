@@ -882,6 +882,24 @@
       "enregistre": "Item saved.",
       "confirmSuppression": "Delete this item?"
     },
+    "jardinage": {
+      "titre": "Gardening",
+      "nouveauBouton": "New plant",
+      "nouveauTitre": "New plant",
+      "modifierTitre": "Edit plant",
+      "emptyDefault": "No plants yet.",
+      "nomChamp": "Name",
+      "espece": "Species",
+      "emplacement": "Location",
+      "frequenceArrosage": "Watering frequency (days)",
+      "dernierArrosage": "Last watered",
+      "dernierArrosageCourt": "Watered on",
+      "derniereTaille": "Last pruned",
+      "notes": "Notes",
+      "enregistrer": "Save",
+      "enregistre": "Plant saved.",
+      "confirmSuppression": "Delete this plant?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1825,7 +1843,8 @@
       "automatisations": "Automations",
       "patrimoine": "Assets",
       "succession": "Estate planning",
-      "gardeRobe": "Wardrobe"
+      "gardeRobe": "Wardrobe",
+      "jardinage": "Gardening"
     }
   }
 }
