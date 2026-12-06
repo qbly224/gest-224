@@ -403,6 +403,10 @@
       "champCode": "Code",
       "aide": "6-digit code, or a backup code in the XXXXX-XXXXX format.",
       "valider": "Verify"
+    },
+    "choixEspace": {
+      "titre": "Choose a workspace",
+      "sousTitre": "This email is linked to several workspaces. Choose the one you want to open."
     }
   },
   "plans": {

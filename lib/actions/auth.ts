@@ -2,7 +2,7 @@
 
 import { randomBytes, createHash } from "crypto";
 import { redirect } from "next/navigation";
-import { Prisma } from "@prisma/client";
+import { Prisma, type User } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { hashPassword, verifyPassword } from "@/lib/auth";
 import {
@@ -11,6 +11,9 @@ import {
   createPending2faSession,
   getPending2faSession,
   destroyPending2faSession,
+  createPendingEspaceSession,
+  getPendingEspaceSession,
+  destroyPendingEspaceSession,
 } from "@/lib/session";
 import {
   signUpSchema,
@@ -87,19 +90,35 @@ export async function signUp(
     data.plan = "gratuit";
   }
 
-  const [emailExists, siretExists] = await Promise.all([
-    prisma.user.findUnique({ where: { email: data.email } }),
+  const [utilisateursMemeEmail, siretExists] = await Promise.all([
+    prisma.user.findMany({ where: { email: data.email } }),
     data.siret ? prisma.tenant.findUnique({ where: { siret: data.siret } }) : null,
   ]);
 
-  if (emailExists) {
-    return { fieldErrors: { email: ["Cette adresse email est déjà utilisée."] } };
+  // Un email peut déjà être rattaché à un ou plusieurs autres espaces (cf.
+  // prisma/schema.prisma, User.email) : ce n'est un rejet que si le mot de
+  // passe fourni ne correspond à AUCUN d'entre eux - sinon on sait que c'est
+  // la même personne qui ajoute un nouvel espace à son identité existante,
+  // et on la rattache à celle-ci au lieu de la bloquer.
+  let identiteExistante: User | null = null;
+  if (utilisateursMemeEmail.length > 0) {
+    for (const candidat of utilisateursMemeEmail) {
+      if (await verifyPassword(data.password, candidat.passwordHash)) {
+        identiteExistante = candidat;
+        break;
+      }
+    }
+    if (!identiteExistante) {
+      return { fieldErrors: { email: ["Cette adresse email est déjà utilisée."] } };
+    }
   }
   if (siretExists) {
     return { fieldErrors: { siret: ["Ce SIRET est déjà enregistré."] } };
   }
 
-  const passwordHash = await hashPassword(data.password);
+  const passwordHash = identiteExistante
+    ? identiteExistante.passwordHash
+    : await hashPassword(data.password);
 
   let created;
   try {
@@ -138,6 +157,12 @@ export async function signUp(
           nom: data.nom,
           prenom: data.prenom,
           role: "owner",
+          // Un nouvel espace pour une identité déjà protégée par la double
+          // authentification hérite de cette protection : sans ça, ajouter
+          // un espace deviendrait un moyen d'y accéder sans second facteur.
+          totpEnabled: identiteExistante?.totpEnabled ?? false,
+          totpSecret: identiteExistante?.totpSecret ?? null,
+          totpBackupCodes: identiteExistante?.totpBackupCodes ?? [],
         },
       });
 
@@ -194,6 +219,19 @@ export async function signUp(
       return { error: "Cette entreprise ou cette adresse email existe déjà." };
     }
     throw err;
+  }
+
+  if (created.user.totpEnabled) {
+    // Le nouvel espace hérite de la double authentification de l'identité
+    // existante (cf. plus haut) : impossible d'ouvrir une session complète
+    // tant que le second facteur n'a pas été revérifié, même juste après
+    // avoir prouvé le mot de passe - sinon ajouter un espace deviendrait un
+    // moyen de contourner la 2FA déjà active par ailleurs. Le passage au
+    // paiement Stripe (plus bas) n'a alors pas lieu immédiatement : la
+    // personne pourra passer au plan payant depuis /abonnement une fois
+    // connectée, comme en cas d'échec de configuration du paiement.
+    await createPending2faSession(created.user.id);
+    redirect("/connexion/verification");
   }
 
   await createSession({
@@ -253,21 +291,47 @@ export async function signIn(
     return { error: "Trop de tentatives. Réessayez dans quelques minutes." };
   }
 
-  const user = await prisma.user.findUnique({ where: { email } });
+  const candidats = await prisma.user.findMany({ where: { email } });
 
   // Même en l'absence de compte, on effectue une comparaison bcrypt (contre
   // un hash factice) pour que le temps de réponse ne permette pas de
   // distinguer un email inconnu d'un email existant.
-  if (!user || !user.actif) {
+  if (candidats.length === 0) {
     await verifyPassword(password, HASH_FACTICE);
     return { error: "Email ou mot de passe incorrect." };
   }
 
-  const validPassword = await verifyPassword(password, user.passwordHash);
-  if (!validPassword) {
+  // Un même email peut être rattaché à plusieurs espaces (cf.
+  // prisma/schema.prisma, User.email) : on vérifie le mot de passe sur
+  // chaque candidat actif, sans présumer qu'il n'y en a qu'un seul.
+  const correspondants: User[] = [];
+  for (const candidat of candidats) {
+    if (candidat.actif && (await verifyPassword(password, candidat.passwordHash))) {
+      correspondants.push(candidat);
+    }
+  }
+
+  if (correspondants.length === 0) {
     return { error: "Email ou mot de passe incorrect." };
   }
 
+  if (correspondants.length === 1) {
+    return finaliserConnexionUtilisateur(correspondants[0]);
+  }
+
+  // Plusieurs espaces partagent cette identité : impossible de savoir lequel
+  // ouvrir sans le demander - page dédiée avant toute session ou TOTP.
+  await createPendingEspaceSession(correspondants.map((u) => u.id));
+  redirect("/connexion/espace");
+}
+
+/**
+ * Dernière étape commune à signIn() (un seul espace trouvé) et à
+ * choisirEspaceConnexion() (après choix explicite parmi plusieurs) :
+ * bascule vers la vérification TOTP si elle est active pour cet espace,
+ * sinon ouvre directement la session complète.
+ */
+async function finaliserConnexionUtilisateur(user: User): Promise<never> {
   if (user.totpEnabled) {
     // Le mot de passe est correct mais la session complète n'est pas encore
     // ouverte : un second facteur est requis avant tout accès.
@@ -287,6 +351,27 @@ export async function signIn(
   });
 
   redirect("/tableau-de-bord");
+}
+
+/**
+ * Appelée depuis /connexion/espace une fois le mot de passe déjà vérifié
+ * par signIn() (cf. createPendingEspaceSession) : l'utilisateur choisit
+ * parmi les espaces candidats listés dans le jeton temporaire, jamais un
+ * identifiant arbitraire.
+ */
+export async function choisirEspaceConnexion(userId: string): Promise<void> {
+  const pending = await getPendingEspaceSession();
+  if (!pending || !pending.userIds.includes(userId)) {
+    redirect("/connexion");
+  }
+
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user || !user.actif) {
+    redirect("/connexion");
+  }
+
+  await destroyPendingEspaceSession();
+  await finaliserConnexionUtilisateur(user);
 }
 
 export async function signOut(): Promise<void> {
@@ -396,8 +481,12 @@ export async function demanderReinitialisation(
     return succesGenerique;
   }
 
-  const user = await prisma.user.findUnique({ where: { email } });
-  if (!user || !user.actif) {
+  // Un même email peut être rattaché à plusieurs espaces : n'importe lequel
+  // d'entre eux sert d'ancre pour le lien de réinitialisation, puisque
+  // reinitialiserMotDePasse() ci-dessous propage le nouveau mot de passe à
+  // tous les espaces partageant cet email, pas seulement à celui-ci.
+  const user = await prisma.user.findFirst({ where: { email, actif: true } });
+  if (!user) {
     return succesGenerique;
   }
 
@@ -461,12 +550,22 @@ export async function reinitialiserMotDePasse(
     return { error: "Ce lien de réinitialisation est invalide ou a expiré." };
   }
 
+  const ancre = await prisma.user.findUnique({
+    where: { id: reset.userId },
+    select: { email: true },
+  });
+
   const passwordHash = await hashPassword(password);
   const maintenant = new Date();
 
   await prisma.$transaction([
-    prisma.user.update({
-      where: { id: reset.userId },
+    // Propage le nouveau mot de passe à tous les espaces partageant cet
+    // email (pas seulement celui à l'origine de la demande) : sans ça,
+    // l'identité se retrouverait avec un mot de passe différent par
+    // espace, ce qui romprait l'hypothèse "un email, un mot de passe"
+    // posée par signIn()/signUp() (cf. plus haut).
+    prisma.user.updateMany({
+      where: ancre ? { email: ancre.email } : { id: reset.userId },
       data: { passwordHash, passwordChangedAt: maintenant },
     }),
     prisma.resetMotDePasse.update({

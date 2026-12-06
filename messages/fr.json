@@ -403,6 +403,10 @@
       "champCode": "Code",
       "aide": "Code à 6 chiffres, ou un code de secours au format XXXXX-XXXXX.",
       "valider": "Valider"
+    },
+    "choixEspace": {
+      "titre": "Choisir un espace",
+      "sousTitre": "Cet email est rattaché à plusieurs espaces. Choisissez celui que vous souhaitez ouvrir."
     }
   },
   "plans": {

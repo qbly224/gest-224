@@ -62,8 +62,13 @@ export async function inviterMembreEquipe(
     return { fieldErrors: { role: ["Rôle invalide pour ce type de compte."] } };
   }
 
-  const emailExistant = await prisma.user.findUnique({ where: { email: data.email } });
-  if (emailExistant) {
+  // Un même email peut déjà exister sur un AUTRE espace (cf.
+  // prisma/schema.prisma, User.email) : seule une double invitation au sein
+  // de ce même tenant est à rejeter ici.
+  const emailExistantDansCeTenant = await prisma.user.findFirst({
+    where: { tenantId: session.tenantId, email: data.email },
+  });
+  if (emailExistantDansCeTenant) {
     return { fieldErrors: { email: ["Cette adresse email est déjà utilisée."] } };
   }
 

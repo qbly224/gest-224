@@ -279,7 +279,13 @@ model User {
   tenantId      String          @map("tenant_id")
   tenant        Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  email         String          @unique
+  // Volontairement non unique globalement (cf. lib/actions/auth.ts) : un
+  // même email peut être rattaché à plusieurs espaces (une ligne par
+  // espace), pour permettre à une identité d'accéder à un compte
+  // Entreprise ET Particulier par exemple. L'unicité d'une identité au
+  // fil du temps repose sur le mot de passe (identique sur toutes les
+  // lignes, propagé par reinitialiserMotDePasse), pas sur l'email seul.
+  email         String          @map("email")
   passwordHash  String          @map("password_hash")
   nom           String
   prenom        String
@@ -312,6 +318,7 @@ model User {
   auditLogs      AuditLog[]
 
   @@index([tenantId])
+  @@index([email])
   @@map("users")
 }
 

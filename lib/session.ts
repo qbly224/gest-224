@@ -165,3 +165,54 @@ export async function destroyPending2faSession() {
   const cookieStore = await cookies();
   cookieStore.delete(COOKIE_2FA_PENDING);
 }
+
+const COOKIE_ESPACE_PENDING = "gest224_espace_pending";
+const DUREE_ESPACE_PENDING_SECONDES = 5 * 60; // 5 minutes
+
+/**
+ * Posé par signIn() quand un même email/mot de passe correspond à plusieurs
+ * espaces (plusieurs lignes User) : liste les comptes candidats, le temps
+ * que l'utilisateur choisisse lequel ouvrir sur /connexion/espace, avant
+ * toute session complète ou vérification TOTP.
+ */
+export async function createPendingEspaceSession(userIds: string[]) {
+  const token = await new SignJWT({ userIds, type: "espace_pending" })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime(`${DUREE_ESPACE_PENDING_SECONDES}s`)
+    .sign(getSecretKey());
+
+  const cookieStore = await cookies();
+  cookieStore.set(COOKIE_ESPACE_PENDING, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: DUREE_ESPACE_PENDING_SECONDES,
+  });
+}
+
+export async function getPendingEspaceSession(): Promise<{ userIds: string[] } | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(COOKIE_ESPACE_PENDING)?.value;
+  if (!token) return null;
+
+  try {
+    const { payload } = await jwtVerify(token, getSecretKey());
+    if (
+      payload.type !== "espace_pending" ||
+      !Array.isArray(payload.userIds) ||
+      !payload.userIds.every((id) => typeof id === "string")
+    ) {
+      return null;
+    }
+    return { userIds: payload.userIds as string[] };
+  } catch {
+    return null;
+  }
+}
+
+export async function destroyPendingEspaceSession() {
+  const cookieStore = await cookies();
+  cookieStore.delete(COOKIE_ESPACE_PENDING);
+}
