@@ -131,6 +131,7 @@ const LIENS_PARTICULIER = [
   { href: "/succession", cle: "succession", Icon: ScrollText },
   { href: "/garde-robe", cle: "gardeRobe", Icon: Shirt },
   { href: "/jardinage", cle: "jardinage", Icon: Sprout },
+  { href: "/entreprise", cle: "monEspace", Icon: Building2 },
 ] as const;
 
 export function SidebarNav({

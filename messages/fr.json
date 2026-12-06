@@ -27,12 +27,33 @@
       "villeParis": "Logiciel de facturation Paris"
     },
     "accueil": {
-      "titre": "La plateforme de facturation électronique",
-      "titreSuite": "et de gestion d'association, tout-en-un.",
-      "description": "UniGest gère toute votre chaîne documentaire avec une facturation électronique conforme (format Factur-X) pour les entreprises, ou toute la gestion de votre association - membres, cotisations, réunions, finances - pour les associations loi 1901. Un seul compte, choisi selon votre activité à l'inscription.",
+      "titre": "Toute votre vie,",
+      "titreSuite": "mieux organisée.",
+      "description": "UniGest réunit en un seul compte votre vie personnelle, votre entreprise et votre association : organisation du quotidien et finances personnelles gratuites et illimitées, facturation électronique conforme (format Factur-X) pour les entreprises, gestion complète des membres, cotisations et finances pour les associations loi 1901.",
       "creerCompteGratuit": "Créer mon compte gratuitement",
       "voirTarifs": "Voir les tarifs",
       "aucuneCarteBancaire": "Aucune carte bancaire requise pour le plan gratuit.",
+      "personnelTitre": "UniGest pour votre vie personnelle",
+      "personnelDescription": "Un espace personnel gratuit et illimité, pour tout centraliser sans jamais rien partager par défaut.",
+      "personnelFonctionnalites": {
+        "organisation": {
+          "titre": "Organisation du quotidien",
+          "description": "Calendrier, tâches, objectifs et automatisations pour ne plus rien oublier."
+        },
+        "finances": {
+          "titre": "Finances personnelles",
+          "description": "Dépenses, budgets, abonnements et patrimoine, suivis au même endroit."
+        },
+        "famille": {
+          "titre": "Famille et maison",
+          "description": "Logement, véhicules, documents et vie de famille, centralisés en un seul espace."
+        },
+        "sante": {
+          "titre": "Santé et bien-être",
+          "description": "Santé, sport, culture, voyages... Les informations les plus sensibles restent chiffrées et ne sont jamais partagées sans votre accord."
+        }
+      },
+      "personnelNote": "Toujours gratuit, sans carte bancaire, pour un usage personnel illimité.",
       "fonctionnalitesTitre": "UniGest pour les entreprises",
       "fonctionnalites": {
         "devisFactures": {
@@ -68,7 +89,7 @@
       "ctaDescription": "Créez votre compte en moins de deux minutes.",
       "creerCompte": "Créer mon compte",
       "statDocuments": "Documents générés sur la plateforme",
-      "metaDescription": "UniGest : plateforme de facturation électronique (Factur-X) et de gestion d'association (membres, cotisations, réunions). Essai gratuit, sans carte bancaire.",
+      "metaDescription": "UniGest : un espace personnel gratuit et illimité, une facturation électronique conforme (Factur-X) pour les entreprises, et une gestion complète pour les associations (membres, cotisations, réunions). Essai gratuit, sans carte bancaire.",
       "associationTitre": "UniGest pour la gestion d'association",
       "associationDescription": "Une association loi 1901 choisit ce même compte à l'inscription : membres, cotisations, réunions, finances et communication, réunis dans un seul outil.",
       "associationFonctionnalites": {
@@ -92,11 +113,18 @@
       "essaiGratuitBadge": "1 mois gratuit",
       "associationNotePart1": "Vous gérez une association ? Un plan unique à 19 €/mois, 1 mois d'essai gratuit — ",
       "associationNoteLien": "voir le détail",
-      "associationNotePart2": "."
+      "associationNotePart2": ".",
+      "personnelNotePart1": "Pour un usage personnel, UniGest est toujours gratuit et illimité — ",
+      "personnelNoteLien": "créer mon espace personnel",
+      "personnelNotePart2": "."
     },
     "aPropos": {
       "titre": "Pourquoi UniGest",
-      "p1": "La gestion d'une petite entreprise ou d'une association - devis, factures, cotisations, comptabilité de base - repose encore souvent sur des tableurs bricolés ou des outils pensés pour de grandes structures, trop lourds pour un auto-entrepreneur, une TPE ou une petite association. UniGest part de ce constat.",
+      "p1": "Organiser sa vie personnelle, gérer une petite entreprise ou faire vivre une association - devis, factures, cotisations, finances, tâches, documents - repose encore souvent sur des tableurs bricolés, des applications éparpillées ou des outils pensés pour de grandes structures, trop lourds pour un particulier, un auto-entrepreneur ou une petite association. UniGest part de ce constat : un seul compte, un espace adapté à chaque activité.",
+      "sousTitrePersonnel": "Et pour votre vie personnelle ?",
+      "pPersonnel1": "UniGest Personnel est un espace gratuit et illimité pour centraliser le quotidien : calendrier, tâches et objectifs, finances personnelles, logement, véhicules, patrimoine, documents administratifs, et bien plus - chacun active les modules dont il a besoin, sans jamais être obligé de tout utiliser.",
+      "pPersonnel2": "Les informations les plus sensibles, comme la santé, bénéficient d'un traitement à part : activation volontaire, chiffrement applicatif dédié, et aucun partage par défaut avec qui que ce soit, y compris les autres membres d'un foyer.",
+      "sousTitreEntreprise": "Et pour les entreprises ?",
       "p2": "Pour les entreprises, nous construisons une plateforme qui prend en charge la chaîne documentaire complète - du devis à la facture, en passant par le bon de commande, le bon de livraison, la facture d'acompte et l'avoir - dans le respect des règles françaises et européennes de facturation : numérotation séquentielle sans trou, mentions légales obligatoires, gestion de la franchise en base de TVA (art. 293 B du CGI), pénalités de retard.",
       "p3": "À cela s'ajoute une comptabilité simplifiée : les recettes se génèrent automatiquement lorsqu'une facture est marquée payée, les dépenses se saisissent en quelques clics, et un tableau de bord donne une vue claire du solde et de l'activité mensuelle - sans transformer l'utilisateur en comptable.",
       "sousTitreAssociation": "Et pour les associations ?",
@@ -112,8 +140,9 @@
       "parMois": "/ mois",
       "choisir": "Choisir {plan}",
       "changementLibre": "Vous pourrez changer de plan à tout moment depuis votre espace.",
-      "metaDescription": "Découvrez les tarifs de UniGest : trois plans pour les entreprises et un plan unique illimité pour les associations, avec un mois d'essai gratuit.",
+      "metaDescription": "Découvrez les tarifs de UniGest : un espace personnel gratuit et illimité, trois plans pour les entreprises et un plan unique illimité pour les associations, avec un mois d'essai gratuit.",
       "essaiGratuitBadge": "1 mois gratuit",
+      "toujoursGratuitBadge": "Toujours gratuit",
       "planLabelAssociation": "Association"
     },
     "legal": {
@@ -125,9 +154,9 @@
       "titre": "Conditions générales d'utilisation",
       "intro": "Les présentes conditions générales d'utilisation (« CGU ») régissent l'accès et l'utilisation de la plateforme UniGest (le « Service »), accessible notamment à l'adresse gest-224.onrender.com. En créant un compte, vous acceptez sans réserve les présentes CGU.",
       "s1Titre": "1. Objet du Service",
-      "s1Corps": "UniGest est un logiciel de gestion en ligne (SaaS) qui permet à une entreprise ou à une association (l'« Utilisateur ») de gérer son activité depuis un compte adapté à son type de structure : pour une entreprise, création et gestion de devis, bons de commande, bons de livraison, factures, factures d'acompte et avoirs, ainsi qu'un suivi comptable simplifié (recettes et dépenses) ; pour une association, gestion des membres, suivi des cotisations, organisation des réunions, dons et subventions, budget prévisionnel et rapport financier.",
+      "s1Corps": "UniGest est un logiciel de gestion en ligne (SaaS) qui permet à une entreprise, à une association ou à un particulier (l'« Utilisateur ») de gérer son activité ou sa vie personnelle depuis un espace adapté à son type de compte : pour une entreprise, création et gestion de devis, bons de commande, bons de livraison, factures, factures d'acompte et avoirs, ainsi qu'un suivi comptable simplifié (recettes et dépenses) ; pour une association, gestion des membres, suivi des cotisations, organisation des réunions, dons et subventions, budget prévisionnel et rapport financier ; pour un particulier, organisation du quotidien, finances personnelles, documents, et modules complémentaires activables selon les besoins (dont certains, comme le suivi de santé, sont optionnels et facultatifs).",
       "s2Titre": "2. Création de compte",
-      "s2Corps": "L'accès au Service nécessite la création d'un compte, associé à une entreprise (identifiée notamment par son SIRET) ou à une association (identifiée par son numéro RNA le cas échéant), et à un utilisateur titulaire. Les informations fournies lors de l'inscription doivent être exactes et tenues à jour. L'Utilisateur est responsable de la confidentialité de ses identifiants et de toute activité effectuée depuis son compte.",
+      "s2Corps": "L'accès au Service nécessite la création d'un compte, associé à une entreprise (identifiée notamment par son SIRET), à une association (identifiée par son numéro RNA le cas échéant), ou à un espace personnel (sans identifiant professionnel requis), et à un utilisateur titulaire. Les informations fournies lors de l'inscription doivent être exactes et tenues à jour. L'Utilisateur est responsable de la confidentialité de ses identifiants et de toute activité effectuée depuis son compte. Un même utilisateur peut, avec un seul identifiant, accéder à plusieurs espaces (par exemple un espace personnel et un espace entreprise).",
       "s3Titre": "3. Utilisation conforme",
       "s3Corps": "L'Utilisateur s'engage à utiliser le Service conformément à sa destination et à la réglementation applicable, notamment en matière de facturation commerciale. Il s'interdit notamment : toute utilisation frauduleuse (fausses factures, usurpation d'identité), toute tentative d'accès non autorisé aux données d'une autre entreprise, et toute exploitation du Service à des fins illicites.",
       "s4Titre": "4. Responsabilité de l'Utilisateur sur les documents émis",
@@ -135,7 +164,7 @@
       "s5Titre": "5. Disponibilité et évolution du Service",
       "s5Corps": "UniGest met en œuvre les moyens raisonnables pour assurer la disponibilité du Service, sans garantie d'absence d'interruption. Des opérations de maintenance peuvent entraîner des indisponibilités temporaires. Le Service peut évoluer (nouvelles fonctionnalités, modification de fonctionnalités existantes) ; les évolutions substantielles sont annoncées dans la mesure du possible.",
       "s6Titre": "6. Suspension et résiliation",
-      "s6Corps": "UniGest peut suspendre l'accès à un compte en cas de manquement aux présentes CGU, de défaut de paiement pour un plan payant, ou d'activité suspecte. L'Utilisateur peut à tout moment supprimer définitivement son compte et l'ensemble de ses données depuis la page « Entreprise » de son espace.",
+      "s6Corps": "UniGest peut suspendre l'accès à un compte en cas de manquement aux présentes CGU, de défaut de paiement pour un plan payant, ou d'activité suspecte. L'Utilisateur peut à tout moment supprimer définitivement son compte et l'ensemble de ses données depuis les paramètres de son espace.",
       "s7Titre": "7. Limitation de responsabilité",
       "s7Corps": "Dans les limites permises par la loi, la responsabilité de UniGest ne saurait être engagée pour tout dommage indirect résultant de l'utilisation du Service, ni pour les conséquences d'une erreur de saisie de l'Utilisateur.",
       "s8Titre": "8. Modification des CGU",
@@ -149,7 +178,7 @@
       "introLien": "conditions générales d'utilisation",
       "introPart2": ".",
       "s1Titre": "1. Nature professionnelle du contrat",
-      "s1Corps": "L'inscription à UniGest requiert l'identification d'une entreprise (raison sociale, SIRET) ou d'une association (raison sociale, numéro RNA le cas échéant). L'abonnement est donc souscrit par une personne morale agissant dans le cadre de son activité professionnelle ou associative, et non par un consommateur au sens du Code de la consommation. Le droit de rétractation de 14 jours prévu aux articles L221-18 et suivants du Code de la consommation, réservé aux contrats conclus avec des consommateurs, ne s'applique donc pas.",
+      "s1Corps": "L'inscription à UniGest requiert l'identification d'une entreprise (raison sociale, SIRET) ou d'une association (raison sociale, numéro RNA le cas échéant). L'abonnement est donc souscrit par une personne morale agissant dans le cadre de son activité professionnelle ou associative, et non par un consommateur au sens du Code de la consommation. Le droit de rétractation de 14 jours prévu aux articles L221-18 et suivants du Code de la consommation, réservé aux contrats conclus avec des consommateurs, ne s'applique donc pas. Un espace personnel (compte Particulier) étant toujours gratuit, les présentes CGV ne lui sont pas applicables : aucun abonnement payant n'y est jamais proposé.",
       "s2Titre": "2. Plans et tarifs",
       "s2Part1": "Les plans disponibles (Gratuit, Starter, Pro) et leurs tarifs sont présentés sur la page ",
       "s2Lien": "Tarifs",
@@ -179,15 +208,18 @@
       "s2Item2Gras": "Données d'entreprise ou d'association",
       "s2Item2Reste": " : raison sociale, SIRET ou numéro RNA, adresse, régime de TVA le cas échéant, coordonnées bancaires (IBAN/BIC) si renseignées, logo.",
       "s2Item3Gras": "Données saisies par l'Utilisateur",
-      "s2Item3Reste": " : informations sur les clients d'une entreprise ou les membres d'une association (nom, adresse, email, téléphone, SIRET le cas échéant), et sur les documents ou activités associées (factures, cotisations, dons).",
-      "s2Item4Gras": "Données techniques",
-      "s2Item4Reste": " : adresse IP (utilisée uniquement pour la limitation de tentatives de connexion), et journaux techniques nécessaires au fonctionnement et à la sécurité du Service.",
+      "s2Item3Reste": " : informations sur les clients d'une entreprise ou les membres d'une association (nom, adresse, email, téléphone, SIRET le cas échéant) et sur les documents ou activités associées (factures, cotisations, dons) ; ou, pour un espace personnel, les informations de vie quotidienne que l'utilisateur choisit d'y enregistrer (tâches, calendrier, finances, documents, contacts, logement, véhicules, patrimoine, etc.), modules activés librement et individuellement.",
+      "s2Item4Gras": "Données de santé (uniquement si activées par l'utilisateur)",
+      "s2Item4Reste": " : au sein d'un espace personnel, les modules Santé et Santé féminine sont désactivés par défaut et ne créent ni n'affichent la moindre donnée tant que l'utilisateur ne les a pas explicitement activés. Une fois activées, les informations saisies (rendez-vous, suivi de cycle, symptômes, humeur, notes) constituent une catégorie particulière de données au sens de l'article 9 du RGPD : elles sont chiffrées de façon applicative avant stockage (en plus du chiffrement au repos de la base de données), ne sont jamais partagées automatiquement avec quiconque - y compris d'autres membres d'un même foyer - et peuvent être désactivées à tout moment sans perdre l'historique déjà enregistré.",
+      "s2Item5Gras": "Données techniques",
+      "s2Item5Reste": " : adresse IP (utilisée uniquement pour la limitation de tentatives de connexion), et journaux techniques nécessaires au fonctionnement et à la sécurité du Service.",
       "s2Corps": "UniGest n'installe aucun cookie publicitaire ou de suivi. Seul un cookie de session strictement nécessaire à l'authentification est utilisé.",
       "s3Titre": "3. Finalités et base légale",
       "s3Item1": "Fourniture du Service (exécution du contrat) ;",
       "s3Item2": "Émission de documents commerciaux conformes à la réglementation française (obligation légale) ;",
       "s3Item3": "Sécurité du Service et prévention de la fraude (intérêt légitime) ;",
-      "s3Item4": "Facturation de l'abonnement pour les plans payants (exécution du contrat).",
+      "s3Item4": "Facturation de l'abonnement pour les plans payants (exécution du contrat) ;",
+      "s3Item5": "Traitement des données de santé d'un espace personnel, uniquement sur consentement explicite et révocable de l'utilisateur, donné en activant volontairement le module concerné (article 9§2(a) du RGPD).",
       "s4Titre": "4. Durée de conservation",
       "s4Corps": "Les données de compte sont conservées tant que le compte est actif. Les documents commerciaux (devis, factures, avoirs) sont conservés conformément aux obligations légales de conservation des pièces comptables et commerciales en droit français (en principe 10 ans à compter de la clôture de l'exercice, article L123-22 du Code de commerce), même après suppression du compte si la loi l'impose.",
       "s5Titre": "5. Destinataires et sous-traitants",
@@ -198,7 +230,7 @@
       "s5Item4": "Envoi d'emails transactionnels (réinitialisation de mot de passe) : Resend, lorsque configuré.",
       "s5Corps": "Aucune donnée n'est vendue à des tiers ni utilisée à des fins publicitaires.",
       "s6Titre": "6. Vos droits",
-      "s6Part1": "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition sur vos données. Le droit de rectification et l'accès à vos données s'exercent directement depuis votre espace (pages Entreprise, Clients). Le droit à l'effacement peut être exercé immédiatement et sans démarche depuis la « zone dangereuse » de la page Entreprise, qui supprime définitivement votre compte et l'ensemble de vos données (sous réserve des obligations légales de conservation mentionnées à la section 4). Pour toute autre demande, contactez-nous à l'adresse indiquée dans les ",
+      "s6Part1": "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition sur vos données. Le droit de rectification et l'accès à vos données s'exercent directement depuis votre espace (paramètres du compte, fiches clients ou membres). Le droit à l'effacement peut être exercé immédiatement et sans démarche depuis la « zone dangereuse » des paramètres de votre compte, qui supprime définitivement votre compte et l'ensemble de vos données (sous réserve des obligations légales de conservation mentionnées à la section 4). Pour un espace personnel, la désactivation d'un module sensible (comme la Santé féminine) depuis ses paramètres n'efface pas les données déjà enregistrées : leur suppression se fait via l'effacement du compte, ou au cas par cas en supprimant chaque élément concerné. Pour toute autre demande, contactez-nous à l'adresse indiquée dans les ",
       "s6Lien": "mentions légales",
       "s6Part2": ".",
       "s6Corps2": "Vous disposez également du droit d'introduire une réclamation auprès de la Commission nationale de l'informatique et des libertés (CNIL), www.cnil.fr.",
@@ -445,6 +477,15 @@
         "Réunions, présences et comptes-rendus",
         "Dons, budget et rapport financier",
         "Équipe multi-rôles et communication"
+      ]
+    },
+    "particulier": {
+      "label": "Particulier",
+      "fonctionnalites": [
+        "Tous les modules, sans limite",
+        "Organisation, finances, famille, santé...",
+        "Chiffrement renforcé des données sensibles",
+        "Toujours gratuit, aucune carte bancaire"
       ]
     }
   },
@@ -1505,9 +1546,17 @@
     "entreprise": {
       "titre": "Fiche entreprise",
       "description": "Ces informations apparaissent sur tous vos documents commerciaux.",
+      "titreAssociation": "Fiche association",
+      "descriptionAssociation": "Ces informations apparaissent sur vos documents (reçus, rapports, courriers).",
+      "titreParticulier": "Mon espace",
+      "descriptionParticulier": "Nom de votre espace personnel, sécurité du compte et suppression définitive.",
+      "nomEspacePersonnel": "Nom de votre espace",
       "zoneDangereuse": "Zone dangereuse",
       "zoneDangereuseDescription": "Supprime définitivement votre entreprise et toutes ses données (clients, catalogue, documents, comptabilité). Cette action est irréversible.",
+      "zoneDangereuseDescriptionAssociation": "Supprime définitivement votre association et toutes ses données (membres, cotisations, événements, documents). Cette action est irréversible.",
+      "zoneDangereuseDescriptionParticulier": "Supprime définitivement votre espace personnel et toutes ses données (tâches, finances, documents, et tous les modules activés). Cette action est irréversible.",
       "enregistre": "Fiche entreprise enregistrée.",
+      "enregistreEspace": "Espace enregistré.",
       "sectionIdentite": "Identité",
       "raisonSociale": "Raison sociale",
       "raisonSocialeAssociation": "Nom de l'association",
@@ -1543,6 +1592,8 @@
       "mentionsLegalesPlaceholder": "Assurance RC pro, agrément, etc.",
       "enregistrer": "Enregistrer",
       "suppressionConfirmLabel": "Je comprends que cette action est définitive et supprimera immédiatement toute l'entreprise : clients, catalogue, devis, factures, comptabilité - sans possibilité de récupération.",
+      "suppressionConfirmLabelAssociation": "Je comprends que cette action est définitive et supprimera immédiatement toute l'association : membres, cotisations, événements, documents - sans possibilité de récupération.",
+      "suppressionConfirmLabelParticulier": "Je comprends que cette action est définitive et supprimera immédiatement tout mon espace personnel : tâches, finances, documents, et tous les modules activés - sans possibilité de récupération.",
       "suppressionMotDePasse": "Confirmer avec votre mot de passe",
       "suppressionBouton": "Supprimer définitivement mon compte",
       "relancesTitre": "Relances automatiques",
@@ -1848,7 +1899,8 @@
       "patrimoine": "Patrimoine",
       "succession": "Succession",
       "gardeRobe": "Garde-robe",
-      "jardinage": "Jardinage"
+      "jardinage": "Jardinage",
+      "monEspace": "Mon espace"
     }
   }
 }

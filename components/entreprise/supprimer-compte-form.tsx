@@ -5,11 +5,19 @@ import { useTranslations } from "next-intl";
 import { supprimerCompte } from "@/lib/actions/compte";
 import { initialActionState } from "@/lib/actions/types";
 import { inputClass, labelClass } from "@/lib/ui";
+import type { TypeCompte } from "@prisma/client";
 
-export function SupprimerCompteForm() {
+export function SupprimerCompteForm({ typeCompte }: { typeCompte: TypeCompte }) {
   const t = useTranslations("app.entreprise");
   const [state, formAction] = useActionState(supprimerCompte, initialActionState);
   const [confirme, setConfirme] = useState(false);
+
+  const confirmLabel =
+    typeCompte === "particulier"
+      ? t("suppressionConfirmLabelParticulier")
+      : typeCompte === "association"
+        ? t("suppressionConfirmLabelAssociation")
+        : t("suppressionConfirmLabel");
 
   return (
     <form action={formAction} className="mt-4 max-w-sm space-y-3">
@@ -25,7 +33,7 @@ export function SupprimerCompteForm() {
           onChange={(e) => setConfirme(e.target.checked)}
           className="mt-0.5"
         />
-        {t("suppressionConfirmLabel")}
+        {confirmLabel}
       </label>
       <div>
         <label className={labelClass} htmlFor="motDePasse">

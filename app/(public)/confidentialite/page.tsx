@@ -38,6 +38,10 @@ export default async function ConfidentialitePage() {
             <strong>{t("s2Item4Gras")}</strong>
             {t("s2Item4Reste")}
           </li>
+          <li>
+            <strong>{t("s2Item5Gras")}</strong>
+            {t("s2Item5Reste")}
+          </li>
         </ul>
         <p>{t("s2Corps")}</p>
         <p>{t("s2CorpsAudience")}</p>
@@ -49,6 +53,7 @@ export default async function ConfidentialitePage() {
           <li>{t("s3Item2")}</li>
           <li>{t("s3Item3")}</li>
           <li>{t("s3Item4")}</li>
+          <li>{t("s3Item5")}</li>
         </ul>
       </Section>
 

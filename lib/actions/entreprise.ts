@@ -129,6 +129,44 @@ export async function updateEntreprise(
   return { success: true };
 }
 
+/**
+ * Mise à jour minimale réservée aux espaces personnels (compte Particulier) :
+ * un seul champ, sans aucun des champs professionnels (SIRET, adresse,
+ * coordonnées bancaires...) qu'un espace personnel ne possède jamais (cf.
+ * lib/actions/auth.ts, signUp - valeurs neutres jamais affichées pour ce
+ * type de compte).
+ */
+export async function renommerEspacePersonnel(
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const session = await requireSession();
+
+  const nom = String(formData.get("raisonSociale") ?? "").trim();
+  if (!nom) {
+    return { fieldErrors: { raisonSociale: ["Le nom de l'espace est requis."] } };
+  }
+  if (nom.length > 200) {
+    return { fieldErrors: { raisonSociale: ["200 caractères maximum."] } };
+  }
+
+  await prisma.tenant.update({
+    where: { id: session.tenantId },
+    data: { raisonSociale: nom },
+  });
+
+  await enregistrerAudit({
+    tenantId: session.tenantId,
+    userId: session.userId,
+    action: "entreprise.modifiee",
+    entite: "tenant",
+    entiteId: session.tenantId,
+  });
+
+  revalidatePath("/entreprise");
+  return { success: true };
+}
+
 export async function basculerRelancesActivees(): Promise<void> {
   const session = await requireSession();
 

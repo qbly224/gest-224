@@ -2,6 +2,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { EntrepriseForm } from "@/components/entreprise/entreprise-form";
+import { EspacePersonnelForm } from "@/components/entreprise/espace-personnel-form";
 import { SupprimerCompteForm } from "@/components/entreprise/supprimer-compte-form";
 import { basculerRelancesActivees } from "@/lib/actions/entreprise";
 import { formatDate } from "@/lib/format";
@@ -26,33 +27,58 @@ export default async function EntreprisePage() {
     }),
   ]);
 
+  const titre =
+    tenant.typeCompte === "particulier"
+      ? t("titreParticulier")
+      : tenant.typeCompte === "association"
+        ? t("titreAssociation")
+        : t("titre");
+  const description =
+    tenant.typeCompte === "particulier"
+      ? t("descriptionParticulier")
+      : tenant.typeCompte === "association"
+        ? t("descriptionAssociation")
+        : t("description");
+  const zoneDangereuseDescription =
+    tenant.typeCompte === "particulier"
+      ? t("zoneDangereuseDescriptionParticulier")
+      : tenant.typeCompte === "association"
+        ? t("zoneDangereuseDescriptionAssociation")
+        : t("zoneDangereuseDescription");
+
   return (
     <div>
-      <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
-      <p className="mt-1 font-sans text-sm text-encre/70">{t("description")}</p>
-      <EntrepriseForm
-        tenant={{
-          ...tenant,
-          capitalSocial: tenant.capitalSocial ? tenant.capitalSocial.toString() : null,
-        }}
-      />
+      <h1 className="font-titre text-2xl text-encre">{titre}</h1>
+      <p className="mt-1 font-sans text-sm text-encre/70">{description}</p>
+      {tenant.typeCompte === "particulier" ? (
+        <EspacePersonnelForm nomEspace={tenant.raisonSociale} />
+      ) : (
+        <EntrepriseForm
+          tenant={{
+            ...tenant,
+            capitalSocial: tenant.capitalSocial ? tenant.capitalSocial.toString() : null,
+          }}
+        />
+      )}
 
-      <div className="mt-12 rounded-sm border border-encre/20 bg-white/40 p-6">
-        <h2 className="font-titre text-lg text-encre">{t("relancesTitre")}</h2>
-        <p className="mt-1 font-sans text-sm text-encre/70">{t("relancesDescription")}</p>
-        <form action={basculerRelancesActivees} className="mt-4">
-          <button
-            type="submit"
-            className={`rounded-sm border px-4 py-2 font-sans text-sm ${
-              tenant.relancesActivees
-                ? "border-encre/30 text-encre hover:bg-encre/5"
-                : "border-encre bg-encre text-ivoire hover:bg-encre-light"
-            }`}
-          >
-            {tenant.relancesActivees ? t("relancesDesactiver") : t("relancesActiver")}
-          </button>
-        </form>
-      </div>
+      {tenant.typeCompte === "entreprise" && (
+        <div className="mt-12 rounded-sm border border-encre/20 bg-white/40 p-6">
+          <h2 className="font-titre text-lg text-encre">{t("relancesTitre")}</h2>
+          <p className="mt-1 font-sans text-sm text-encre/70">{t("relancesDescription")}</p>
+          <form action={basculerRelancesActivees} className="mt-4">
+            <button
+              type="submit"
+              className={`rounded-sm border px-4 py-2 font-sans text-sm ${
+                tenant.relancesActivees
+                  ? "border-encre/30 text-encre hover:bg-encre/5"
+                  : "border-encre bg-encre text-ivoire hover:bg-encre-light"
+              }`}
+            >
+              {tenant.relancesActivees ? t("relancesDesactiver") : t("relancesActiver")}
+            </button>
+          </form>
+        </div>
+      )}
 
       <div className="mt-8 rounded-sm border border-encre/20 bg-white/40 p-6">
         <h2 className="font-titre text-lg text-encre">{t("totpTitre")}</h2>
@@ -105,9 +131,9 @@ export default async function EntreprisePage() {
       <div className="mt-8 rounded-sm border border-red-200 bg-red-50/40 p-6">
         <h2 className="font-titre text-lg text-red-800">{t("zoneDangereuse")}</h2>
         <p className="mt-1 font-sans text-sm text-red-700">
-          {t("zoneDangereuseDescription")}
+          {zoneDangereuseDescription}
         </p>
-        <SupprimerCompteForm />
+        <SupprimerCompteForm typeCompte={tenant.typeCompte} />
       </div>
     </div>
   );

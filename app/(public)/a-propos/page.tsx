@@ -18,6 +18,16 @@ export default async function AProposPage() {
 
       <div className="mt-8 space-y-6 font-sans text-sm leading-relaxed text-encre/80">
         <p>{t("p1")}</p>
+
+        <h2 id="personnel" className="pt-2 font-titre text-xl text-encre scroll-mt-20">
+          {t("sousTitrePersonnel")}
+        </h2>
+        <p>{t("pPersonnel1")}</p>
+        <p>{t("pPersonnel2")}</p>
+
+        <h2 id="entreprise" className="pt-2 font-titre text-xl text-encre scroll-mt-20">
+          {t("sousTitreEntreprise")}
+        </h2>
         <p>{t("p2")}</p>
         <p>{t("p3")}</p>
 

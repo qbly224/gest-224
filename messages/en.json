@@ -27,12 +27,33 @@
       "villeParis": "Invoicing software Paris"
     },
     "accueil": {
-      "titre": "The e-invoicing platform",
-      "titreSuite": "and all-in-one association management.",
-      "description": "UniGest handles your whole document chain with compliant e-invoicing (Factur-X format) for businesses, or your whole association's management - members, dues, meetings, finances - for French non-profits. One account, chosen for your activity at signup.",
+      "titre": "Your whole life,",
+      "titreSuite": "better organized.",
+      "description": "UniGest brings your personal life, your business and your association together in one account: free, unlimited personal organization and finances, compliant e-invoicing (Factur-X format) for businesses, and full member, dues and finance management for French non-profits.",
       "creerCompteGratuit": "Create my free account",
       "voirTarifs": "See pricing",
       "aucuneCarteBancaire": "No credit card required for the free plan.",
+      "personnelTitre": "UniGest for your personal life",
+      "personnelDescription": "A free, unlimited personal space to centralize everything - nothing is shared by default.",
+      "personnelFonctionnalites": {
+        "organisation": {
+          "titre": "Daily organization",
+          "description": "Calendar, tasks, goals and automations so nothing slips through the cracks."
+        },
+        "finances": {
+          "titre": "Personal finances",
+          "description": "Expenses, budgets, subscriptions and assets, tracked in one place."
+        },
+        "famille": {
+          "titre": "Family and home",
+          "description": "Housing, vehicles, documents and family life, all centralized in one space."
+        },
+        "sante": {
+          "titre": "Health and wellbeing",
+          "description": "Health, sport, culture, travel... The most sensitive information stays encrypted and is never shared without your consent."
+        }
+      },
+      "personnelNote": "Always free, no credit card, for unlimited personal use.",
       "fonctionnalitesTitre": "UniGest for businesses",
       "fonctionnalites": {
         "devisFactures": {
@@ -68,7 +89,7 @@
       "ctaDescription": "Create your account in under two minutes.",
       "creerCompte": "Create my account",
       "statDocuments": "Documents generated on the platform",
-      "metaDescription": "UniGest: e-invoicing platform (Factur-X) and association management platform (members, dues, meetings). Free trial, no card required.",
+      "metaDescription": "UniGest: a free, unlimited personal space, compliant e-invoicing (Factur-X) for businesses, and full management for associations (members, dues, meetings). Free trial, no card required.",
       "associationTitre": "UniGest for association management",
       "associationDescription": "A French non-profit association chooses this same account at signup: members, dues, meetings, finances and communication, all in one tool.",
       "associationFonctionnalites": {
@@ -92,11 +113,18 @@
       "essaiGratuitBadge": "1 month free",
       "associationNotePart1": "Running an association? A single plan at €19/month, 1-month free trial — ",
       "associationNoteLien": "see the details",
-      "associationNotePart2": "."
+      "associationNotePart2": ".",
+      "personnelNotePart1": "For personal use, UniGest is always free and unlimited — ",
+      "personnelNoteLien": "create my personal space",
+      "personnelNotePart2": "."
     },
     "aPropos": {
       "titre": "Why UniGest",
-      "p1": "Running a small business or an association - quotes, invoices, membership dues, basic bookkeeping - still often relies on makeshift spreadsheets or tools built for large organizations, too heavy for a sole trader, a small business or a small association. UniGest starts from that gap.",
+      "p1": "Organizing your personal life, running a small business, or keeping an association going - quotes, invoices, membership dues, finances, tasks, documents - still often relies on makeshift spreadsheets, scattered apps, or tools built for large organizations, too heavy for an individual, a sole trader, or a small association. UniGest starts from that gap: one account, one space adapted to each activity.",
+      "sousTitrePersonnel": "And for your personal life?",
+      "pPersonnel1": "UniGest Personal is a free, unlimited space to centralize daily life: calendar, tasks and goals, personal finances, housing, vehicles, assets, administrative documents, and much more - each person activates only the modules they need, never forced to use all of them.",
+      "pPersonnel2": "The most sensitive information, such as health data, gets dedicated treatment: opt-in activation, dedicated application-level encryption, and no sharing by default with anyone, including other members of the same household.",
+      "sousTitreEntreprise": "And for businesses?",
       "p2": "For businesses, we're building a platform that handles the full document chain - from quote to invoice, through purchase orders, delivery notes, deposit invoices and credit notes - in line with French and European invoicing rules: gapless sequential numbering, mandatory legal notices, VAT exemption handling (art. 293 B of the French tax code), late payment penalties.",
       "p3": "On top of that, simplified bookkeeping: revenue entries are generated automatically when an invoice is marked paid, expenses are logged in a few clicks, and a dashboard gives a clear view of the balance and monthly activity - without turning the user into an accountant.",
       "sousTitreAssociation": "And for associations?",
@@ -112,8 +140,9 @@
       "parMois": "/ month",
       "choisir": "Choose {plan}",
       "changementLibre": "You can change plans at any time from your account.",
-      "metaDescription": "Discover UniGest's pricing: three plans for businesses and a single unlimited plan for associations, with a one-month free trial.",
+      "metaDescription": "Discover UniGest's pricing: a free unlimited personal space, three plans for businesses, and a single unlimited plan for associations, with a one-month free trial.",
       "essaiGratuitBadge": "1 month free",
+      "toujoursGratuitBadge": "Always free",
       "planLabelAssociation": "Association"
     },
     "legal": {
@@ -125,9 +154,9 @@
       "titre": "Terms of Use",
       "intro": "These terms of use (\"Terms\") govern access to and use of the UniGest platform (the \"Service\"), available in particular at gest-224.onrender.com. By creating an account, you accept these Terms without reservation.",
       "s1Titre": "1. Purpose of the Service",
-      "s1Corps": "UniGest is an online management software (SaaS) that lets a business or an association (the \"User\") manage its activity from an account suited to its type of structure: for a business, creating and managing quotes, purchase orders, delivery notes, invoices, deposit invoices and credit notes, plus simplified bookkeeping (revenue and expenses); for an association, member management, membership dues tracking, meeting organisation, donations and grants, a projected budget and a financial report.",
+      "s1Corps": "UniGest is an online management software (SaaS) that lets a business, an association, or an individual (the \"User\") manage its activity or personal life from a space suited to its account type: for a business, creating and managing quotes, purchase orders, delivery notes, invoices, deposit invoices and credit notes, plus simplified bookkeeping (revenue and expenses); for an association, member management, membership dues tracking, meeting organisation, donations and grants, a projected budget and a financial report; for an individual, daily organization, personal finances, documents, and additional modules that can be activated as needed (some of which, such as health tracking, are optional).",
       "s2Titre": "2. Account creation",
-      "s2Corps": "Access to the Service requires creating an account, linked to a business (identified in particular by its SIRET number) or an association (identified by its RNA number where applicable), and to a primary user. Information provided at signup must be accurate and kept up to date. The User is responsible for the confidentiality of their credentials and for any activity carried out from their account.",
+      "s2Corps": "Access to the Service requires creating an account, linked to a business (identified in particular by its SIRET number), an association (identified by its RNA number where applicable), or a personal space (no professional identifier required), and to a primary user. Information provided at signup must be accurate and kept up to date. The User is responsible for the confidentiality of their credentials and for any activity carried out from their account. A single user can, with one set of credentials, access several spaces (for example a personal space and a business space).",
       "s3Titre": "3. Compliant use",
       "s3Corps": "The User agrees to use the Service in accordance with its intended purpose and applicable regulations, particularly regarding commercial invoicing. The User is in particular prohibited from: any fraudulent use (fake invoices, identity theft), any attempt to access another business's data without authorization, and any use of the Service for unlawful purposes.",
       "s4Titre": "4. User responsibility for issued documents",
@@ -135,7 +164,7 @@
       "s5Titre": "5. Availability and evolution of the Service",
       "s5Corps": "UniGest uses reasonable means to ensure the availability of the Service, without guaranteeing uninterrupted operation. Maintenance operations may cause temporary unavailability. The Service may evolve (new features, changes to existing features); substantial changes are announced whenever possible.",
       "s6Titre": "6. Suspension and termination",
-      "s6Corps": "UniGest may suspend access to an account in the event of a breach of these Terms, non-payment on a paid plan, or suspicious activity. The User may permanently delete their account and all their data at any time from the \"Company\" page of their workspace.",
+      "s6Corps": "UniGest may suspend access to an account in the event of a breach of these Terms, non-payment on a paid plan, or suspicious activity. The User may permanently delete their account and all their data at any time from their workspace settings.",
       "s7Titre": "7. Limitation of liability",
       "s7Corps": "To the extent permitted by law, UniGest shall not be liable for any indirect damages resulting from use of the Service, nor for the consequences of a data entry error made by the User.",
       "s8Titre": "8. Changes to these Terms",
@@ -149,7 +178,7 @@
       "introLien": "Terms of Use",
       "introPart2": ".",
       "s1Titre": "1. Professional nature of the contract",
-      "s1Corps": "Signing up to UniGest requires identifying a business (company name, SIRET number) or an association (name, RNA number where applicable). The subscription is therefore taken out by a legal entity acting in the course of its professional or associative activity, not by a consumer within the meaning of the French Consumer Code. The 14-day right of withdrawal provided for in articles L221-18 et seq. of the French Consumer Code, reserved for contracts entered into with consumers, therefore does not apply.",
+      "s1Corps": "Signing up to UniGest requires identifying a business (company name, SIRET number) or an association (name, RNA number where applicable). The subscription is therefore taken out by a legal entity acting in the course of its professional or associative activity, not by a consumer within the meaning of the French Consumer Code. The 14-day right of withdrawal provided for in articles L221-18 et seq. of the French Consumer Code, reserved for contracts entered into with consumers, therefore does not apply. A personal space (Personal account) is always free, so these Terms of Sale do not apply to it: no paid subscription is ever offered there.",
       "s2Titre": "2. Plans and pricing",
       "s2Part1": "The available plans (Free, Starter, Pro) and their prices are presented on the ",
       "s2Lien": "Pricing",
@@ -179,15 +208,18 @@
       "s2Item2Gras": "Business or association data",
       "s2Item2Reste": ": company name, SIRET or RNA number, address, VAT regime where applicable, bank details (IBAN/BIC) if provided, logo.",
       "s2Item3Gras": "Data entered by the User",
-      "s2Item3Reste": ": information about a business's clients or an association's members (name, address, email, phone, SIRET number where applicable), and about related documents or activity (invoices, membership dues, donations).",
-      "s2Item4Gras": "Technical data",
-      "s2Item4Reste": ": IP address (used only to limit login attempts), and technical logs necessary for the operation and security of the Service.",
+      "s2Item3Reste": ": information about a business's clients or an association's members (name, address, email, phone, SIRET number where applicable) and about related documents or activity (invoices, membership dues, donations); or, for a personal space, the day-to-day life information the user chooses to record there (tasks, calendar, finances, documents, contacts, housing, vehicles, assets, etc.), freely and individually activated modules.",
+      "s2Item4Gras": "Health data (only if activated by the user)",
+      "s2Item4Reste": ": within a personal space, the Health and Women's Health modules are disabled by default and create or display no data until the user explicitly activates them. Once activated, the information entered (appointments, cycle tracking, symptoms, mood, notes) is a special category of data under Article 9 of the GDPR: it is encrypted at the application level before storage (in addition to the database's own encryption at rest), is never shared automatically with anyone - including other members of the same household - and can be deactivated at any time without losing the history already recorded.",
+      "s2Item5Gras": "Technical data",
+      "s2Item5Reste": ": IP address (used only to limit login attempts), and technical logs necessary for the operation and security of the Service.",
       "s2Corps": "UniGest does not install any advertising or tracking cookies. Only a session cookie, strictly necessary for authentication, is used.",
       "s3Titre": "3. Purposes and legal basis",
       "s3Item1": "Provision of the Service (performance of the contract);",
       "s3Item2": "Issuance of business documents compliant with French regulations (legal obligation);",
       "s3Item3": "Security of the Service and fraud prevention (legitimate interest);",
-      "s3Item4": "Billing of the subscription for paid plans (performance of the contract).",
+      "s3Item4": "Billing of the subscription for paid plans (performance of the contract);",
+      "s3Item5": "Processing of a personal space's health data, only upon the user's explicit and revocable consent, given by voluntarily activating the relevant module (Article 9(2)(a) GDPR).",
       "s4Titre": "4. Retention period",
       "s4Corps": "Account data is retained for as long as the account is active. Business documents (quotes, invoices, credit notes) are retained in accordance with legal requirements for retaining accounting and business records under French law (in principle 10 years from the end of the financial year, article L123-22 of the French Commercial Code), even after account deletion where required by law.",
       "s5Titre": "5. Recipients and processors",
@@ -198,7 +230,7 @@
       "s5Item4": "Transactional emails (password reset): Resend, when configured.",
       "s5Corps": "No data is sold to third parties or used for advertising purposes.",
       "s6Titre": "6. Your rights",
-      "s6Part1": "In accordance with the GDPR, you have the right to access, rectify, erase, restrict, port, and object with respect to your data. The right to rectification and access to your data can be exercised directly from your workspace (Company, Clients pages). The right to erasure can be exercised immediately and without any formality from the \"danger zone\" on the Company page, which permanently deletes your account and all your data (subject to the legal retention obligations mentioned in section 4). For any other request, contact us at the address given in the ",
+      "s6Part1": "In accordance with the GDPR, you have the right to access, rectify, erase, restrict, port, and object with respect to your data. The right to rectification and access to your data can be exercised directly from your workspace (account settings, client or member records). The right to erasure can be exercised immediately and without any formality from the \"danger zone\" in your account settings, which permanently deletes your account and all your data (subject to the legal retention obligations mentioned in section 4). For a personal space, deactivating a sensitive module (such as Women's Health) from its settings does not erase data already recorded: deleting it requires erasing the account, or removing each item individually. For any other request, contact us at the address given in the ",
       "s6Lien": "legal notice",
       "s6Part2": ".",
       "s6Corps2": "You also have the right to lodge a complaint with the French data protection authority (Commission nationale de l'informatique et des libertés, CNIL), www.cnil.fr.",
@@ -445,6 +477,15 @@
         "Meetings, attendance and minutes",
         "Donations, budget and financial report",
         "Multi-role team and communication"
+      ]
+    },
+    "particulier": {
+      "label": "Personal",
+      "fonctionnalites": [
+        "Every module, unlimited",
+        "Organization, finances, family, health...",
+        "Stronger encryption for sensitive data",
+        "Always free, no credit card"
       ]
     }
   },
@@ -1505,9 +1546,17 @@
     "entreprise": {
       "titre": "Company profile",
       "description": "This information appears on all your business documents.",
+      "titreAssociation": "Association profile",
+      "descriptionAssociation": "This information appears on your documents (receipts, reports, letters).",
+      "titreParticulier": "My space",
+      "descriptionParticulier": "Your personal space's name, account security, and permanent deletion.",
+      "nomEspacePersonnel": "Your space's name",
       "zoneDangereuse": "Danger zone",
       "zoneDangereuseDescription": "Permanently deletes your company and all its data (clients, catalog, documents, accounting). This action is irreversible.",
+      "zoneDangereuseDescriptionAssociation": "Permanently deletes your association and all its data (members, dues, events, documents). This action is irreversible.",
+      "zoneDangereuseDescriptionParticulier": "Permanently deletes your personal space and all its data (tasks, finances, documents, and every activated module). This action is irreversible.",
       "enregistre": "Company profile saved.",
+      "enregistreEspace": "Space saved.",
       "sectionIdentite": "Identity",
       "raisonSociale": "Company name",
       "raisonSocialeAssociation": "Association name",
@@ -1543,6 +1592,8 @@
       "mentionsLegalesPlaceholder": "Professional liability insurance, accreditation, etc.",
       "enregistrer": "Save",
       "suppressionConfirmLabel": "I understand this action is permanent and will immediately delete the entire company: clients, catalog, quotes, invoices, accounting - with no way to recover it.",
+      "suppressionConfirmLabelAssociation": "I understand this action is permanent and will immediately delete the entire association: members, dues, events, documents - with no way to recover it.",
+      "suppressionConfirmLabelParticulier": "I understand this action is permanent and will immediately delete my entire personal space: tasks, finances, documents, and every activated module - with no way to recover it.",
       "suppressionMotDePasse": "Confirm with your password",
       "suppressionBouton": "Permanently delete my account",
       "relancesTitre": "Automatic payment reminders",
@@ -1848,7 +1899,8 @@
       "patrimoine": "Assets",
       "succession": "Estate planning",
       "gardeRobe": "Wardrobe",
-      "jardinage": "Gardening"
+      "jardinage": "Gardening",
+      "monEspace": "My space"
     }
   }
 }

@@ -27,6 +27,8 @@ const CLES_FONCTIONNALITES = [
 
 const CLES_FONCTIONNALITES_ASSOCIATION = ["membres", "reunions", "finances", "equipe"] as const;
 
+const CLES_FONCTIONNALITES_PERSONNEL = ["organisation", "finances", "famille", "sante"] as const;
+
 export default async function AccueilPage() {
   const session = await getSession();
   if (session) {
@@ -77,6 +79,33 @@ export default async function AccueilPage() {
 
         <div className="relative border-t border-white/10 px-6 py-6">
           <TrustBadges />
+        </div>
+      </section>
+
+      <section className="border-t border-encre/10 py-16">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="text-center">
+            <h2 className="font-titre text-2xl text-encre">{t("personnelTitre")}</h2>
+            <p className="mx-auto mt-2 max-w-2xl font-sans text-sm text-encre/70">
+              {t("personnelDescription")}
+            </p>
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {CLES_FONCTIONNALITES_PERSONNEL.map((cle) => (
+              <div
+                key={cle}
+                className="h-full rounded-sm p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-surface hover:shadow-xl hover:shadow-encre/10"
+              >
+                <h3 className="font-titre text-lg text-encre">
+                  {t(`personnelFonctionnalites.${cle}.titre`)}
+                </h3>
+                <p className="mt-2 font-sans text-sm text-encre/70">
+                  {t(`personnelFonctionnalites.${cle}.description`)}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-center font-sans text-sm text-encre/70">{t("personnelNote")}</p>
         </div>
       </section>
 
@@ -174,6 +203,13 @@ export default async function AccueilPage() {
               {t("associationNoteLien")}
             </Link>
             {t("associationNotePart2")}
+          </p>
+          <p className="mt-1 font-sans text-sm text-encre/70">
+            {t("personnelNotePart1")}
+            <Link href="/inscription?type=particulier" className="underline">
+              {t("personnelNoteLien")}
+            </Link>
+            {t("personnelNotePart2")}
           </p>
         </div>
       </section>
