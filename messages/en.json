@@ -826,6 +826,39 @@
       "emptyHistorique": "No value recorded yet.",
       "confirmSuppressionValeur": "Delete this value?"
     },
+    "succession": {
+      "titre": "Estate planning",
+      "biens": "Important assets",
+      "nouveauBienBouton": "New asset",
+      "nouveauBienTitre": "New asset",
+      "modifierBienTitre": "Edit asset",
+      "emptyBiens": "No assets yet.",
+      "nomChamp": "Name",
+      "description": "Description",
+      "valeurEstimee": "Estimated value",
+      "documentLie": "Linked document",
+      "aucunDocument": "None",
+      "documentCourt": "Document:",
+      "enregistrer": "Save",
+      "enregistre": "Saved.",
+      "confirmSuppressionBien": "Delete this asset?",
+      "personnesConfiance": "Trusted people",
+      "nouvellePersonneBouton": "New person",
+      "nouvellePersonneTitre": "New trusted person",
+      "modifierPersonneTitre": "Edit trusted person",
+      "emptyPersonnes": "No trusted people yet.",
+      "role": "Role",
+      "roles": {
+        "notaire": "Notary",
+        "executeur_testamentaire": "Executor",
+        "heritier": "Heir",
+        "autre": "Other"
+      },
+      "telephone": "Phone",
+      "email": "Email",
+      "notes": "Notes",
+      "confirmSuppressionPersonne": "Delete this trusted person?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1767,7 +1800,8 @@
       "sante": "Health",
       "contacts": "Contacts",
       "automatisations": "Automations",
-      "patrimoine": "Assets"
+      "patrimoine": "Assets",
+      "succession": "Estate planning"
     }
   }
 }

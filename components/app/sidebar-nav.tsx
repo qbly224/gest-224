@@ -47,6 +47,7 @@ import {
   HeartPulse,
   Zap,
   LineChart,
+  ScrollText,
 } from "lucide-react";
 import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { signOut } from "@/lib/actions/auth";
@@ -125,6 +126,7 @@ const LIENS_PARTICULIER = [
   { href: "/contacts", cle: "contacts", Icon: Users },
   { href: "/automatisations", cle: "automatisations", Icon: Zap },
   { href: "/patrimoine", cle: "patrimoine", Icon: LineChart },
+  { href: "/succession", cle: "succession", Icon: ScrollText },
 ] as const;
 
 export function SidebarNav({

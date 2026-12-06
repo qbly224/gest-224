@@ -826,6 +826,39 @@
       "emptyHistorique": "Aucune valeur enregistrée pour l'instant.",
       "confirmSuppressionValeur": "Supprimer cette valeur ?"
     },
+    "succession": {
+      "titre": "Succession",
+      "biens": "Biens importants",
+      "nouveauBienBouton": "Nouveau bien",
+      "nouveauBienTitre": "Nouveau bien",
+      "modifierBienTitre": "Modifier le bien",
+      "emptyBiens": "Aucun bien pour l'instant.",
+      "nomChamp": "Nom",
+      "description": "Description",
+      "valeurEstimee": "Valeur estimée",
+      "documentLie": "Document lié",
+      "aucunDocument": "Aucun",
+      "documentCourt": "Document :",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Enregistré.",
+      "confirmSuppressionBien": "Supprimer ce bien ?",
+      "personnesConfiance": "Personnes de confiance",
+      "nouvellePersonneBouton": "Nouvelle personne",
+      "nouvellePersonneTitre": "Nouvelle personne de confiance",
+      "modifierPersonneTitre": "Modifier la personne de confiance",
+      "emptyPersonnes": "Aucune personne de confiance pour l'instant.",
+      "role": "Rôle",
+      "roles": {
+        "notaire": "Notaire",
+        "executeur_testamentaire": "Exécuteur testamentaire",
+        "heritier": "Héritier",
+        "autre": "Autre"
+      },
+      "telephone": "Téléphone",
+      "email": "Email",
+      "notes": "Notes",
+      "confirmSuppressionPersonne": "Supprimer cette personne de confiance ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1767,7 +1800,8 @@
       "sante": "Santé",
       "contacts": "Contacts",
       "automatisations": "Automatisations",
-      "patrimoine": "Patrimoine"
+      "patrimoine": "Patrimoine",
+      "succession": "Succession"
     }
   }
 }

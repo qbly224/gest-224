@@ -265,6 +265,8 @@ model Tenant {
   suivisCycle            SuiviCycle[]
   automatisationsPersonnelles AutomatisationPersonnelle[]
   actifsPatrimoniaux     ActifPatrimonial[]
+  biensSuccession        BienSuccession[]
+  personnesConfianceSuccession PersonneConfianceSuccession[]
 
   @@map("tenants")
 }
@@ -882,6 +884,8 @@ model DocumentPersonnel {
 
   createdAt    DateTime                   @default(now()) @map("created_at")
 
+  biensSuccession BienSuccession[]
+
   @@index([tenantId])
   @@map("documents_personnels")
 }
@@ -1248,6 +1252,56 @@ model ValeurHistoriquePatrimoine {
 
   @@index([actifId])
   @@map("valeurs_historique_patrimoine")
+}
+
+// Module Succession (compte Particulier) : inventaire des biens
+// importants et personnes de confiance, avec un lien optionnel vers un
+// document déjà déposé dans "Mes documents". Volontairement, aucun
+// champ de mot de passe/secret n'est prévu dans ce module (cf. cahier
+// des charges) - un BienSuccession ne stocke qu'une référence vers un
+// document existant, jamais d'identifiants.
+enum RoleConfianceSuccession {
+  notaire
+  executeur_testamentaire
+  heritier
+  autre
+}
+
+model PersonneConfianceSuccession {
+  id        String                  @id @default(uuid())
+  tenantId  String                  @map("tenant_id")
+  tenant    Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  nom       String
+  role      RoleConfianceSuccession @default(autre)
+  telephone String?
+  email     String?
+  notes     String?
+
+  createdAt DateTime                @default(now()) @map("created_at")
+  updatedAt DateTime                @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("personnes_confiance_succession")
+}
+
+model BienSuccession {
+  id                  String             @id @default(uuid())
+  tenantId            String             @map("tenant_id")
+  tenant              Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  nom                 String
+  description         String?
+  valeurEstimee       Decimal?           @map("valeur_estimee") @db.Decimal(12, 2)
+
+  documentPersonnelId String?            @map("document_personnel_id")
+  documentPersonnel   DocumentPersonnel? @relation(fields: [documentPersonnelId], references: [id], onDelete: SetNull)
+
+  createdAt           DateTime           @default(now()) @map("created_at")
+  updatedAt           DateTime           @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("biens_succession")
 }
 
 model Tache {
