@@ -219,6 +219,11 @@ model Tenant {
   // Masque le guide de démarrage sur le tableau de bord une fois que
   // l'entreprise n'en a plus besoin (indépendamment de son avancement réel).
   onboardingMasque       Boolean   @default(false) @map("onboarding_masque")
+  // Active ou non le module santé féminine (compte "particulier") -
+  // toujours faux par défaut, jamais activé automatiquement : données de
+  // santé particulièrement sensibles, chiffrées en plus (cf.
+  // lib/crypto-sensible.ts) et jamais utilisées hors de ce module.
+  santeFeminineActivee   Boolean   @default(false) @map("sante_feminine_activee")
 
   actif                  Boolean   @default(true)
   createdAt              DateTime  @default(now()) @map("created_at")
@@ -257,6 +262,7 @@ model Tenant {
   oeuvresCulturelles     OeuvreCulturelle[]
   rendezVousSante        RendezVousSante[]
   contactsPersonnels     ContactPersonnel[]
+  suivisCycle            SuiviCycle[]
 
   @@map("tenants")
 }
@@ -1133,6 +1139,40 @@ model ContactPersonnel {
 
   @@index([tenantId])
   @@map("contacts_personnels")
+}
+
+enum IntensiteCycle {
+  legere
+  moyenne
+  forte
+}
+
+// Module santé féminine (compte "particulier") - strictement opt-in
+// (cf. Tenant.santeFeminineActivee), jamais créé ni affiché par défaut.
+// symptomes/humeur/notes sont chiffrés applicativement avant stockage
+// (cf. lib/crypto-sensible.ts) : même un accès direct à la base ne les
+// expose pas en clair. Les dates restent en clair (nécessaires au tri et
+// à l'affichage du calendrier de cycle).
+model SuiviCycle {
+  id          String          @id @default(uuid())
+
+  tenantId    String          @map("tenant_id")
+  tenant      Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  dateDebut   DateTime        @map("date_debut")
+  dateFin     DateTime?       @map("date_fin")
+  intensite   IntensiteCycle?
+  // Champs chiffrés (blob base64 produit par chiffrer()) - jamais du
+  // texte en clair dans ces colonnes.
+  symptomes   String?
+  humeur      String?
+  notes       String?
+
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("suivis_cycle")
 }
 
 model Tache {
