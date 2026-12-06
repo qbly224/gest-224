@@ -799,6 +799,33 @@
       "enregistre": "Automation saved.",
       "confirmSuppression": "Delete this automation?"
     },
+    "patrimoine": {
+      "titre": "Assets",
+      "nouveauBouton": "New asset",
+      "nouveauTitre": "New asset",
+      "modifierTitre": "Edit asset",
+      "emptyDefault": "No assets yet.",
+      "totalEstime": "Total estimated value:",
+      "nomChamp": "Name",
+      "type": "Type",
+      "types": {
+        "epargne": "Savings",
+        "placement": "Investment",
+        "immobilier": "Real estate",
+        "autre": "Other"
+      },
+      "valeurActuelle": "Current estimated value",
+      "notes": "Notes",
+      "enregistrer": "Save",
+      "enregistre": "Asset saved.",
+      "confirmSuppression": "Delete this asset?",
+      "historique": "Value history",
+      "dateValeur": "Date",
+      "valeurHistorique": "Value",
+      "ajouterValeur": "Add",
+      "emptyHistorique": "No value recorded yet.",
+      "confirmSuppressionValeur": "Delete this value?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1739,7 +1766,8 @@
       "culture": "Culture",
       "sante": "Health",
       "contacts": "Contacts",
-      "automatisations": "Automations"
+      "automatisations": "Automations",
+      "patrimoine": "Assets"
     }
   }
 }

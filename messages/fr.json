@@ -799,6 +799,33 @@
       "enregistre": "Automatisation enregistrée.",
       "confirmSuppression": "Supprimer cette automatisation ?"
     },
+    "patrimoine": {
+      "titre": "Patrimoine",
+      "nouveauBouton": "Nouvel actif",
+      "nouveauTitre": "Nouvel actif",
+      "modifierTitre": "Modifier l'actif",
+      "emptyDefault": "Aucun actif pour l'instant.",
+      "totalEstime": "Valeur totale estimée :",
+      "nomChamp": "Nom",
+      "type": "Type",
+      "types": {
+        "epargne": "Épargne",
+        "placement": "Placement",
+        "immobilier": "Immobilier",
+        "autre": "Autre"
+      },
+      "valeurActuelle": "Valeur actuelle estimée",
+      "notes": "Notes",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Actif enregistré.",
+      "confirmSuppression": "Supprimer cet actif ?",
+      "historique": "Historique de valeur",
+      "dateValeur": "Date",
+      "valeurHistorique": "Valeur",
+      "ajouterValeur": "Ajouter",
+      "emptyHistorique": "Aucune valeur enregistrée pour l'instant.",
+      "confirmSuppressionValeur": "Supprimer cette valeur ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1739,7 +1766,8 @@
       "culture": "Culture",
       "sante": "Santé",
       "contacts": "Contacts",
-      "automatisations": "Automatisations"
+      "automatisations": "Automatisations",
+      "patrimoine": "Patrimoine"
     }
   }
 }

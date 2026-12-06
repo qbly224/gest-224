@@ -264,6 +264,7 @@ model Tenant {
   contactsPersonnels     ContactPersonnel[]
   suivisCycle            SuiviCycle[]
   automatisationsPersonnelles AutomatisationPersonnelle[]
+  actifsPatrimoniaux     ActifPatrimonial[]
 
   @@map("tenants")
 }
@@ -1207,6 +1208,46 @@ model AutomatisationPersonnelle {
 
   @@index([tenantId])
   @@map("automatisations_personnelles")
+}
+
+enum TypeActifPatrimonial {
+  epargne
+  placement
+  immobilier
+  autre
+}
+
+model ActifPatrimonial {
+  id             String                @id @default(uuid())
+  tenantId       String                @map("tenant_id")
+  tenant         Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  nom            String
+  type           TypeActifPatrimonial  @default(epargne)
+  valeurActuelle Decimal?              @map("valeur_actuelle") @db.Decimal(12, 2)
+  notes          String?
+
+  historique     ValeurHistoriquePatrimoine[]
+
+  createdAt      DateTime              @default(now()) @map("created_at")
+  updatedAt      DateTime              @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("actifs_patrimoniaux")
+}
+
+model ValeurHistoriquePatrimoine {
+  id        String           @id @default(uuid())
+  actifId   String           @map("actif_id")
+  actif     ActifPatrimonial @relation(fields: [actifId], references: [id], onDelete: Cascade)
+
+  date      DateTime
+  valeur    Decimal          @db.Decimal(12, 2)
+
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  @@index([actifId])
+  @@map("valeurs_historique_patrimoine")
 }
 
 model Tache {
