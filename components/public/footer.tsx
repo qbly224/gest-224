@@ -44,7 +44,7 @@ export async function PublicFooter() {
           alt=""
           className="h-full w-full object-cover object-right"
         />
-        <div className="absolute inset-0 bg-[#141b13]/80" />
+        <div className="absolute inset-0 bg-[#17233b]/80" />
       </div>
       <div className="relative mx-auto max-w-5xl px-6 py-12">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">

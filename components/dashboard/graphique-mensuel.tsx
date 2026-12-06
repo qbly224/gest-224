@@ -65,7 +65,7 @@ export async function GraphiqueMensuel({ mois }: { mois: MoisAgregat[] }) {
           y1={hauteurZone}
           x2={largeur}
           y2={hauteurZone}
-          stroke="#1f3d2c"
+          stroke="#17233b"
           strokeOpacity={0.2}
           strokeWidth={1}
         />

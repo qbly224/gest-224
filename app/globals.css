@@ -5,14 +5,26 @@
 :root {
   /* Triplets RGB (pas de hex) : requis par la syntaxe rgb(var(...) / <alpha-value>)
      de Tailwind pour que les classes d'opacité (bg-ivoire/40, border-encre/20...)
-     continuent de fonctionner une fois la couleur pilotée par une variable CSS. */
-  --color-ivoire: 246 241 231;
-  --color-encre: 31 61 44;
-  --color-encre-light: 45 87 65;
+     continuent de fonctionner une fois la couleur pilotée par une variable CSS.
+     Palette issue du Document 03 (design system à trois univers) : Warm White
+     (fond), Midnight Navy (texte fort/structure), Deep Indigo (accent/hover). */
+  --color-ivoire: 250 250 248;
+  --color-encre: 23 35 59;
+  --color-encre-light: 52 70 165;
   /* Ton de carte, volontairement distinct du fond de page : sans lui, une
      carte "bg-ivoire" posée sur un fond "bg-ivoire" devient invisible
      (constaté sur le mockup de facture et les cartes tarifs du site public). */
   --color-surface: 255 255 255;
+
+  /* Couleurs d'accent par univers (cf. Document 03, §3.2) : utilisées comme
+     simples repères de navigation/identification (sélecteur d'espace, lien actif),
+     jamais pour recolorer l'ensemble d'une page. */
+  --color-accent-personnel: 52 70 165; /* Deep Indigo */
+  --color-accent-personnel-soft: 233 236 252; /* Soft Indigo */
+  --color-accent-entreprise: 24 123 109; /* Teal */
+  --color-accent-entreprise-soft: 225 243 239; /* Soft Teal */
+  --color-accent-association: 166 91 24; /* Warm Orange */
+  --color-accent-association-soft: 255 240 223; /* Soft Orange */
 }
 
 /* Mode sombre du site public uniquement (cf. components/public/theme-toggle.tsx) :
@@ -22,10 +34,10 @@
    devient le ton clair - tous les composants existants (bg-ivoire, text-encre,
    bg-encre hover:bg-encre-light...) s'adaptent donc sans modification. */
 [data-theme="dark"] {
-  --color-ivoire: 20 27 19;
-  --color-encre: 246 241 231;
-  --color-encre-light: 224 216 194;
-  --color-surface: 30 38 28;
+  --color-ivoire: 16 23 42;
+  --color-encre: 250 250 248;
+  --color-encre-light: 216 223 252;
+  --color-surface: 27 42 74;
 }
 
 body {

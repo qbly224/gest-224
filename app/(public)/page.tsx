@@ -49,7 +49,7 @@ export default async function AccueilPage() {
             alt=""
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141b13] via-[#141b13]/80 to-[#141b13]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#17233b] via-[#17233b]/80 to-[#17233b]/40" />
         </div>
 
         <div className="relative mx-auto max-w-3xl px-6 pb-20 pt-24 text-center lg:pb-28 lg:pt-32">
@@ -63,7 +63,7 @@ export default async function AccueilPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/inscription"
-              className="rounded-sm bg-white px-6 py-3 font-sans text-sm font-medium text-[#1f3d2c] transition-transform hover:-translate-y-0.5 hover:bg-white/90"
+              className="rounded-sm bg-white px-6 py-3 font-sans text-sm font-medium text-[#17233b] transition-transform hover:-translate-y-0.5 hover:bg-white/90"
             >
               {t("creerCompteGratuit")}
             </Link>

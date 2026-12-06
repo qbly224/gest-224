@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Lora, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { CookieConsent } from "@/components/app/cookie-consent";
 import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
-const lora = Lora({ subsets: ["latin"], variable: "--font-lora" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
     default: "UniGest",
     template: "%s | UniGest",
   },
-  description: "Gestion commerciale multi-entreprises",
+  description: "Toute votre vie, mieux organisée.",
   openGraph: {
     siteName: "UniGest",
     type: "website",
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1f3d2c",
+  themeColor: "#17233b",
 };
 
 export default async function RootLayout({
@@ -45,7 +44,7 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body
-        className={`${lora.variable} ${inter.variable} ${ibmPlexMono.variable} font-sans`}
+        className={`${inter.variable} ${ibmPlexMono.variable} font-sans`}
       >
         <NextIntlClientProvider messages={messages}>
           {children}

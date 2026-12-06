@@ -32,7 +32,7 @@ export default async function AuthLayout({
   const t = await getTranslations("auth");
 
   return (
-    <div className="relative flex min-h-screen items-start justify-center bg-[#141b13] px-4 py-12 sm:items-center sm:py-20">
+    <div className="relative flex min-h-screen items-start justify-center bg-[#17233b] px-4 py-12 sm:items-center sm:py-20">
       {/* Le bureau, en fond fixe : halo, grain, papiers et petits repères
           comptables qui dérivent doucement - plus parlant qu'un aplat vide. */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
@@ -100,7 +100,7 @@ export default async function AuthLayout({
                 width="10"
                 height={h}
                 rx="1"
-                fill="#f6f1e7"
+                fill="#fafaf8"
               />
             ))}
           </svg>

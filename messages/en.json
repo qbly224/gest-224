@@ -1855,6 +1855,11 @@
     "rechercherAria": "Search",
     "deconnexion": "Log out",
     "admin": "Admin",
+    "univers": {
+      "particulier": "Personal",
+      "entreprise": "Business",
+      "association": "Association"
+    },
     "nav": {
       "tableauDeBord": "Dashboard",
       "devis": "Quotes",

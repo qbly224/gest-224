@@ -1,7 +1,8 @@
 import type { Config } from "tailwindcss";
 
-// Direction visuelle provisoire (à ajuster au prototype gest-qbely-prototype.jsx
-// quand il sera fourni) : registre papier, encre verte foncée sur fond ivoire.
+// Design system à trois univers (cf. Document 03 - identité visuelle UniGest) :
+// Warm White / Midnight Navy / Deep Indigo comme socle commun, plus une couleur
+// d'accent par univers (Personnel/Entreprise/Association).
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   // Sélecteur plutôt que media query : suit le bouton de bascule du site
@@ -21,9 +22,21 @@ const config: Config = {
           light: "rgb(var(--color-encre-light) / <alpha-value>)",
         },
         surface: "rgb(var(--color-surface) / <alpha-value>)",
+        accentPersonnel: {
+          DEFAULT: "rgb(var(--color-accent-personnel) / <alpha-value>)",
+          soft: "rgb(var(--color-accent-personnel-soft) / <alpha-value>)",
+        },
+        accentEntreprise: {
+          DEFAULT: "rgb(var(--color-accent-entreprise) / <alpha-value>)",
+          soft: "rgb(var(--color-accent-entreprise-soft) / <alpha-value>)",
+        },
+        accentAssociation: {
+          DEFAULT: "rgb(var(--color-accent-association) / <alpha-value>)",
+          soft: "rgb(var(--color-accent-association-soft) / <alpha-value>)",
+        },
       },
       fontFamily: {
-        titre: ["var(--font-lora)", "serif"],
+        titre: ["var(--font-inter)", "sans-serif"],
         sans: ["var(--font-inter)", "sans-serif"],
         mono: ["var(--font-ibm-plex-mono)", "monospace"],
       },
