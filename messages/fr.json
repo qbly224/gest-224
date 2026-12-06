@@ -859,6 +859,29 @@
       "notes": "Notes",
       "confirmSuppressionPersonne": "Supprimer cette personne de confiance ?"
     },
+    "gardeRobe": {
+      "titre": "Garde-robe",
+      "nouveauBouton": "Nouveau vêtement",
+      "nouveauTitre": "Nouveau vêtement",
+      "modifierTitre": "Modifier le vêtement",
+      "emptyDefault": "Aucun vêtement pour l'instant.",
+      "nomChamp": "Nom",
+      "categorie": "Catégorie",
+      "categories": {
+        "haut": "Haut",
+        "bas": "Bas",
+        "chaussures": "Chaussures",
+        "exterieur": "Vêtement d'extérieur",
+        "accessoire": "Accessoire",
+        "autre": "Autre"
+      },
+      "taille": "Taille",
+      "couleur": "Couleur",
+      "notes": "Notes",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Vêtement enregistré.",
+      "confirmSuppression": "Supprimer ce vêtement ?"
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -1801,7 +1824,8 @@
       "contacts": "Contacts",
       "automatisations": "Automatisations",
       "patrimoine": "Patrimoine",
-      "succession": "Succession"
+      "succession": "Succession",
+      "gardeRobe": "Garde-robe"
     }
   }
 }

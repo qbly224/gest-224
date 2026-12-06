@@ -267,6 +267,7 @@ model Tenant {
   actifsPatrimoniaux     ActifPatrimonial[]
   biensSuccession        BienSuccession[]
   personnesConfianceSuccession PersonneConfianceSuccession[]
+  vetementsPersonnels    VetementPersonnel[]
 
   @@map("tenants")
 }
@@ -1302,6 +1303,33 @@ model BienSuccession {
 
   @@index([tenantId])
   @@map("biens_succession")
+}
+
+enum CategorieVetement {
+  haut
+  bas
+  chaussures
+  exterieur
+  accessoire
+  autre
+}
+
+model VetementPersonnel {
+  id         String            @id @default(uuid())
+  tenantId   String            @map("tenant_id")
+  tenant     Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  nom        String
+  categorie  CategorieVetement @default(autre)
+  taille     String?
+  couleur    String?
+  notes      String?
+
+  createdAt  DateTime          @default(now()) @map("created_at")
+  updatedAt  DateTime          @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@map("vetements_personnels")
 }
 
 model Tache {

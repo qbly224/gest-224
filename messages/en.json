@@ -859,6 +859,29 @@
       "notes": "Notes",
       "confirmSuppressionPersonne": "Delete this trusted person?"
     },
+    "gardeRobe": {
+      "titre": "Wardrobe",
+      "nouveauBouton": "New item",
+      "nouveauTitre": "New item",
+      "modifierTitre": "Edit item",
+      "emptyDefault": "No items yet.",
+      "nomChamp": "Name",
+      "categorie": "Category",
+      "categories": {
+        "haut": "Top",
+        "bas": "Bottom",
+        "chaussures": "Shoes",
+        "exterieur": "Outerwear",
+        "accessoire": "Accessory",
+        "autre": "Other"
+      },
+      "taille": "Size",
+      "couleur": "Color",
+      "notes": "Notes",
+      "enregistrer": "Save",
+      "enregistre": "Item saved.",
+      "confirmSuppression": "Delete this item?"
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -1801,7 +1824,8 @@
       "contacts": "Contacts",
       "automatisations": "Automations",
       "patrimoine": "Assets",
-      "succession": "Estate planning"
+      "succession": "Estate planning",
+      "gardeRobe": "Wardrobe"
     }
   }
 }
