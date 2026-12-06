@@ -327,13 +327,13 @@
       "motDePasseOublie": "Mot de passe oublié ?",
       "seConnecter": "Se connecter",
       "pasDeCompte": "Pas encore de compte ?",
-      "creerEntreprise": "Créer une entreprise",
+      "creerEntreprise": "Créer un compte",
       "reinitialiseMessage": "Mot de passe réinitialisé. Vous pouvez vous connecter.",
       "compteSupprimeMessage": "Votre compte a été supprimé."
     },
     "inscription": {
       "titre": "Créer votre espace",
-      "sousTitre": "Quelques informations sur votre entreprise pour commencer.",
+      "sousTitre": "Quelques informations pour commencer.",
       "plan": "Plan",
       "comparerPlans": "Comparer les plans",
       "modifiablePlus": "modifiable à tout moment depuis votre espace.",

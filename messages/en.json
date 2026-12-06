@@ -327,13 +327,13 @@
       "motDePasseOublie": "Forgot your password?",
       "seConnecter": "Log in",
       "pasDeCompte": "Don't have an account yet?",
-      "creerEntreprise": "Create a company",
+      "creerEntreprise": "Create an account",
       "reinitialiseMessage": "Password reset. You can now log in.",
       "compteSupprimeMessage": "Your account has been deleted."
     },
     "inscription": {
       "titre": "Create your workspace",
-      "sousTitre": "A few details about your company to get started.",
+      "sousTitre": "A few details to get started.",
       "plan": "Plan",
       "comparerPlans": "Compare plans",
       "modifiablePlus": "changeable at any time from your account.",
