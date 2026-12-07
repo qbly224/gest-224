@@ -26,6 +26,10 @@ export default async function DonsPage({
   });
 
   const total = dons.reduce((sum, d) => sum + Number(d.montant), 0);
+  const totalDons = dons.filter((d) => d.type === "don").reduce((sum, d) => sum + Number(d.montant), 0);
+  const totalSubventions = dons
+    .filter((d) => d.type === "subvention")
+    .reduce((sum, d) => sum + Number(d.montant), 0);
 
   return (
     <div>
@@ -69,10 +73,21 @@ export default async function DonsPage({
         </p>
       ) : (
         <>
-          <p className="mt-4 font-sans text-sm text-encre/80">
-            {t("totalLabel", { total: formatEuros(total, locale) })}
-          </p>
-          <div className="mt-2 overflow-x-auto">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-sm border border-encre/20 bg-white/40 p-4">
+              <p className="font-sans text-sm text-encre/75">{t("totalCollecte")}</p>
+              <p className="mt-1 font-mono text-xl text-accentAssociation">{formatEuros(total, locale)}</p>
+            </div>
+            <div className="rounded-sm border border-encre/20 bg-white/40 p-4">
+              <p className="font-sans text-sm text-encre/75">{t("totalDons")}</p>
+              <p className="mt-1 font-mono text-xl text-encre">{formatEuros(totalDons, locale)}</p>
+            </div>
+            <div className="rounded-sm border border-encre/20 bg-white/40 p-4">
+              <p className="font-sans text-sm text-encre/75">{t("totalSubventions")}</p>
+              <p className="mt-1 font-mono text-xl text-encre">{formatEuros(totalSubventions, locale)}</p>
+            </div>
+          </div>
+          <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[540px] border-collapse font-sans text-sm">
               <thead>
                 <tr className="border-b border-encre/20 text-left text-encre/75">
@@ -94,8 +109,16 @@ export default async function DonsPage({
                         {don.donateur}
                       </Link>
                     </td>
-                    <td className="py-3 text-encre/70">
-                      {don.type === "don" ? t("typeDon") : t("typeSubvention")}
+                    <td className="py-3">
+                      <span
+                        className={`rounded-full px-2 py-0.5 font-sans text-[11px] ${
+                          don.type === "don"
+                            ? "bg-accentAssociation-soft text-accentAssociation"
+                            : "bg-accentPersonnel-soft text-accentPersonnel"
+                        }`}
+                      >
+                        {don.type === "don" ? t("typeDon") : t("typeSubvention")}
+                      </span>
                     </td>
                     <td className="py-3 font-mono text-encre/70">
                       {formatEuros(Number(don.montant), locale)}

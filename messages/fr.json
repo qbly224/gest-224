@@ -1152,6 +1152,7 @@
       "reinitialiser": "Réinitialiser",
       "emptyFiltre": "Aucun membre ne correspond à ces critères.",
       "emptyDefault": "Aucun membre pour l'instant.",
+      "nbActifsSurTotal": "{actifs} actifs sur {total}",
       "colNom": "Nom",
       "colRole": "Rôle",
       "colEmail": "Email",
@@ -1221,6 +1222,8 @@
       "impayee": "Impayée",
       "marquerPayee": "Marquer payée",
       "telechargerRecu": "Télécharger le reçu",
+      "totalCollecte": "Collecté",
+      "totalImpaye": "Reste à collecter",
       "confirmSuppression": "Supprimer définitivement cette cotisation ?"
     },
     "reunions": {
@@ -1250,7 +1253,12 @@
       "enregistre": "Réunion enregistrée.",
       "emptyDefault": "Aucune réunion pour l'instant.",
       "nbParticipants": "{count, plural, one {{count} participant} other {{count} participants}}",
-      "confirmSuppression": "Supprimer définitivement cette réunion ?"
+      "confirmSuppression": "Supprimer définitivement cette réunion ?",
+      "aVenir": "À venir",
+      "passees": "Passées",
+      "dansNJours": "Dans {nombre} jour(s)",
+      "aujourdhui": "Aujourd'hui",
+      "demain": "Demain"
     },
     "annonces": {
       "titre": "Annonces",
@@ -1307,6 +1315,9 @@
       "emptyFiltre": "Aucun don ne correspond à ces critères.",
       "emptyDefault": "Aucun don ou subvention pour l'instant.",
       "totalLabel": "Total : {total}",
+      "totalCollecte": "Total collecté",
+      "totalDons": "Dons",
+      "totalSubventions": "Subventions",
       "colDate": "Date",
       "colDonateur": "Donateur",
       "colType": "Type",
@@ -1325,6 +1336,7 @@
       "emptyDefault": "Aucune ligne pour cette année.",
       "total": "Total",
       "soldePrevisionnel": "Solde prévisionnel : {solde}",
+      "soldePrevisionnelLabel": "Solde prévisionnel",
       "voirRapport": "Voir le rapport financier",
       "nouveauTitre": "Nouvelle ligne de budget",
       "modifierTitre": "Modifier la ligne de budget",

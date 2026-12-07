@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/auth";
 import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { formatEuros } from "@/lib/format";
+import { BarreProgression } from "@/components/dashboard/mini-charts";
 import type { Locale } from "@/i18n/config";
 
 export default async function BudgetPage({
@@ -69,18 +70,26 @@ export default async function BudgetPage({
             <p className="mt-3 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
           ) : (
             <>
-              <ul className="mt-3 divide-y divide-encre/10">
+              <ul className="mt-3 space-y-2.5">
                 {recettes.map((ligne) => (
-                  <li key={ligne.id} className="flex items-center justify-between gap-3 py-2">
-                    <Link
-                      href={`/budget/${ligne.id}`}
-                      className="font-sans text-sm text-encre hover:underline"
-                    >
-                      {ligne.categorie}
-                    </Link>
-                    <span className="font-mono text-sm text-encre/80">
-                      {formatEuros(Number(ligne.montantPrevu), locale)}
-                    </span>
+                  <li key={ligne.id}>
+                    <div className="flex items-center justify-between gap-3">
+                      <Link
+                        href={`/budget/${ligne.id}`}
+                        className="font-sans text-sm text-encre hover:underline"
+                      >
+                        {ligne.categorie}
+                      </Link>
+                      <span className="font-mono text-sm text-encre/80">
+                        {formatEuros(Number(ligne.montantPrevu), locale)}
+                      </span>
+                    </div>
+                    <div className="mt-1">
+                      <BarreProgression
+                        fraction={Number(ligne.montantPrevu) / Math.max(totalRecettes, 1)}
+                        couleur="#187B6D"
+                      />
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -106,18 +115,26 @@ export default async function BudgetPage({
             <p className="mt-3 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
           ) : (
             <>
-              <ul className="mt-3 divide-y divide-encre/10">
+              <ul className="mt-3 space-y-2.5">
                 {depenses.map((ligne) => (
-                  <li key={ligne.id} className="flex items-center justify-between gap-3 py-2">
-                    <Link
-                      href={`/budget/${ligne.id}`}
-                      className="font-sans text-sm text-encre hover:underline"
-                    >
-                      {ligne.categorie}
-                    </Link>
-                    <span className="font-mono text-sm text-encre/80">
-                      {formatEuros(Number(ligne.montantPrevu), locale)}
-                    </span>
+                  <li key={ligne.id}>
+                    <div className="flex items-center justify-between gap-3">
+                      <Link
+                        href={`/budget/${ligne.id}`}
+                        className="font-sans text-sm text-encre hover:underline"
+                      >
+                        {ligne.categorie}
+                      </Link>
+                      <span className="font-mono text-sm text-encre/80">
+                        {formatEuros(Number(ligne.montantPrevu), locale)}
+                      </span>
+                    </div>
+                    <div className="mt-1">
+                      <BarreProgression
+                        fraction={Number(ligne.montantPrevu) / Math.max(totalDepenses, 1)}
+                        couleur="#A65B18"
+                      />
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -131,9 +148,13 @@ export default async function BudgetPage({
       </div>
 
       <div className="mt-8 rounded-sm border border-encre/20 bg-white/40 p-5">
-        <p className="font-sans text-sm text-encre/80">
-          {t("soldePrevisionnel", { solde: formatEuros(totalRecettes - totalDepenses, locale) })}
+        <p
+          className="font-mono text-xl"
+          style={{ color: totalRecettes - totalDepenses >= 0 ? "#187B6D" : "#b91c1c" }}
+        >
+          {formatEuros(totalRecettes - totalDepenses, locale)}
         </p>
+        <p className="mt-1 font-sans text-sm text-encre/70">{t("soldePrevisionnelLabel")}</p>
         <Link href="/rapport" className="mt-2 inline-block font-sans text-sm text-encre underline">
           {t("voirRapport")}
         </Link>

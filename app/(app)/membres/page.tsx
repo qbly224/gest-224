@@ -33,10 +33,14 @@ export default async function MembresPage({
       : {}),
   };
 
-  const membres = await prisma.membre.findMany({
-    where,
-    orderBy: [{ nom: "asc" }, { prenom: "asc" }],
-  });
+  const [membres, nbActifs, nbTotal] = await Promise.all([
+    prisma.membre.findMany({
+      where,
+      orderBy: [{ nom: "asc" }, { prenom: "asc" }],
+    }),
+    prisma.membre.count({ where: { tenantId: session.tenantId, actif: true } }),
+    prisma.membre.count({ where: { tenantId: session.tenantId } }),
+  ]);
 
   return (
     <div>
@@ -49,6 +53,12 @@ export default async function MembresPage({
           {t("nouveauBouton")}
         </Link>
       </div>
+
+      {nbTotal > 0 && (
+        <p className="mt-2 font-sans text-sm text-encre/60">
+          {t("nbActifsSurTotal", { actifs: nbActifs, total: nbTotal })}
+        </p>
+      )}
 
       <form className="mt-4 flex flex-wrap items-center gap-2" method="get">
         <input
@@ -99,13 +109,18 @@ export default async function MembresPage({
               </tr>
             </thead>
             <tbody>
-              {membres.map((membre) => (
+              {membres.map((membre) => {
+                const initiales = `${membre.prenom?.charAt(0) ?? ""}${membre.nom?.charAt(0) ?? ""}`.toUpperCase();
+                return (
                 <tr key={membre.id} className="border-b border-encre/10">
                   <td className="py-3">
                     <Link
                       href={`/membres/${membre.id}`}
-                      className="text-encre hover:underline"
+                      className="flex items-center gap-2.5 text-encre hover:underline"
                     >
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accentAssociation-soft font-sans text-[11px] font-medium text-accentAssociation">
+                        {initiales}
+                      </span>
                       {membre.civilite ? `${membre.civilite} ` : ""}
                       {membre.prenom} {membre.nom}
                     </Link>
@@ -127,11 +142,11 @@ export default async function MembresPage({
                   </td>
                   <td className="py-3">
                     <span
-                      className={
+                      className={`rounded-full px-2 py-0.5 font-sans text-[11px] ${
                         membre.actif
-                          ? "font-mono text-xs text-encre"
-                          : "font-mono text-xs text-encre/70"
-                      }
+                          ? "bg-accentAssociation-soft text-accentAssociation"
+                          : "bg-encre/10 text-encre/60"
+                      }`}
                     >
                       {membre.actif ? t("actif") : t("desactive")}
                     </span>
@@ -147,7 +162,8 @@ export default async function MembresPage({
                     </form>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

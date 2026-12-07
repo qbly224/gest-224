@@ -1152,6 +1152,7 @@
       "reinitialiser": "Reset",
       "emptyFiltre": "No member matches these criteria.",
       "emptyDefault": "No members yet.",
+      "nbActifsSurTotal": "{actifs} active out of {total}",
       "colNom": "Name",
       "colRole": "Role",
       "colEmail": "Email",
@@ -1221,6 +1222,8 @@
       "impayee": "Unpaid",
       "marquerPayee": "Mark as paid",
       "telechargerRecu": "Download receipt",
+      "totalCollecte": "Collected",
+      "totalImpaye": "Outstanding",
       "confirmSuppression": "Permanently delete this membership dues entry?"
     },
     "reunions": {
@@ -1250,7 +1253,12 @@
       "enregistre": "Meeting saved.",
       "emptyDefault": "No meetings yet.",
       "nbParticipants": "{count, plural, one {{count} participant} other {{count} participants}}",
-      "confirmSuppression": "Permanently delete this meeting?"
+      "confirmSuppression": "Permanently delete this meeting?",
+      "aVenir": "Upcoming",
+      "passees": "Past",
+      "dansNJours": "In {nombre} day(s)",
+      "aujourdhui": "Today",
+      "demain": "Tomorrow"
     },
     "annonces": {
       "titre": "Announcements",
@@ -1307,6 +1315,9 @@
       "emptyFiltre": "No donation matches these criteria.",
       "emptyDefault": "No donations or grants yet.",
       "totalLabel": "Total: {total}",
+      "totalCollecte": "Total collected",
+      "totalDons": "Donations",
+      "totalSubventions": "Grants",
       "colDate": "Date",
       "colDonateur": "Donor",
       "colType": "Type",
@@ -1325,6 +1336,7 @@
       "emptyDefault": "No line for this year.",
       "total": "Total",
       "soldePrevisionnel": "Forecast balance: {solde}",
+      "soldePrevisionnelLabel": "Forecast balance",
       "voirRapport": "View financial report",
       "nouveauTitre": "New budget line",
       "modifierTitre": "Edit budget line",

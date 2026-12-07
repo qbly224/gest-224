@@ -4,6 +4,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { formatEuros } from "@/lib/format";
 import { BoutonImprimer } from "@/components/rapport/bouton-imprimer";
+import { BarreProgression } from "@/components/dashboard/mini-charts";
 import type { Locale } from "@/i18n/config";
 import type { SessionPayload } from "@/lib/session";
 import type { Tenant } from "@prisma/client";
@@ -137,6 +138,14 @@ export async function RapportAssociation({
               {formatEuros(totalCotisationsEncaissees, locale)}
             </p>
             <p className="mt-1 font-sans text-xs text-encre/70">{t("totalEncaissees")}</p>
+            {totalCotisationsDues > 0 && (
+              <div className="mt-2">
+                <BarreProgression
+                  fraction={totalCotisationsEncaissees / totalCotisationsDues}
+                  couleur="#187B6D"
+                />
+              </div>
+            )}
           </div>
           <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
             <p className="font-mono text-xl text-red-700">
@@ -170,6 +179,7 @@ export async function RapportAssociation({
                   <th className="py-2 text-right font-medium">{t("colPrevu")}</th>
                   <th className="py-2 text-right font-medium">{t("colRealise")}</th>
                   <th className="py-2 text-right font-medium">{t("colEcart")}</th>
+                  <th className="py-2 font-medium" />
                 </tr>
               </thead>
               <tbody>
@@ -188,6 +198,14 @@ export async function RapportAssociation({
                   >
                     {formatEuros(totalRecettesAnnee - budgetRecettesPrevu, locale)}
                   </td>
+                  <td className="w-24 py-2 pl-3">
+                    {budgetRecettesPrevu > 0 && (
+                      <BarreProgression
+                        fraction={totalRecettesAnnee / budgetRecettesPrevu}
+                        couleur="#187B6D"
+                      />
+                    )}
+                  </td>
                 </tr>
                 <tr className="border-b border-encre/10">
                   <td className="py-2 text-encre">{t("depenses")}</td>
@@ -203,6 +221,14 @@ export async function RapportAssociation({
                     }`}
                   >
                     {formatEuros(budgetDepensesPrevu - totalDepenses, locale)}
+                  </td>
+                  <td className="w-24 py-2 pl-3">
+                    {budgetDepensesPrevu > 0 && (
+                      <BarreProgression
+                        fraction={totalDepenses / budgetDepensesPrevu}
+                        couleur="#A65B18"
+                      />
+                    )}
                   </td>
                 </tr>
               </tbody>

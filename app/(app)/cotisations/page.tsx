@@ -4,7 +4,7 @@ import { requireSession } from "@/lib/auth";
 import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { marquerCotisationPayee } from "@/lib/actions/cotisations";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatEuros } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import type { Prisma } from "@prisma/client";
 
@@ -28,11 +28,23 @@ export default async function CotisationsPage({
         : {}),
   };
 
-  const cotisations = await prisma.cotisation.findMany({
-    where,
-    include: { membre: { select: { prenom: true, nom: true } } },
-    orderBy: { createdAt: "desc" },
-  });
+  const [cotisations, agregatCollecte, agregatImpaye] = await Promise.all([
+    prisma.cotisation.findMany({
+      where,
+      include: { membre: { select: { prenom: true, nom: true } } },
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.cotisation.aggregate({
+      where: { tenantId: session.tenantId, datePaiement: { not: null } },
+      _sum: { montant: true },
+    }),
+    prisma.cotisation.aggregate({
+      where: { tenantId: session.tenantId, datePaiement: null },
+      _sum: { montant: true },
+    }),
+  ]);
+  const totalCollecte = Number(agregatCollecte._sum.montant ?? 0);
+  const totalImpaye = Number(agregatImpaye._sum.montant ?? 0);
 
   return (
     <div>
@@ -44,6 +56,17 @@ export default async function CotisationsPage({
         >
           {t("nouveauBouton")}
         </Link>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="rounded-sm border border-encre/20 bg-white/40 p-4">
+          <p className="font-sans text-sm text-encre/75">{t("totalCollecte")}</p>
+          <p className="mt-1 font-mono text-xl text-accentAssociation">{formatEuros(totalCollecte, locale)}</p>
+        </div>
+        <div className="rounded-sm border border-encre/20 bg-white/40 p-4">
+          <p className="font-sans text-sm text-encre/75">{t("totalImpaye")}</p>
+          <p className="mt-1 font-mono text-xl text-encre">{formatEuros(totalImpaye, locale)}</p>
+        </div>
       </div>
 
       <form className="mt-4 flex flex-wrap items-center gap-2" method="get">
@@ -103,11 +126,13 @@ export default async function CotisationsPage({
                   </td>
                   <td className="py-3">
                     {cotisation.datePaiement ? (
-                      <span className="font-mono text-xs text-encre">
+                      <span className="rounded-full bg-accentAssociation-soft px-2 py-0.5 font-sans text-[11px] text-accentAssociation">
                         {t("payeeLe", { date: formatDate(cotisation.datePaiement, locale) })}
                       </span>
                     ) : (
-                      <span className="font-mono text-xs text-encre/70">{t("impayee")}</span>
+                      <span className="rounded-full bg-encre/10 px-2 py-0.5 font-sans text-[11px] text-encre/60">
+                        {t("impayee")}
+                      </span>
                     )}
                   </td>
                   <td className="py-3 text-right">
