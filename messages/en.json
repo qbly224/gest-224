@@ -1057,7 +1057,8 @@
       "client": "Client",
       "emisLe": "Issued on",
       "statut": "Status",
-      "totalTtc": "Total incl. tax"
+      "totalTtc": "Total incl. tax",
+      "resumeListe": "{count} document(s) · {total}"
     },
     "documentDetail": {
       "emisLe": "issued on",
@@ -1096,6 +1097,7 @@
       "reinitialiser": "Reset",
       "emptyFiltre": "No client matches these criteria.",
       "emptyDefault": "No clients yet.",
+      "nbActifsSurTotal": "{actifs} active out of {total}",
       "colNom": "Name / Company name",
       "colVille": "City",
       "colEmail": "Email",
@@ -1372,6 +1374,7 @@
       "nouveauTitre": "New item",
       "modifierTitre": "Edit item",
       "emptyDefault": "No items yet.",
+      "nbActifsSurTotal": "{actifs} active out of {total}",
       "colDesignation": "Description",
       "colPrixHt": "Price excl. tax",
       "colTva": "VAT",
@@ -1914,7 +1917,9 @@
       "champStatut": "Status",
       "champDateDebut": "Start date (optional)",
       "champDateEcheance": "Due date (optional)",
-      "enregistrer": "Save"
+      "enregistrer": "Save",
+      "colonneVide": "No jobs here.",
+      "enRetard": "Overdue"
     }
   },
   "shell": {

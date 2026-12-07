@@ -5,6 +5,21 @@ import { formatDate, formatEuros } from "@/lib/format";
 import { obtenirLocale } from "@/i18n/request";
 import type { StatutDocument } from "@prisma/client";
 
+// Badge de statut façon Stripe Invoicing/QuickBooks : une couleur par
+// famille d'état plutôt qu'un texte neutre pour chaque des 10 valeurs.
+const STYLE_PAR_STATUT: Record<StatutDocument, string> = {
+  brouillon: "bg-encre/10 text-encre/60",
+  envoye: "bg-accentPersonnel-soft text-accentPersonnel",
+  accepte: "bg-accentEntreprise-soft text-accentEntreprise",
+  refuse: "bg-red-50 text-red-700",
+  converti: "bg-accentEntreprise-soft text-accentEntreprise",
+  livre: "bg-accentEntreprise-soft text-accentEntreprise",
+  payee_partiellement: "bg-accentAssociation-soft text-accentAssociation",
+  payee: "bg-accentEntreprise-soft text-accentEntreprise",
+  en_retard: "bg-red-50 text-red-700",
+  annule: "bg-encre/10 text-encre/60",
+};
+
 export type DocumentListRow = {
   id: string;
   numero: string;
@@ -51,9 +66,16 @@ export async function DocumentList({
   const params = { q, statut, depuis, jusqua };
   const enTeteClass = "py-2 font-medium hover:text-encre cursor-pointer select-none";
   const enTeteClassDroite = "py-2 text-right font-medium hover:text-encre cursor-pointer select-none";
+  const totalGeneral = rows.reduce((somme, r) => somme + Number(r.montantTtc), 0);
 
   return (
-    <div className="mt-6 overflow-x-auto">
+    <div className="mt-6">
+      {showMontant && (
+        <p className="mb-2 font-sans text-sm text-encre/60">
+          {t("resumeListe", { count: rows.length, total: formatEuros(totalGeneral, locale) })}
+        </p>
+      )}
+      <div className="overflow-x-auto">
     <table className="w-full min-w-[560px] border-collapse font-sans text-sm">
       <thead>
         <tr className="border-b border-encre/20 text-left text-encre/75">
@@ -94,7 +116,9 @@ export async function DocumentList({
             <td className="py-3 text-encre/80">{row.clientLabel}</td>
             <td className="py-3 text-encre/70">{formatDate(row.dateEmission, locale)}</td>
             <td className="py-3">
-              <span className="font-mono text-xs text-encre/70">
+              <span
+                className={`rounded-full px-2 py-0.5 font-sans text-[11px] ${STYLE_PAR_STATUT[row.statut]}`}
+              >
                 {tStatuts(row.statut)}
               </span>
             </td>
@@ -107,6 +131,7 @@ export async function DocumentList({
         ))}
       </tbody>
     </table>
+      </div>
     </div>
   );
 }

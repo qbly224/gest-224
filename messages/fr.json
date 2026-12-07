@@ -1057,7 +1057,8 @@
       "client": "Client",
       "emisLe": "Émis le",
       "statut": "Statut",
-      "totalTtc": "Total TTC"
+      "totalTtc": "Total TTC",
+      "resumeListe": "{count} document(s) · {total}"
     },
     "documentDetail": {
       "emisLe": "émis le",
@@ -1096,6 +1097,7 @@
       "reinitialiser": "Réinitialiser",
       "emptyFiltre": "Aucun client ne correspond à ces critères.",
       "emptyDefault": "Aucun client pour l'instant.",
+      "nbActifsSurTotal": "{actifs} actifs sur {total}",
       "colNom": "Nom / Raison sociale",
       "colVille": "Ville",
       "colEmail": "Email",
@@ -1372,6 +1374,7 @@
       "nouveauTitre": "Nouvel article",
       "modifierTitre": "Modifier l'article",
       "emptyDefault": "Aucun article pour l'instant.",
+      "nbActifsSurTotal": "{actifs} actifs sur {total}",
       "colDesignation": "Désignation",
       "colPrixHt": "Prix HT",
       "colTva": "TVA",
@@ -1914,7 +1917,9 @@
       "champStatut": "Statut",
       "champDateDebut": "Date de début (optionnelle)",
       "champDateEcheance": "Date d'échéance (optionnelle)",
-      "enregistrer": "Enregistrer"
+      "enregistrer": "Enregistrer",
+      "colonneVide": "Aucun chantier ici.",
+      "enRetard": "En retard"
     }
   },
   "shell": {

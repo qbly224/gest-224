@@ -18,11 +18,11 @@ import { DashboardAssociation } from "@/components/dashboard/dashboard-associati
 import { DashboardParticulier } from "@/components/dashboard/dashboard-particulier";
 import type { SessionPayload } from "@/lib/session";
 
-const COULEUR_DOCUMENTS = "#2a78d6";
-const COULEUR_CLIENTS = "#1baf7a";
-const COULEUR_CATALOGUE = "#4a3aa7";
-const COULEUR_SOLDE_POSITIF = "#0ca30c";
-const COULEUR_SOLDE_NEGATIF = "#d03b3b";
+const COULEUR_DOCUMENTS = "#3446A5";
+const COULEUR_CLIENTS = "#187B6D";
+const COULEUR_CATALOGUE = "#A65B18";
+const COULEUR_SOLDE_POSITIF = "#187B6D";
+const COULEUR_SOLDE_NEGATIF = "#b91c1c";
 
 export default async function TableauDeBordPage({
   searchParams,

@@ -3,8 +3,8 @@ import type { MoisAgregat } from "@/lib/comptabilite/agregats";
 import { formatEuros as formatEurosLocale } from "@/lib/format";
 import { obtenirLocale } from "@/i18n/request";
 
-const COULEUR_RECETTES = "#2a78d6";
-const COULEUR_DEPENSES = "#eb6834";
+const COULEUR_RECETTES = "#187B6D";
+const COULEUR_DEPENSES = "#A65B18";
 
 /**
  * Graphique en barres groupées (recettes / dépenses par mois), en SVG

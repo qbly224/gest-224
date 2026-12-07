@@ -70,9 +70,11 @@ export default async function FacturesRecurrentesPage() {
                 </td>
                 <td className="py-3">
                   <span
-                    className={
-                      m.active ? "font-mono text-xs text-encre" : "font-mono text-xs text-encre/70"
-                    }
+                    className={`rounded-full px-2 py-0.5 font-sans text-[11px] ${
+                      m.active
+                        ? "bg-accentEntreprise-soft text-accentEntreprise"
+                        : "bg-encre/10 text-encre/60"
+                    }`}
                   >
                     {m.active ? t("active") : t("enPause")}
                   </span>

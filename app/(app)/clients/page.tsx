@@ -49,24 +49,28 @@ export default async function ClientsPage({
     orderBy = { ville: direction };
   }
 
-  const clients = await prisma.client.findMany({
-    where: {
-      tenantId: session.tenantId,
-      ...(statut === "actifs" ? { actif: true } : statut === "desactives" ? { actif: false } : {}),
-      ...(terme
-        ? {
-            OR: [
-              { raisonSociale: { contains: terme, mode: "insensitive" } },
-              { nom: { contains: terme, mode: "insensitive" } },
-              { prenom: { contains: terme, mode: "insensitive" } },
-              { email: { contains: terme, mode: "insensitive" } },
-              { ville: { contains: terme, mode: "insensitive" } },
-            ],
-          }
-        : {}),
-    },
-    orderBy,
-  });
+  const [clients, nbActifs, nbTotal] = await Promise.all([
+    prisma.client.findMany({
+      where: {
+        tenantId: session.tenantId,
+        ...(statut === "actifs" ? { actif: true } : statut === "desactives" ? { actif: false } : {}),
+        ...(terme
+          ? {
+              OR: [
+                { raisonSociale: { contains: terme, mode: "insensitive" } },
+                { nom: { contains: terme, mode: "insensitive" } },
+                { prenom: { contains: terme, mode: "insensitive" } },
+                { email: { contains: terme, mode: "insensitive" } },
+                { ville: { contains: terme, mode: "insensitive" } },
+              ],
+            }
+          : {}),
+      },
+      orderBy,
+    }),
+    prisma.client.count({ where: { tenantId: session.tenantId, actif: true } }),
+    prisma.client.count({ where: { tenantId: session.tenantId } }),
+  ]);
 
   return (
     <div>
@@ -87,6 +91,12 @@ export default async function ClientsPage({
           </Link>
         </div>
       </div>
+
+      {nbTotal > 0 && (
+        <p className="mt-2 font-sans text-sm text-encre/60">
+          {t("nbActifsSurTotal", { actifs: nbActifs, total: nbTotal })}
+        </p>
+      )}
 
       <form className="mt-4 flex flex-wrap items-center gap-2" method="get">
         <input
@@ -152,13 +162,22 @@ export default async function ClientsPage({
                   : `${client.civilite ?? ""} ${client.prenom ?? ""} ${
                       client.nom ?? ""
                     }`.trim();
+              const initiales = (label || "?")
+                .split(" ")
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((p) => p.charAt(0).toUpperCase())
+                .join("");
               return (
                 <tr key={client.id} className="border-b border-encre/10">
                   <td className="py-3">
                     <Link
                       href={`/clients/${client.id}`}
-                      className="text-encre hover:underline"
+                      className="flex items-center gap-2.5 text-encre hover:underline"
                     >
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accentEntreprise-soft font-sans text-[11px] font-medium text-accentEntreprise">
+                        {initiales}
+                      </span>
                       {label || "-"}
                     </Link>
                   </td>
@@ -181,11 +200,11 @@ export default async function ClientsPage({
                   </td>
                   <td className="py-3">
                     <span
-                      className={
+                      className={`rounded-full px-2 py-0.5 font-sans text-[11px] ${
                         client.actif
-                          ? "font-mono text-xs text-encre"
-                          : "font-mono text-xs text-encre/70"
-                      }
+                          ? "bg-accentEntreprise-soft text-accentEntreprise"
+                          : "bg-encre/10 text-encre/60"
+                      }`}
                     >
                       {client.actif ? t("actif") : t("desactive")}
                     </span>
