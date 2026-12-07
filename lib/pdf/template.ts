@@ -173,8 +173,8 @@ export function renderDocumentHtml(document: DocumentAvecLignes): string {
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    color: #1f3d2c;
-    background: #f6f1e7;
+    color: #17233b;
+    background: #fafaf8;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 11pt;
   }
@@ -183,28 +183,28 @@ export function renderDocumentHtml(document: DocumentAvecLignes): string {
   .logo { max-height: 18mm; max-width: 50mm; object-fit: contain; margin-bottom: 4mm; display: block; }
   .titre { font-size: 22pt; letter-spacing: 0.04em; margin: 0; }
   .numero { font-family: "Courier New", monospace; font-size: 12pt; margin-top: 2mm; }
-  .statut { font-family: "Courier New", monospace; font-size: 9pt; text-transform: uppercase; color: #1f3d2c99; }
-  .reference { font-size: 9pt; font-style: italic; color: #1f3d2c99; }
+  .statut { font-family: "Courier New", monospace; font-size: 9pt; text-transform: uppercase; color: #17233b99; }
+  .reference { font-size: 9pt; font-style: italic; color: #17233b99; }
   .blocs { display: flex; justify-content: space-between; gap: 10mm; margin: 8mm 0; font-family: Arial, sans-serif; font-size: 9.5pt; }
   .bloc { flex: 1; }
-  .bloc h2 { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em; color: #1f3d2c99; margin: 0 0 2mm; font-family: Arial, sans-serif; }
+  .bloc h2 { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em; color: #17233b99; margin: 0 0 2mm; font-family: Arial, sans-serif; }
   .bloc .nom { font-weight: bold; font-size: 11pt; margin-bottom: 1mm; }
-  .bloc .detail { color: #1f3d2c; line-height: 1.5; }
+  .bloc .detail { color: #17233b; line-height: 1.5; }
   table { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 9.5pt; margin-top: 4mm; }
-  thead th { text-align: left; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.05em; color: #1f3d2c99; border-bottom: 1px solid #1f3d2c55; padding: 2mm 2mm; }
-  tbody td { border-bottom: 1px solid #1f3d2c22; padding: 3mm 2mm; vertical-align: top; }
+  thead th { text-align: left; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.05em; color: #17233b99; border-bottom: 1px solid #17233b55; padding: 2mm 2mm; }
+  tbody td { border-bottom: 1px solid #17233b22; padding: 3mm 2mm; vertical-align: top; }
   td.num, th.num { text-align: right; font-family: "Courier New", monospace; white-space: nowrap; }
   .designation { font-weight: bold; }
-  .description { color: #1f3d2c99; font-size: 8.5pt; margin-top: 1mm; }
+  .description { color: #17233b99; font-size: 8.5pt; margin-top: 1mm; }
   .totaux { margin-top: 6mm; margin-left: auto; width: 75mm; font-family: Arial, sans-serif; font-size: 9.5pt; }
   .ligne-total { display: flex; justify-content: space-between; padding: 1.5mm 0; }
-  .ligne-total.ttc { font-weight: bold; font-size: 11pt; border-top: 1px solid #1f3d2c55; margin-top: 1mm; padding-top: 2mm; }
+  .ligne-total.ttc { font-weight: bold; font-size: 11pt; border-top: 1px solid #17233b55; margin-top: 1mm; padding-top: 2mm; }
   .mention-tva { font-size: 8.5pt; font-style: italic; text-align: right; margin-top: 2mm; font-family: Arial, sans-serif; }
-  .bloc-paiement { margin-top: 10mm; padding-top: 4mm; border-top: 1px solid #1f3d2c33; font-family: Arial, sans-serif; font-size: 9pt; }
-  .mention-penalites { color: #1f3d2c99; font-size: 8pt; margin-top: 2mm; }
+  .bloc-paiement { margin-top: 10mm; padding-top: 4mm; border-top: 1px solid #17233b33; font-family: Arial, sans-serif; font-size: 9pt; }
+  .mention-penalites { color: #17233b99; font-size: 8pt; margin-top: 2mm; }
   .iban { font-family: "Courier New", monospace; margin-top: 2mm; }
-  .notes { margin-top: 8mm; font-family: Arial, sans-serif; font-size: 9pt; color: #1f3d2c; white-space: pre-wrap; }
-  .pied { margin-top: 12mm; padding-top: 3mm; border-top: 1px solid #1f3d2c33; font-family: Arial, sans-serif; font-size: 7.5pt; color: #1f3d2c99; text-align: center; }
+  .notes { margin-top: 8mm; font-family: Arial, sans-serif; font-size: 9pt; color: #17233b; white-space: pre-wrap; }
+  .pied { margin-top: 12mm; padding-top: 3mm; border-top: 1px solid #17233b33; font-family: Arial, sans-serif; font-size: 7.5pt; color: #17233b99; text-align: center; }
 </style>
 </head>
 <body>

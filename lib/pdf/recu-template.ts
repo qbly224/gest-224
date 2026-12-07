@@ -52,17 +52,17 @@ export function renderRecuHtml(params: {
 <meta charset="utf-8" />
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 0; color: #1f3d2c; font-family: Georgia, "Times New Roman", serif; }
+  body { margin: 0; padding: 0; color: #17233b; font-family: Georgia, "Times New Roman", serif; }
   .page { width: 180mm; margin: 0 auto; padding: 14mm 0; }
   .titre { font-size: 20pt; margin: 0; }
-  .numero { font-family: "Courier New", monospace; font-size: 11pt; margin-top: 2mm; color: #1f3d2c99; }
-  .entete { border-bottom: 1px solid #1f3d2c33; padding-bottom: 6mm; margin-bottom: 8mm; }
+  .numero { font-family: "Courier New", monospace; font-size: 11pt; margin-top: 2mm; color: #17233b99; }
+  .entete { border-bottom: 1px solid #17233b33; padding-bottom: 6mm; margin-bottom: 8mm; }
   .bloc { font-family: Arial, sans-serif; font-size: 9.5pt; margin-top: 6mm; }
-  .bloc h2 { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em; color: #1f3d2c99; margin: 0 0 2mm; font-family: Arial, sans-serif; }
+  .bloc h2 { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em; color: #17233b99; margin: 0 0 2mm; font-family: Arial, sans-serif; }
   .detail { line-height: 1.6; }
   .corps { margin-top: 10mm; font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.8; }
   .montant { font-family: "Courier New", monospace; font-size: 16pt; font-weight: bold; margin-top: 6mm; }
-  .pied { margin-top: 16mm; padding-top: 4mm; border-top: 1px solid #1f3d2c33; font-family: Arial, sans-serif; font-size: 7.5pt; color: #1f3d2c99; text-align: center; }
+  .pied { margin-top: 16mm; padding-top: 4mm; border-top: 1px solid #17233b33; font-family: Arial, sans-serif; font-size: 7.5pt; color: #17233b99; text-align: center; }
 </style>
 </head>
 <body>
