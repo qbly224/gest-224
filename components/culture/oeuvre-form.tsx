@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { OeuvreCulturelle } from "@prisma/client";
 import { initialActionState, type ActionState } from "@/lib/actions/types";
@@ -22,6 +22,7 @@ export function OeuvreForm({
 }) {
   const t = useTranslations("app.culture");
   const [state, formAction] = useActionState(action, initialActionState);
+  const [statut, setStatut] = useState(oeuvre?.statut ?? "a_decouvrir");
 
   return (
     <form action={formAction} className="mt-6 space-y-6">
@@ -59,6 +60,7 @@ export function OeuvreForm({
             <option value="film">{t("typeFilm")}</option>
             <option value="serie">{t("typeSerie")}</option>
             <option value="podcast">{t("typePodcast")}</option>
+            <option value="documentaire">{t("typeDocumentaire")}</option>
             <option value="jeu_video">{t("typeJeuVideo")}</option>
             <option value="musique">{t("typeMusique")}</option>
             <option value="autre">{t("typeAutre")}</option>
@@ -87,6 +89,7 @@ export function OeuvreForm({
             id="statut"
             name="statut"
             defaultValue={oeuvre?.statut ?? "a_decouvrir"}
+            onChange={(e) => setStatut(e.target.value as typeof statut)}
             className={selectClass}
           >
             <option value="a_decouvrir">{t("statutADecouvrir")}</option>
@@ -111,8 +114,21 @@ export function OeuvreForm({
       </div>
 
       <div>
+        <label className={labelClass} htmlFor="progression">
+          {t("progressionChamp")}
+        </label>
+        <input
+          id="progression"
+          name="progression"
+          placeholder={t("progressionPlaceholder")}
+          defaultValue={oeuvre?.progression ?? ""}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
         <label className={labelClass} htmlFor="notes">
-          {t("notesChamp")}
+          {statut === "termine" ? t("resumeChamp") : t("notesChamp")}
         </label>
         <textarea
           id="notes"

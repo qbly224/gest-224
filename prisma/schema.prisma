@@ -1064,6 +1064,7 @@ enum TypeOeuvre {
   film
   serie
   podcast
+  documentaire
   jeu_video
   musique
   autre
@@ -1092,6 +1093,9 @@ model OeuvreCulturelle {
   // 1 à 5, optionnel - validé côté applicatif (cf.
   // lib/validation/oeuvre-culturelle.ts).
   note      Int?
+  // Texte libre : "Saison 2, épisode 4", "Page 180/320"... - un seul champ
+  // flexible plutôt que des colonnes dédiées par type d'œuvre.
+  progression String?
   notes     String?
 
   createdAt DateTime     @default(now()) @map("created_at")

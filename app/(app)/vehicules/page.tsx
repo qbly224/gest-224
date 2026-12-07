@@ -5,6 +5,36 @@ import { prisma } from "@/lib/prisma";
 import { formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 
+const JOURS_ALERTE = 30;
+
+function BadgeEcheance({
+  date,
+  label,
+  t,
+}: {
+  date: Date;
+  label: string;
+  t: (cle: string) => string;
+}) {
+  const joursRestants = Math.floor((date.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+  const niveau = joursRestants < 0 ? "expiree" : joursRestants <= JOURS_ALERTE ? "bientot" : "ajour";
+
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-sans text-[11px] ${
+        niveau === "expiree"
+          ? "bg-red-50 text-red-700"
+          : niveau === "bientot"
+            ? "bg-accentAssociation-soft text-accentAssociation"
+            : "bg-accentEntreprise-soft text-accentEntreprise"
+      }`}
+    >
+      {label} ·{" "}
+      {t(niveau === "expiree" ? "echeanceExpiree" : niveau === "bientot" ? "echeanceBientot" : "echeanceAJour")}
+    </span>
+  );
+}
+
 export default async function VehiculesPage() {
   const session = await requireSession();
   const t = await getTranslations("app.vehicules");
@@ -30,28 +60,45 @@ export default async function VehiculesPage() {
       {vehicules.length === 0 ? (
         <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
       ) : (
-        <ul className="mt-6 divide-y divide-encre/10">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {vehicules.map((vehicule) => (
-            <li key={vehicule.id} className="py-4">
-              <Link
-                href={`/vehicules/${vehicule.id}`}
-                className="font-titre text-base text-encre hover:underline"
-              >
+            <Link
+              key={vehicule.id}
+              href={`/vehicules/${vehicule.id}`}
+              className="rounded-sm border border-encre/15 bg-surface p-4 shadow-sm hover:border-encre/30"
+            >
+              <p className="font-titre text-base text-encre">
                 {vehicule.marque} {vehicule.modele}
-              </Link>
+              </p>
               <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-xs text-encre/70">
                 {vehicule.immatriculation && <span>{vehicule.immatriculation}</span>}
                 {vehicule.kilometrage !== null && <span>{vehicule.kilometrage} km</span>}
+              </div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {vehicule.dateAssurance && (
+                  <BadgeEcheance date={vehicule.dateAssurance} label={t("dateAssurance")} t={t} />
+                )}
                 {vehicule.dateControleTechnique && (
-                  <span className="font-mono">
-                    {t("controleTechniqueCourt")}{" "}
-                    {formatDate(vehicule.dateControleTechnique, locale, { dateStyle: "long" })}
-                  </span>
+                  <BadgeEcheance
+                    date={vehicule.dateControleTechnique}
+                    label={t("controleTechniqueCourt")}
+                    t={t}
+                  />
                 )}
               </div>
-            </li>
+              {(vehicule.dateAssurance || vehicule.dateControleTechnique) && (
+                <div className="mt-1.5 flex flex-wrap gap-x-4 font-mono text-[11px] text-encre/50">
+                  {vehicule.dateAssurance && (
+                    <span>{formatDate(vehicule.dateAssurance, locale, { dateStyle: "long" })}</span>
+                  )}
+                  {vehicule.dateControleTechnique && (
+                    <span>{formatDate(vehicule.dateControleTechnique, locale, { dateStyle: "long" })}</span>
+                  )}
+                </div>
+              )}
+            </Link>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

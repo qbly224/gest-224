@@ -1,9 +1,19 @@
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { changerStatutObjectifPersonnel } from "@/lib/actions/objectifs-personnels";
+import { BarreProgression } from "@/components/dashboard/mini-charts";
 import { formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
+import type { StatutObjectif } from "@prisma/client";
+
+const COLONNES: { statut: StatutObjectif; cle: string; couleur: string }[] = [
+  { statut: "en_cours", cle: "statutEnCours", couleur: "#3446A5" },
+  { statut: "atteint", cle: "statutAtteint", couleur: "#187B6D" },
+  { statut: "abandonne", cle: "statutAbandonne", couleur: "#64748B" },
+];
 
 export default async function ObjectifsPage() {
   const session = await requireSession();
@@ -12,8 +22,14 @@ export default async function ObjectifsPage() {
 
   const objectifs = await prisma.objectifPersonnel.findMany({
     where: { tenantId: session.tenantId },
-    orderBy: [{ statut: "asc" }, { echeance: "asc" }],
+    orderBy: { echeance: "asc" },
   });
+
+  const parColonne = new Map<StatutObjectif, typeof objectifs>();
+  for (const colonne of COLONNES) parColonne.set(colonne.statut, []);
+  for (const objectif of objectifs) {
+    parColonne.get(objectif.statut)?.push(objectif);
+  }
 
   return (
     <div>
@@ -30,43 +46,105 @@ export default async function ObjectifsPage() {
       {objectifs.length === 0 ? (
         <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
       ) : (
-        <ul className="mt-6 space-y-4">
-          {objectifs.map((objectif) => (
-            <li key={objectif.id} className="rounded-sm border border-encre/20 bg-white/40 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <Link
-                  href={`/objectifs/${objectif.id}`}
-                  className={`font-titre text-base hover:underline ${
-                    objectif.statut === "abandonne" ? "text-encre/50 line-through" : "text-encre"
-                  }`}
-                >
-                  {objectif.titre}
-                </Link>
-                <div className="flex items-center gap-3 font-sans text-xs text-encre/70">
-                  {objectif.echeance && (
-                    <span className="font-mono">{formatDate(objectif.echeance, locale, { dateStyle: "long" })}</span>
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {COLONNES.map((colonne, indexColonne) => {
+            const cartes = parColonne.get(colonne.statut) ?? [];
+            return (
+              <div key={colonne.statut} className="rounded-sm bg-encre/5 p-3">
+                <div className="flex items-center justify-between px-1">
+                  <h2 className="font-titre text-sm uppercase tracking-wide text-encre/80">
+                    {t(colonne.cle)}
+                  </h2>
+                  <span className="font-mono text-xs text-encre/50">{cartes.length}</span>
+                </div>
+
+                <div className="mt-3 space-y-2">
+                  {cartes.length === 0 ? (
+                    <p className="px-1 py-4 text-center font-sans text-xs text-encre/50">
+                      {t("colonneVide")}
+                    </p>
+                  ) : (
+                    cartes.map((objectif) => (
+                      <div
+                        key={objectif.id}
+                        className="rounded-sm border border-encre/15 bg-surface p-3 shadow-sm"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <Link
+                            href={`/objectifs/${objectif.id}`}
+                            className={`truncate font-sans text-sm hover:underline ${
+                              objectif.statut === "abandonne"
+                                ? "text-encre/50 line-through"
+                                : "text-encre"
+                            }`}
+                          >
+                            {objectif.titre}
+                          </Link>
+                          <span className="shrink-0 font-mono text-xs text-encre/60">
+                            {objectif.progression}%
+                          </span>
+                        </div>
+                        {objectif.echeance && (
+                          <p className="mt-1 font-mono text-xs text-encre/60">
+                            {formatDate(objectif.echeance, locale, { dateStyle: "long" })}
+                          </p>
+                        )}
+                        <div className="mt-2">
+                          <BarreProgression
+                            fraction={objectif.progression / 100}
+                            couleur={colonne.couleur}
+                          />
+                        </div>
+                        <div className="mt-2 flex items-center justify-between">
+                          <form
+                            action={
+                              indexColonne > 0
+                                ? changerStatutObjectifPersonnel.bind(
+                                    null,
+                                    objectif.id,
+                                    COLONNES[indexColonne - 1].statut
+                                  )
+                                : undefined
+                            }
+                          >
+                            <button
+                              type="submit"
+                              disabled={indexColonne === 0}
+                              aria-label={t("deplacerPrecedent")}
+                              className="rounded-sm p-1 text-encre/60 hover:bg-encre/10 disabled:opacity-0"
+                            >
+                              <ChevronLeft size={16} strokeWidth={1.75} />
+                            </button>
+                          </form>
+                          <form
+                            action={
+                              indexColonne < COLONNES.length - 1
+                                ? changerStatutObjectifPersonnel.bind(
+                                    null,
+                                    objectif.id,
+                                    COLONNES[indexColonne + 1].statut
+                                  )
+                                : undefined
+                            }
+                          >
+                            <button
+                              type="submit"
+                              disabled={indexColonne === COLONNES.length - 1}
+                              aria-label={t("deplacerSuivant")}
+                              className="rounded-sm p-1 text-encre/60 hover:bg-encre/10 disabled:opacity-0"
+                            >
+                              <ChevronRight size={16} strokeWidth={1.75} />
+                            </button>
+                          </form>
+                        </div>
+                      </div>
+                    ))
                   )}
-                  <span>
-                    {t(
-                      objectif.statut === "atteint"
-                        ? "statutAtteint"
-                        : objectif.statut === "abandonne"
-                          ? "statutAbandonne"
-                          : "statutEnCours"
-                    )}
-                  </span>
                 </div>
               </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-encre/10">
-                <div
-                  className="h-full rounded-full bg-encre"
-                  style={{ width: `${objectif.progression}%` }}
-                />
-              </div>
-              <p className="mt-1 font-mono text-xs text-encre/60">{objectif.progression}%</p>
-            </li>
-          ))}
-        </ul>
+            );
+          })}
+        </div>
       )}
     </div>
   );

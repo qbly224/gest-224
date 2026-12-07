@@ -1,10 +1,18 @@
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { basculerStatutTache } from "@/lib/actions/taches";
+import { changerStatutTache } from "@/lib/actions/taches";
 import { formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
+import type { StatutTache } from "@prisma/client";
+
+const COLONNES: { statut: StatutTache; cle: string }[] = [
+  { statut: "a_faire", cle: "statutAFaire" },
+  { statut: "en_cours", cle: "statutEnCours" },
+  { statut: "terminee", cle: "statutTerminee" },
+];
 
 export default async function TachesPage() {
   const session = await requireSession();
@@ -13,8 +21,14 @@ export default async function TachesPage() {
 
   const taches = await prisma.tache.findMany({
     where: { tenantId: session.tenantId },
-    orderBy: [{ statut: "asc" }, { echeance: "asc" }],
+    orderBy: [{ priorite: "desc" }, { echeance: "asc" }],
   });
+
+  const parColonne = new Map<StatutTache, typeof taches>();
+  for (const colonne of COLONNES) parColonne.set(colonne.statut, []);
+  for (const tache of taches) {
+    parColonne.get(tache.statut)?.push(tache);
+  }
 
   return (
     <div>
@@ -31,42 +45,111 @@ export default async function TachesPage() {
       {taches.length === 0 ? (
         <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
       ) : (
-        <ul className="mt-6 divide-y divide-encre/10">
-          {taches.map((tache) => (
-            <li key={tache.id} className="flex items-start gap-3 py-4">
-              <form action={basculerStatutTache.bind(null, tache.id)} className="pt-1">
-                <button
-                  type="submit"
-                  aria-label={t("basculerStatut")}
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border ${
-                    tache.statut === "terminee"
-                      ? "border-encre bg-encre text-ivoire"
-                      : "border-encre/40"
-                  }`}
-                >
-                  {tache.statut === "terminee" && "✓"}
-                </button>
-              </form>
-              <div className="min-w-0 flex-1">
-                <Link
-                  href={`/taches/${tache.id}`}
-                  className={`font-titre text-base hover:underline ${
-                    tache.statut === "terminee" ? "text-encre/50 line-through" : "text-encre"
-                  }`}
-                >
-                  {tache.titre}
-                </Link>
-                <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-xs text-encre/70">
-                  {tache.echeance && (
-                    <span className="font-mono">{formatDate(tache.echeance, locale, { dateStyle: "long" })}</span>
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {COLONNES.map((colonne, indexColonne) => {
+            const cartes = parColonne.get(colonne.statut) ?? [];
+            return (
+              <div key={colonne.statut} className="rounded-sm bg-encre/5 p-3">
+                <div className="flex items-center justify-between px-1">
+                  <h2 className="font-titre text-sm uppercase tracking-wide text-encre/80">
+                    {t(colonne.cle)}
+                  </h2>
+                  <span className="font-mono text-xs text-encre/50">{cartes.length}</span>
+                </div>
+
+                <div className="mt-3 space-y-2">
+                  {cartes.length === 0 ? (
+                    <p className="px-1 py-4 text-center font-sans text-xs text-encre/50">
+                      {t("colonneVide")}
+                    </p>
+                  ) : (
+                    cartes.map((tache) => (
+                      <div
+                        key={tache.id}
+                        className="rounded-sm border border-encre/15 bg-surface p-3 shadow-sm"
+                      >
+                        <Link
+                          href={`/taches/${tache.id}`}
+                          className="font-sans text-sm text-encre hover:underline"
+                        >
+                          {tache.titre}
+                        </Link>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs text-encre/60">
+                          {tache.echeance && (
+                            <span className="font-mono">
+                              {formatDate(tache.echeance, locale, { dateStyle: "long" })}
+                            </span>
+                          )}
+                          <span
+                            className={
+                              tache.priorite === "haute"
+                                ? "text-accentAssociation font-medium"
+                                : tache.priorite === "basse"
+                                  ? "text-encre/50"
+                                  : ""
+                            }
+                          >
+                            {t(
+                              `priorite${
+                                tache.priorite === "basse"
+                                  ? "Basse"
+                                  : tache.priorite === "haute"
+                                    ? "Haute"
+                                    : "Normale"
+                              }`
+                            )}
+                          </span>
+                        </div>
+                        <div className="mt-2 flex items-center justify-between">
+                          <form
+                            action={
+                              indexColonne > 0
+                                ? changerStatutTache.bind(
+                                    null,
+                                    tache.id,
+                                    COLONNES[indexColonne - 1].statut
+                                  )
+                                : undefined
+                            }
+                          >
+                            <button
+                              type="submit"
+                              disabled={indexColonne === 0}
+                              aria-label={t("deplacerPrecedent")}
+                              className="rounded-sm p-1 text-encre/60 hover:bg-encre/10 disabled:opacity-0"
+                            >
+                              <ChevronLeft size={16} strokeWidth={1.75} />
+                            </button>
+                          </form>
+                          <form
+                            action={
+                              indexColonne < COLONNES.length - 1
+                                ? changerStatutTache.bind(
+                                    null,
+                                    tache.id,
+                                    COLONNES[indexColonne + 1].statut
+                                  )
+                                : undefined
+                            }
+                          >
+                            <button
+                              type="submit"
+                              disabled={indexColonne === COLONNES.length - 1}
+                              aria-label={t("deplacerSuivant")}
+                              className="rounded-sm p-1 text-encre/60 hover:bg-encre/10 disabled:opacity-0"
+                            >
+                              <ChevronRight size={16} strokeWidth={1.75} />
+                            </button>
+                          </form>
+                        </div>
+                      </div>
+                    ))
                   )}
-                  <span>{t(`priorite${tache.priorite === "basse" ? "Basse" : tache.priorite === "haute" ? "Haute" : "Normale"}`)}</span>
-                  {tache.statut === "en_cours" && <span>{t("statutEnCours")}</span>}
                 </div>
               </div>
-            </li>
-          ))}
-        </ul>
+            );
+          })}
+        </div>
       )}
     </div>
   );

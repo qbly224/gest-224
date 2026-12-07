@@ -15,6 +15,7 @@ function parseOeuvreForm(formData: FormData) {
     auteur: formData.get("auteur") || undefined,
     statut: formData.get("statut") || "a_decouvrir",
     note: formData.get("note") || undefined,
+    progression: formData.get("progression") || undefined,
     notes: formData.get("notes") || undefined,
   });
 }
@@ -38,6 +39,7 @@ export async function createOeuvreCulturelle(
       auteur: data.auteur || null,
       statut: data.statut,
       note: data.note ?? null,
+      progression: data.progression || null,
       notes: data.notes || null,
     },
   });
@@ -73,6 +75,7 @@ export async function updateOeuvreCulturelle(
       auteur: data.auteur || null,
       statut: data.statut,
       note: data.note ?? null,
+      progression: data.progression || null,
       notes: data.notes || null,
     },
   });

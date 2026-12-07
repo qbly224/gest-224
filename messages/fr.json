@@ -612,7 +612,10 @@
       "progression": "Progression (%)",
       "enregistrer": "Enregistrer",
       "enregistre": "Objectif enregistré.",
-      "confirmSuppression": "Supprimer cet objectif ?"
+      "confirmSuppression": "Supprimer cet objectif ?",
+      "deplacerPrecedent": "Déplacer vers la colonne précédente",
+      "deplacerSuivant": "Déplacer vers la colonne suivante",
+      "colonneVide": "Aucun objectif ici."
     },
     "mesDocuments": {
       "titre": "Mes documents",
@@ -653,7 +656,10 @@
       "notes": "Notes",
       "enregistrer": "Enregistrer",
       "enregistre": "Véhicule enregistré.",
-      "confirmSuppression": "Supprimer ce véhicule ?"
+      "confirmSuppression": "Supprimer ce véhicule ?",
+      "echeanceExpiree": "Expiré",
+      "echeanceBientot": "Bientôt",
+      "echeanceAJour": "À jour"
     },
     "logements": {
       "titre": "Logement",
@@ -691,7 +697,9 @@
       "notes": "Notes / carnet de voyage",
       "enregistrer": "Enregistrer",
       "enregistre": "Voyage enregistré.",
-      "confirmSuppression": "Supprimer ce voyage ?"
+      "confirmSuppression": "Supprimer ce voyage ?",
+      "sectionVisites": "Visités",
+      "sectionEnvie": "Envie d'y aller"
     },
     "achats": {
       "titre": "Achats et inventaire",
@@ -766,6 +774,7 @@
       "typeFilm": "Film",
       "typeSerie": "Série",
       "typePodcast": "Podcast",
+      "typeDocumentaire": "Documentaire",
       "typeJeuVideo": "Jeu vidéo",
       "typeMusique": "Musique",
       "typeAutre": "Autre",
@@ -777,10 +786,20 @@
       "statutAbandonne": "Abandonné",
       "note": "Note",
       "sansNote": "Sans note",
-      "notesChamp": "Notes / avis",
+      "progressionChamp": "Progression",
+      "progressionPlaceholder": "Ex. Saison 2, épisode 4 - ou Page 180/320",
+      "notesChamp": "Notes",
+      "resumeChamp": "Résumé / avis",
       "enregistrer": "Enregistrer",
       "enregistre": "Œuvre enregistrée.",
-      "confirmSuppression": "Supprimer cette œuvre ?"
+      "confirmSuppression": "Supprimer cette œuvre ?",
+      "groupeLivres": "Livres",
+      "groupeFilmsSeries": "Films & séries",
+      "groupePodcasts": "Podcasts & documentaires",
+      "groupeJeux": "Jeux vidéo",
+      "groupeMusique": "Musique",
+      "groupeAutre": "Autre",
+      "aucuneNote": "Aucune note"
     },
     "sante": {
       "titre": "Santé",
@@ -992,7 +1011,10 @@
       "basculerStatut": "Marquer comme terminée",
       "enregistrer": "Enregistrer",
       "enregistre": "Tâche enregistrée.",
-      "confirmSuppression": "Supprimer cette tâche ?"
+      "confirmSuppression": "Supprimer cette tâche ?",
+      "deplacerPrecedent": "Déplacer vers la colonne précédente",
+      "deplacerSuivant": "Déplacer vers la colonne suivante",
+      "colonneVide": "Aucune tâche ici."
     },
     "statuts": {
       "brouillon": "Brouillon",

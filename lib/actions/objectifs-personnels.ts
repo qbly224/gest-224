@@ -79,6 +79,30 @@ export async function updateObjectifPersonnel(
   return { success: true };
 }
 
+// Déplacement d'une carte entre colonnes du Kanban (/objectifs) : passer en
+// "atteint" fixe la progression à 100%, en revenir à "en_cours" la laisse
+// inchangée (on ne force pas à 0, l'utilisateur garde sa progression saisie).
+export async function changerStatutObjectifPersonnel(
+  objectifId: string,
+  statut: "en_cours" | "atteint" | "abandonne"
+): Promise<void> {
+  const session = await requireSession();
+  const existing = await prisma.objectifPersonnel.findFirst({
+    where: { id: objectifId, tenantId: session.tenantId },
+  });
+  if (!existing) return;
+
+  await prisma.objectifPersonnel.update({
+    where: { id: objectifId },
+    data: {
+      statut,
+      progression: statut === "atteint" ? 100 : existing.progression,
+    },
+  });
+
+  revalidatePath("/objectifs");
+}
+
 export async function supprimerObjectifPersonnel(objectifId: string): Promise<void> {
   const session = await requireSession();
   const existing = await prisma.objectifPersonnel.findFirst({

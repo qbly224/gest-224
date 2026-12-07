@@ -612,7 +612,10 @@
       "progression": "Progress (%)",
       "enregistrer": "Save",
       "enregistre": "Goal saved.",
-      "confirmSuppression": "Delete this goal?"
+      "confirmSuppression": "Delete this goal?",
+      "deplacerPrecedent": "Move to previous column",
+      "deplacerSuivant": "Move to next column",
+      "colonneVide": "No goals here."
     },
     "mesDocuments": {
       "titre": "My documents",
@@ -653,7 +656,10 @@
       "notes": "Notes",
       "enregistrer": "Save",
       "enregistre": "Vehicle saved.",
-      "confirmSuppression": "Delete this vehicle?"
+      "confirmSuppression": "Delete this vehicle?",
+      "echeanceExpiree": "Expired",
+      "echeanceBientot": "Due soon",
+      "echeanceAJour": "Up to date"
     },
     "logements": {
       "titre": "Housing",
@@ -691,7 +697,9 @@
       "notes": "Notes / travel journal",
       "enregistrer": "Save",
       "enregistre": "Trip saved.",
-      "confirmSuppression": "Delete this trip?"
+      "confirmSuppression": "Delete this trip?",
+      "sectionVisites": "Visited",
+      "sectionEnvie": "Want to go"
     },
     "achats": {
       "titre": "Purchases and inventory",
@@ -766,6 +774,7 @@
       "typeFilm": "Movie",
       "typeSerie": "TV show",
       "typePodcast": "Podcast",
+      "typeDocumentaire": "Documentary",
       "typeJeuVideo": "Video game",
       "typeMusique": "Music",
       "typeAutre": "Other",
@@ -777,10 +786,20 @@
       "statutAbandonne": "Dropped",
       "note": "Rating",
       "sansNote": "No rating",
-      "notesChamp": "Notes / review",
+      "progressionChamp": "Progress",
+      "progressionPlaceholder": "E.g. Season 2, episode 4 - or Page 180/320",
+      "notesChamp": "Notes",
+      "resumeChamp": "Summary / review",
       "enregistrer": "Save",
       "enregistre": "Entry saved.",
-      "confirmSuppression": "Delete this entry?"
+      "confirmSuppression": "Delete this entry?",
+      "groupeLivres": "Books",
+      "groupeFilmsSeries": "Movies & TV shows",
+      "groupePodcasts": "Podcasts & documentaries",
+      "groupeJeux": "Video games",
+      "groupeMusique": "Music",
+      "groupeAutre": "Other",
+      "aucuneNote": "No rating"
     },
     "sante": {
       "titre": "Health",
@@ -992,7 +1011,10 @@
       "basculerStatut": "Mark as done",
       "enregistrer": "Save",
       "enregistre": "Task saved.",
-      "confirmSuppression": "Delete this task?"
+      "confirmSuppression": "Delete this task?",
+      "deplacerPrecedent": "Move to previous column",
+      "deplacerSuivant": "Move to next column",
+      "colonneVide": "No tasks here."
     },
     "statuts": {
       "brouillon": "Draft",

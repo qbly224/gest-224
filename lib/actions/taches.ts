@@ -92,19 +92,18 @@ export async function supprimerTache(tacheId: string): Promise<void> {
   redirect(withToast("/taches", "Tâche supprimée."));
 }
 
-// Bascule rapide depuis la liste (case à cocher) : terminée <-> à faire,
-// sans passer par le formulaire complet.
-export async function basculerStatutTache(tacheId: string): Promise<void> {
+// Déplacement d'une carte entre colonnes du Kanban (/taches).
+export async function changerStatutTache(
+  tacheId: string,
+  statut: "a_faire" | "en_cours" | "terminee"
+): Promise<void> {
   const session = await requireSession();
   const existing = await prisma.tache.findFirst({
     where: { id: tacheId, tenantId: session.tenantId },
   });
   if (!existing) return;
 
-  await prisma.tache.update({
-    where: { id: tacheId },
-    data: { statut: existing.statut === "terminee" ? "a_faire" : "terminee" },
-  });
+  await prisma.tache.update({ where: { id: tacheId }, data: { statut } });
 
   revalidatePath("/taches");
 }
