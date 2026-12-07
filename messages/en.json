@@ -1860,6 +1860,19 @@
       "entreprise": "Business",
       "association": "Association"
     },
+    "espaceSwitcher": {
+      "creerUnEspace": "Create a space",
+      "espaceDeType": "{type} space",
+      "retour": "Back",
+      "nomEspacePersonnel": "Your space's name",
+      "nomChamp": "Name",
+      "siret": "SIRET",
+      "numeroRna": "RNA number (optional)",
+      "adresse": "Address",
+      "codePostal": "Postal code",
+      "ville": "City",
+      "creer": "Create and open"
+    },
     "nav": {
       "tableauDeBord": "Dashboard",
       "devis": "Quotes",

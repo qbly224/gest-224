@@ -6,6 +6,7 @@ import { Menu, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SidebarNav } from "@/components/app/sidebar-nav";
 import { Toast } from "@/components/app/toast";
+import type { EspaceLie } from "@/lib/univers-accent";
 import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 
 export function AppShell({
@@ -13,12 +14,16 @@ export function AppShell({
   typeCompte,
   role,
   estAdminPlateforme,
+  espaceActuelUserId,
+  espaces,
   children,
 }: {
   raisonSociale: string;
   typeCompte: TypeCompte;
   role: RoleUtilisateur;
   estAdminPlateforme: boolean;
+  espaceActuelUserId: string;
+  espaces: EspaceLie[];
   children: React.ReactNode;
 }) {
   const t = useTranslations("shell");
@@ -36,6 +41,8 @@ export function AppShell({
             typeCompte={typeCompte}
             role={role}
             estAdminPlateforme={estAdminPlateforme}
+            espaceActuelUserId={espaceActuelUserId}
+            espaces={espaces}
           />
         </div>
       </aside>
@@ -65,6 +72,8 @@ export function AppShell({
                 typeCompte={typeCompte}
                 role={role}
                 estAdminPlateforme={estAdminPlateforme}
+                espaceActuelUserId={espaceActuelUserId}
+                espaces={espaces}
                 onNavigate={() => setOuvert(false)}
               />
             </div>

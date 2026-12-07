@@ -55,6 +55,8 @@ import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { signOut } from "@/lib/actions/auth";
 import { LocaleSwitcher } from "@/components/app/locale-switcher";
 import { peutAcceder, type DomaineAcces } from "@/lib/permissions-shared";
+import { EspaceSwitcher } from "@/components/app/espace-switcher";
+import type { EspaceLie } from "@/lib/univers-accent";
 
 const DOCUMENT_LINKS = [
   { href: "/devis", cle: "devis", Icon: FileText },
@@ -134,36 +136,19 @@ const LIENS_PARTICULIER = [
   { href: "/entreprise", cle: "monEspace", Icon: Building2 },
 ] as const;
 
-// Couleur d'accent par univers (cf. Document 03, §3.2) : simple repère
-// d'identification du contexte actif, jamais utilisée pour recolorer
-// l'ensemble d'une page (cf. §3.3, "règle de cohérence").
-const ACCENT_PAR_UNIVERS: Record<TypeCompte, { dot: string; badgeBg: string; badgeText: string }> = {
-  particulier: {
-    dot: "bg-accentPersonnel",
-    badgeBg: "bg-accentPersonnel-soft",
-    badgeText: "text-accentPersonnel",
-  },
-  entreprise: {
-    dot: "bg-accentEntreprise",
-    badgeBg: "bg-accentEntreprise-soft",
-    badgeText: "text-accentEntreprise",
-  },
-  association: {
-    dot: "bg-accentAssociation",
-    badgeBg: "bg-accentAssociation-soft",
-    badgeText: "text-accentAssociation",
-  },
-};
-
 export function SidebarNav({
   raisonSociale,
   typeCompte,
   role,
   estAdminPlateforme,
+  espaceActuelUserId,
+  espaces,
   onNavigate,
 }: {
   raisonSociale: string;
   typeCompte: TypeCompte;
+  espaceActuelUserId: string;
+  espaces: EspaceLie[];
   role: RoleUtilisateur;
   estAdminPlateforme: boolean;
   onNavigate?: () => void;
@@ -173,21 +158,17 @@ export function SidebarNav({
 
   const surUnDocument = DOCUMENT_LINKS.some((l) => pathname.startsWith(l.href));
   const [documentsOuvert, setDocumentsOuvert] = useState(surUnDocument);
-  const accent = ACCENT_PAR_UNIVERS[typeCompte];
 
   return (
     <div className="flex h-full flex-col">
       <div className="border-b border-encre/15 px-5 py-5">
-        <div className="flex items-center gap-2">
-          <span className={`h-2 w-2 shrink-0 rounded-full ${accent.dot}`} aria-hidden="true" />
-          <span className="font-titre text-lg text-encre">UniGest</span>
-        </div>
-        <p className="mt-0.5 truncate font-mono text-xs text-encre/75">{raisonSociale}</p>
-        <span
-          className={`mt-2 inline-block rounded-sm px-2 py-0.5 font-sans text-[11px] font-medium ${accent.badgeBg} ${accent.badgeText}`}
-        >
-          {t(`univers.${typeCompte}`)}
-        </span>
+        <span className="font-titre text-lg text-encre">UniGest</span>
+        <EspaceSwitcher
+          raisonSociale={raisonSociale}
+          typeCompte={typeCompte}
+          espaceActuelUserId={espaceActuelUserId}
+          espaces={espaces}
+        />
       </div>
 
       <form action="/recherche" className="border-b border-encre/15 px-3 py-3">

@@ -4,7 +4,11 @@ import type { Config } from "tailwindcss";
 // Warm White / Midnight Navy / Deep Indigo comme socle commun, plus une couleur
 // d'accent par univers (Personnel/Entreprise/Association).
 const config: Config = {
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  // lib/ inclus : lib/univers-accent.ts contient des noms de classes
+  // utilitaires (bg-accentPersonnel...) réutilisés par plusieurs composants -
+  // sans lui, Tailwind ne les détecte dans aucun fichier scanné et les
+  // supprime silencieusement du CSS généré.
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   // Sélecteur plutôt que media query : suit le bouton de bascule du site
   // public (components/public/theme-toggle.tsx), jamais la préférence
   // système seule - et n'affecte jamais l'application authentifiée, qui ne
