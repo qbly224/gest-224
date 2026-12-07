@@ -554,7 +554,29 @@
       "description": "Description",
       "enregistrer": "Enregistrer",
       "enregistre": "Événement enregistré.",
-      "confirmSuppression": "Supprimer cet événement ?"
+      "confirmSuppression": "Supprimer cet événement ?",
+      "moisPrecedent": "Mois précédent",
+      "moisSuivant": "Mois suivant",
+      "aujourdhui": "Aujourd'hui",
+      "joursAbreges": {
+        "lun": "Lun",
+        "mar": "Mar",
+        "mer": "Mer",
+        "jeu": "Jeu",
+        "ven": "Ven",
+        "sam": "Sam",
+        "dim": "Dim"
+      },
+      "plusAutres": "+{nombre} autre(s)",
+      "emptyJour": "Rien de prévu ce jour-là.",
+      "ajouterEvenement": "+ Événement",
+      "ajouterTache": "+ Tâche",
+      "heure": "Heure",
+      "ajouter": "Ajouter",
+      "priorite": "Priorité",
+      "prioriteBasse": "Basse",
+      "prioriteNormale": "Normale",
+      "prioriteHaute": "Haute"
     },
     "notes": {
       "titre": "Notes",

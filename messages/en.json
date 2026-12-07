@@ -554,7 +554,29 @@
       "description": "Description",
       "enregistrer": "Save",
       "enregistre": "Event saved.",
-      "confirmSuppression": "Delete this event?"
+      "confirmSuppression": "Delete this event?",
+      "moisPrecedent": "Previous month",
+      "moisSuivant": "Next month",
+      "aujourdhui": "Today",
+      "joursAbreges": {
+        "lun": "Mon",
+        "mar": "Tue",
+        "mer": "Wed",
+        "jeu": "Thu",
+        "ven": "Fri",
+        "sam": "Sat",
+        "dim": "Sun"
+      },
+      "plusAutres": "+{nombre} more",
+      "emptyJour": "Nothing planned that day.",
+      "ajouterEvenement": "+ Event",
+      "ajouterTache": "+ Task",
+      "heure": "Time",
+      "ajouter": "Add",
+      "priorite": "Priority",
+      "prioriteBasse": "Low",
+      "prioriteNormale": "Normal",
+      "prioriteHaute": "High"
     },
     "notes": {
       "titre": "Notes",
