@@ -1,9 +1,18 @@
 import Link from "next/link";
+import { Scale, FileSignature, Users, User } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatEuros } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
+import type { RoleConfianceSuccession } from "@prisma/client";
+
+const ICONES_PAR_ROLE: Record<RoleConfianceSuccession, typeof Scale> = {
+  notaire: Scale,
+  executeur_testamentaire: FileSignature,
+  heritier: Users,
+  autre: User,
+};
 
 export default async function SuccessionPage() {
   const session = await requireSession();
@@ -39,30 +48,27 @@ export default async function SuccessionPage() {
       {biens.length === 0 ? (
         <p className="mt-4 font-sans text-sm text-encre/75">{t("emptyBiens")}</p>
       ) : (
-        <ul className="mt-4 divide-y divide-encre/10">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {biens.map((bien) => (
-            <li key={bien.id} className="flex items-center justify-between gap-3 py-4">
-              <div>
-                <Link
-                  href={`/succession/${bien.id}`}
-                  className="font-titre text-base text-encre hover:underline"
-                >
-                  {bien.nom}
-                </Link>
-                {bien.documentPersonnel && (
-                  <div className="mt-1 font-sans text-xs text-encre/70">
-                    {t("documentCourt")} {bien.documentPersonnel.titre}
-                  </div>
-                )}
-              </div>
-              {bien.valeurEstimee !== null && (
-                <span className="font-mono text-sm text-encre">
-                  {formatEuros(Number(bien.valeurEstimee), locale)}
-                </span>
+            <Link
+              key={bien.id}
+              href={`/succession/${bien.id}`}
+              className="flex flex-col rounded-sm border border-encre/15 bg-surface p-4 shadow-sm hover:border-encre/30"
+            >
+              <p className="font-sans text-sm text-encre">{bien.nom}</p>
+              {bien.documentPersonnel && (
+                <p className="mt-1 font-sans text-xs text-encre/70">
+                  {t("documentCourt")} {bien.documentPersonnel.titre}
+                </p>
               )}
-            </li>
+              {bien.valeurEstimee !== null && (
+                <p className="mt-2 font-mono text-sm text-encre">
+                  {formatEuros(Number(bien.valeurEstimee), locale)}
+                </p>
+              )}
+            </Link>
           ))}
-        </ul>
+        </div>
       )}
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
@@ -78,19 +84,26 @@ export default async function SuccessionPage() {
       {personnes.length === 0 ? (
         <p className="mt-4 font-sans text-sm text-encre/75">{t("emptyPersonnes")}</p>
       ) : (
-        <ul className="mt-4 divide-y divide-encre/10">
-          {personnes.map((personne) => (
-            <li key={personne.id} className="py-4">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {personnes.map((personne) => {
+            const Icone = ICONES_PAR_ROLE[personne.role];
+            return (
               <Link
+                key={personne.id}
                 href={`/succession/personnes/${personne.id}`}
-                className="font-titre text-base text-encre hover:underline"
+                className="flex items-center gap-3 rounded-sm border border-encre/15 bg-surface p-4 shadow-sm hover:border-encre/30"
               >
-                {personne.nom}
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-accentPersonnel-soft text-accentPersonnel">
+                  <Icone size={18} strokeWidth={1.75} />
+                </div>
+                <div>
+                  <p className="font-sans text-sm text-encre">{personne.nom}</p>
+                  <p className="font-sans text-xs text-encre/70">{t(`roles.${personne.role}`)}</p>
+                </div>
               </Link>
-              <div className="mt-1 font-sans text-xs text-encre/70">{t(`roles.${personne.role}`)}</div>
-            </li>
-          ))}
-        </ul>
+            );
+          })}
+        </div>
       )}
     </div>
   );

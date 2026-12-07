@@ -36,7 +36,11 @@ export default async function NotesPage() {
           {notes.map((note) => (
             <div
               key={note.id}
-              className="flex flex-col rounded-sm border border-encre/20 bg-white/40 p-4"
+              className={`flex flex-col rounded-sm border p-4 shadow-sm ${
+                note.epinglee
+                  ? "border-accentAssociation/30 bg-accentAssociation-soft"
+                  : "border-encre/20 bg-white/40"
+              }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <Link

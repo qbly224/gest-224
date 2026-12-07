@@ -718,6 +718,9 @@
       "dateAchat": "Date d'achat",
       "finGarantie": "Fin de garantie",
       "garantieJusqua": "garantie jusqu'au",
+      "garantieExpiree": "Garantie expirée",
+      "garantieBientot": "Garantie bientôt expirée",
+      "garantieAJour": "Sous garantie",
       "notes": "Notes",
       "enregistrer": "Enregistrer",
       "enregistre": "Objet enregistré.",
@@ -739,6 +742,7 @@
       "dateFin": "Date de fin",
       "dateFinAide": "Laisser vide si en cours.",
       "enCours": "en cours",
+      "posteActuel": "Poste actuel",
       "description": "Description",
       "enregistrer": "Enregistrer",
       "enregistre": "Étape enregistrée.",
@@ -753,6 +757,7 @@
       "nbSeances": "Séances",
       "dureeTotale": "Durée totale",
       "minutesCourt": "min",
+      "activiteRecente": "Activité des 8 dernières semaines",
       "activite": "Activité",
       "activitePlaceholder": "Course, musculation, yoga...",
       "date": "Date",
@@ -809,6 +814,9 @@
       "emptyDefault": "Aucun rendez-vous à venir.",
       "aVenir": "À venir",
       "passes": "Passés",
+      "dansNJours": "Dans {nombre} jour(s)",
+      "aujourdhui": "Aujourd'hui",
+      "demain": "Demain",
       "motif": "Motif",
       "motifPlaceholder": "Dentiste, médecin généraliste...",
       "professionnel": "Professionnel de santé",
@@ -865,7 +873,11 @@
       "notes": "Notes",
       "enregistrer": "Enregistrer",
       "enregistre": "Contact enregistré.",
-      "confirmSuppression": "Supprimer ce contact ?"
+      "confirmSuppression": "Supprimer ce contact ?",
+      "prochainsAnniversaires": "Prochains anniversaires",
+      "dansNJours": "Dans {nombre} jour(s)",
+      "aujourdhui": "Aujourd'hui",
+      "demain": "Demain"
     },
     "automatisations": {
       "titre": "Automatisations",
@@ -897,6 +909,7 @@
       "modifierTitre": "Modifier l'actif",
       "emptyDefault": "Aucun actif pour l'instant.",
       "totalEstime": "Valeur totale estimée :",
+      "repartition": "Répartition par type",
       "nomChamp": "Nom",
       "type": "Type",
       "types": {
@@ -989,7 +1002,10 @@
       "notes": "Notes",
       "enregistrer": "Enregistrer",
       "enregistre": "Plante enregistrée.",
-      "confirmSuppression": "Supprimer cette plante ?"
+      "confirmSuppression": "Supprimer cette plante ?",
+      "arrosageEnRetard": "À arroser",
+      "arrosageBientot": "Bientôt à arroser",
+      "arrosageAJour": "Arrosage à jour"
     },
     "taches": {
       "titre": "Tâches",

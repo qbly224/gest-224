@@ -5,6 +5,26 @@ import { prisma } from "@/lib/prisma";
 import { formatDate, formatEuros } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 
+const JOURS_ALERTE = 30;
+
+function BadgeGarantie({ date, t }: { date: Date; t: (cle: string) => string }) {
+  const joursRestants = Math.floor((date.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+  const niveau = joursRestants < 0 ? "expiree" : joursRestants <= JOURS_ALERTE ? "bientot" : "ajour";
+  return (
+    <span
+      className={`rounded-full px-2 py-0.5 font-sans text-[11px] ${
+        niveau === "expiree"
+          ? "bg-red-50 text-red-700"
+          : niveau === "bientot"
+            ? "bg-accentAssociation-soft text-accentAssociation"
+            : "bg-accentEntreprise-soft text-accentEntreprise"
+      }`}
+    >
+      {t(niveau === "expiree" ? "garantieExpiree" : niveau === "bientot" ? "garantieBientot" : "garantieAJour")}
+    </span>
+  );
+}
+
 export default async function AchatsPage() {
   const session = await requireSession();
   const t = await getTranslations("app.achats");
@@ -37,39 +57,48 @@ export default async function AchatsPage() {
       {souhaites.length === 0 ? (
         <p className="mt-3 font-sans text-sm text-encre/75">{t("emptySouhaits")}</p>
       ) : (
-        <ul className="mt-3 divide-y divide-encre/10">
+        <div className="mt-3 flex gap-3 overflow-x-auto pb-2">
           {souhaites.map((objet) => (
-            <li key={objet.id} className="flex items-center justify-between gap-3 py-3">
-              <Link href={`/achats/${objet.id}`} className="font-sans text-sm text-encre hover:underline">
+            <Link
+              key={objet.id}
+              href={`/achats/${objet.id}`}
+              className="flex w-44 shrink-0 flex-col rounded-sm border border-encre/15 bg-surface p-3 shadow-sm hover:border-encre/30"
+            >
+              <p className="truncate font-sans text-sm text-encre" title={objet.nom}>
                 {objet.nom}
-              </Link>
+              </p>
               {objet.prix !== null && (
-                <span className="font-mono text-xs text-encre/70">{formatEuros(Number(objet.prix), locale)}</span>
+                <p className="mt-1 font-mono text-xs text-encre/70">{formatEuros(Number(objet.prix), locale)}</p>
               )}
-            </li>
+            </Link>
           ))}
-        </ul>
+        </div>
       )}
 
       <h2 className="mt-10 font-titre text-lg text-encre">{t("inventaire")}</h2>
       {possedes.length === 0 ? (
         <p className="mt-3 font-sans text-sm text-encre/75">{t("emptyInventaire")}</p>
       ) : (
-        <ul className="mt-3 divide-y divide-encre/10">
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {possedes.map((objet) => (
-            <li key={objet.id} className="py-3">
-              <Link href={`/achats/${objet.id}`} className="font-sans text-sm text-encre hover:underline">
-                {objet.nom}
-              </Link>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-encre/60">
+            <Link
+              key={objet.id}
+              href={`/achats/${objet.id}`}
+              className="flex flex-col rounded-sm border border-encre/15 bg-surface p-4 shadow-sm hover:border-encre/30"
+            >
+              <p className="font-sans text-sm text-encre">{objet.nom}</p>
+              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-encre/60">
                 {objet.dateAchat && <span>{formatDate(objet.dateAchat, locale, { dateStyle: "long" })}</span>}
-                {objet.finGarantie && (
-                  <span>{t("garantieJusqua")} {formatDate(objet.finGarantie, locale, { dateStyle: "long" })}</span>
-                )}
+                {objet.prix !== null && <span>{formatEuros(Number(objet.prix), locale)}</span>}
               </div>
-            </li>
+              {objet.finGarantie && (
+                <div className="mt-2">
+                  <BadgeGarantie date={objet.finGarantie} t={t} />
+                </div>
+              )}
+            </Link>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

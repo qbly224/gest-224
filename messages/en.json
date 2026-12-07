@@ -718,6 +718,9 @@
       "dateAchat": "Purchase date",
       "finGarantie": "Warranty end",
       "garantieJusqua": "warranty until",
+      "garantieExpiree": "Warranty expired",
+      "garantieBientot": "Warranty ending soon",
+      "garantieAJour": "Under warranty",
       "notes": "Notes",
       "enregistrer": "Save",
       "enregistre": "Item saved.",
@@ -739,6 +742,7 @@
       "dateFin": "End date",
       "dateFinAide": "Leave blank if ongoing.",
       "enCours": "ongoing",
+      "posteActuel": "Current role",
       "description": "Description",
       "enregistrer": "Save",
       "enregistre": "Entry saved.",
@@ -753,6 +757,7 @@
       "nbSeances": "Sessions",
       "dureeTotale": "Total duration",
       "minutesCourt": "min",
+      "activiteRecente": "Activity over the last 8 weeks",
       "activite": "Activity",
       "activitePlaceholder": "Running, weight training, yoga...",
       "date": "Date",
@@ -809,6 +814,9 @@
       "emptyDefault": "No upcoming appointment.",
       "aVenir": "Upcoming",
       "passes": "Past",
+      "dansNJours": "In {nombre} day(s)",
+      "aujourdhui": "Today",
+      "demain": "Tomorrow",
       "motif": "Reason",
       "motifPlaceholder": "Dentist, GP...",
       "professionnel": "Healthcare professional",
@@ -865,7 +873,11 @@
       "notes": "Notes",
       "enregistrer": "Save",
       "enregistre": "Contact saved.",
-      "confirmSuppression": "Delete this contact?"
+      "confirmSuppression": "Delete this contact?",
+      "prochainsAnniversaires": "Upcoming birthdays",
+      "dansNJours": "In {nombre} day(s)",
+      "aujourdhui": "Today",
+      "demain": "Tomorrow"
     },
     "automatisations": {
       "titre": "Automations",
@@ -897,6 +909,7 @@
       "modifierTitre": "Edit asset",
       "emptyDefault": "No assets yet.",
       "totalEstime": "Total estimated value:",
+      "repartition": "Breakdown by type",
       "nomChamp": "Name",
       "type": "Type",
       "types": {
@@ -989,7 +1002,10 @@
       "notes": "Notes",
       "enregistrer": "Save",
       "enregistre": "Plant saved.",
-      "confirmSuppression": "Delete this plant?"
+      "confirmSuppression": "Delete this plant?",
+      "arrosageEnRetard": "Needs watering",
+      "arrosageBientot": "Watering due soon",
+      "arrosageAJour": "Watering up to date"
     },
     "taches": {
       "titre": "Tasks",
