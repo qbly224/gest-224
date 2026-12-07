@@ -536,7 +536,12 @@
       "prochainesEcheances": "Prochaines échéances",
       "aucuneTache": "Aucune tâche avec échéance à venir.",
       "prochainsEvenements": "Prochains événements",
-      "aucunEvenement": "Aucun événement à venir."
+      "aucunEvenement": "Aucun événement à venir.",
+      "tachesTerminees": "{termine} sur {total} terminées",
+      "ceMois": "Ce mois-ci",
+      "objectifsEnCours": "Objectifs en cours",
+      "aucunObjectif": "Aucun objectif en cours.",
+      "creerObjectif": "Définir un objectif"
     },
     "calendrier": {
       "titre": "Calendrier",
@@ -1495,6 +1500,10 @@
       "colLibelle": "Libellé",
       "colCategorie": "Catégorie",
       "colMontant": "Montant",
+      "ceMois": "Ce mois-ci",
+      "vsMoisDernier": "vs mois précédent",
+      "evolutionMensuelle": "Évolution sur 6 mois",
+      "parCategorie": "Par catégorie",
       "confirmSuppression": "Supprimer la dépense « {libelle} » ? Cette action est définitive.",
       "nouveauTitre": "Nouvelle dépense",
       "modifierTitre": "Modifier la dépense",

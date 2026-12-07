@@ -1,19 +1,34 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatEuros } from "@/lib/format";
 import { obtenirLocale } from "@/i18n/request";
+import { calculerAgregatsFinancesPersonnelles } from "@/lib/comptabilite/agregats-personnels";
+import { MiniBarres, MiniDonut, BarreProgression } from "@/components/dashboard/mini-charts";
 import type { SessionPayload } from "@/lib/session";
+
+const COULEUR_TACHES = "#187B6D";
+const COULEUR_DEPENSES = "#3446A5";
+const COULEURS_OBJECTIFS = ["#3446A5", "#187B6D", "#A65B18", "#8B5CF6"];
 
 export async function DashboardParticulier({ session }: { session: SessionPayload }) {
   const locale = await obtenirLocale();
   const t = await getTranslations("app.dashboard");
 
-  const [tenant, tachesAFaire, prochainesTaches, prochainsEvenements] = await Promise.all([
+  const [
+    tenant,
+    tachesAFaire,
+    tachesTotal,
+    prochainesTaches,
+    prochainsEvenements,
+    agregatsFinances,
+    objectifsEnCours,
+  ] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
     prisma.tache.count({
       where: { tenantId: session.tenantId, statut: { not: "terminee" } },
     }),
+    prisma.tache.count({ where: { tenantId: session.tenantId } }),
     prisma.tache.findMany({
       where: {
         tenantId: session.tenantId,
@@ -28,7 +43,15 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
       orderBy: { debut: "asc" },
       take: 5,
     }),
+    calculerAgregatsFinancesPersonnelles(session.tenantId, 6, locale),
+    prisma.objectifPersonnel.findMany({
+      where: { tenantId: session.tenantId, statut: "en_cours" },
+      orderBy: { createdAt: "desc" },
+      take: 4,
+    }),
   ]);
+
+  const tachesTerminees = tachesTotal - tachesAFaire;
 
   return (
     <div className="space-y-8">
@@ -37,18 +60,87 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
         <p className="mt-1 font-sans text-sm text-encre/70">{tenant.raisonSociale}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
-          <p className="font-sans text-sm text-encre/75">{t("tachesEnCours")}</p>
-          <p className="mt-1 font-mono text-2xl text-encre">{tachesAFaire}</p>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="flex items-center justify-between rounded-sm border border-encre/20 bg-white/40 p-5">
+          <div>
+            <p className="font-sans text-sm text-encre/75">{t("tachesEnCours")}</p>
+            <p className="mt-1 font-mono text-2xl text-encre">{tachesAFaire}</p>
+            {tachesTotal > 0 && (
+              <p className="mt-1 font-sans text-xs text-encre/60">
+                {t("tachesTerminees", { termine: tachesTerminees, total: tachesTotal })}
+              </p>
+            )}
+          </div>
+          {tachesTotal > 0 && (
+            <MiniDonut valeur={tachesTerminees} total={tachesTotal} couleur={COULEUR_TACHES} />
+          )}
         </div>
 
+        <Link
+          href="/depenses"
+          className="flex items-center justify-between rounded-sm border border-encre/20 bg-white/40 p-5 hover:bg-white/60"
+        >
+          <div>
+            <p className="font-sans text-sm text-encre/75">{t("ceMois")}</p>
+            <p className="mt-1 font-mono text-2xl text-encre">
+              {formatEuros(agregatsFinances.totalMoisCourant, locale)}
+            </p>
+            <p className="mt-1 font-sans text-xs text-encre/60 underline">{t("voirDepenses")}</p>
+          </div>
+          <MiniBarres
+            valeurs={agregatsFinances.mois.map((m) => m.montant)}
+            couleur={COULEUR_DEPENSES}
+          />
+        </Link>
+
         <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
-          <p className="font-sans text-sm text-encre/75">{t("finances")}</p>
-          <Link href="/depenses" className="mt-1 inline-block font-sans text-sm text-encre underline">
-            {t("voirDepenses")}
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-sans text-sm text-encre/75">{t("objectifsEnCours")}</p>
+            <Link href="/objectifs" className="font-sans text-xs text-encre underline">
+              {t("voirTout")}
+            </Link>
+          </div>
+          <p className="mt-1 font-mono text-2xl text-encre">{objectifsEnCours.length}</p>
+        </div>
+      </div>
+
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-titre text-lg text-encre">{t("objectifsEnCours")}</h2>
+          <Link href="/objectifs" className="font-sans text-sm text-encre underline">
+            {t("voirTout")}
           </Link>
         </div>
+        {objectifsEnCours.length === 0 ? (
+          <p className="mt-3 font-sans text-sm text-encre/75">
+            {t("aucunObjectif")}{" "}
+            <Link href="/objectifs/nouveau" className="underline">
+              {t("creerObjectif")}
+            </Link>
+          </p>
+        ) : (
+          <ul className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {objectifsEnCours.map((objectif, i) => (
+              <li key={objectif.id} className="rounded-sm border border-encre/20 bg-white/40 p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <Link
+                    href={`/objectifs/${objectif.id}`}
+                    className="truncate font-sans text-sm text-encre hover:underline"
+                  >
+                    {objectif.titre}
+                  </Link>
+                  <span className="font-mono text-xs text-encre/70">{objectif.progression}%</span>
+                </div>
+                <div className="mt-2">
+                  <BarreProgression
+                    fraction={objectif.progression / 100}
+                    couleur={COULEURS_OBJECTIFS[i % COULEURS_OBJECTIFS.length]}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">

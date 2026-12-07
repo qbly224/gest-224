@@ -4,9 +4,14 @@ import { requireSession } from "@/lib/auth";
 import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { supprimerDepense } from "@/lib/actions/comptabilite";
+import { calculerAgregatsFinancesPersonnelles } from "@/lib/comptabilite/agregats-personnels";
+import { GraphiqueDepensesPersonnelles } from "@/components/dashboard/graphique-depenses-personnelles";
+import { BarreProgression } from "@/components/dashboard/mini-charts";
 import { BoutonSupprimer } from "@/components/forms/bouton-supprimer";
 import { formatEuros, formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
+
+const COULEURS_CATEGORIES = ["#3446A5", "#187B6D", "#A65B18", "#8B5CF6", "#DC2626", "#64748B"];
 
 export default async function DepensesPage() {
   const session = await requireSession();
@@ -14,10 +19,21 @@ export default async function DepensesPage() {
   const t = await getTranslations("app.depenses");
   const tCommun = await getTranslations("commun");
   const locale = (await getLocale()) as Locale;
-  const depenses = await prisma.depense.findMany({
-    where: { tenantId: session.tenantId },
-    orderBy: { date: "desc" },
-  });
+  const [tenant, depenses] = await Promise.all([
+    prisma.tenant.findUniqueOrThrow({
+      where: { id: session.tenantId },
+      select: { typeCompte: true },
+    }),
+    prisma.depense.findMany({
+      where: { tenantId: session.tenantId },
+      orderBy: { date: "desc" },
+    }),
+  ]);
+
+  const agregats =
+    tenant.typeCompte === "particulier"
+      ? await calculerAgregatsFinancesPersonnelles(session.tenantId, 6, locale)
+      : null;
 
   return (
     <div>
@@ -38,6 +54,63 @@ export default async function DepensesPage() {
           </Link>
         </div>
       </div>
+
+      {agregats && (
+        <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-5">
+          <div className="rounded-sm border border-encre/20 bg-white/40 p-5 lg:col-span-1">
+            <p className="font-sans text-sm text-encre/75">{t("ceMois")}</p>
+            <p className="mt-1 font-mono text-2xl text-encre">
+              {formatEuros(agregats.totalMoisCourant, locale)}
+            </p>
+            {agregats.totalMoisPrecedent > 0 && (
+              <p
+                className={`mt-1 font-sans text-xs ${
+                  agregats.totalMoisCourant > agregats.totalMoisPrecedent
+                    ? "text-red-700"
+                    : "text-encre/60"
+                }`}
+              >
+                {agregats.totalMoisCourant > agregats.totalMoisPrecedent ? "+" : ""}
+                {Math.round(
+                  ((agregats.totalMoisCourant - agregats.totalMoisPrecedent) /
+                    agregats.totalMoisPrecedent) *
+                    100
+                )}
+                % {t("vsMoisDernier")}
+              </p>
+            )}
+          </div>
+
+          <div className="rounded-sm border border-encre/20 bg-white/40 p-5 lg:col-span-2">
+            <p className="font-sans text-sm text-encre/75">{t("evolutionMensuelle")}</p>
+            <div className="mt-2">
+              <GraphiqueDepensesPersonnelles mois={agregats.mois} />
+            </div>
+          </div>
+
+          {agregats.parCategorie.length > 0 && (
+            <div className="rounded-sm border border-encre/20 bg-white/40 p-5 lg:col-span-2">
+              <p className="font-sans text-sm text-encre/75">{t("parCategorie")}</p>
+              <ul className="mt-3 space-y-2">
+                {agregats.parCategorie.map((c, i) => (
+                  <li key={c.categorie}>
+                    <div className="flex items-center justify-between font-sans text-xs text-encre/80">
+                      <span>{c.categorie}</span>
+                      <span className="font-mono">{formatEuros(c.montant, locale)}</span>
+                    </div>
+                    <div className="mt-1">
+                      <BarreProgression
+                        fraction={c.montant / agregats.parCategorie[0].montant}
+                        couleur={COULEURS_CATEGORIES[i % COULEURS_CATEGORIES.length]}
+                      />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
 
       {depenses.length === 0 ? (
         <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>

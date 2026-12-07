@@ -536,7 +536,12 @@
       "prochainesEcheances": "Upcoming deadlines",
       "aucuneTache": "No upcoming task with a due date.",
       "prochainsEvenements": "Upcoming events",
-      "aucunEvenement": "No upcoming event."
+      "aucunEvenement": "No upcoming event.",
+      "tachesTerminees": "{termine} of {total} completed",
+      "ceMois": "This month",
+      "objectifsEnCours": "Goals in progress",
+      "aucunObjectif": "No goals in progress.",
+      "creerObjectif": "Set a goal"
     },
     "calendrier": {
       "titre": "Calendar",
@@ -1495,6 +1500,10 @@
       "colLibelle": "Description",
       "colCategorie": "Category",
       "colMontant": "Amount",
+      "ceMois": "This month",
+      "vsMoisDernier": "vs last month",
+      "evolutionMensuelle": "6-month trend",
+      "parCategorie": "By category",
       "confirmSuppression": "Delete the expense \"{libelle}\"? This action is permanent.",
       "nouveauTitre": "New expense",
       "modifierTitre": "Edit expense",
