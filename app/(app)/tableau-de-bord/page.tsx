@@ -168,7 +168,7 @@ async function TableauDeBordEntreprise({
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-sans text-sm text-encre/75">{t("soldeGlobal")}</p>
@@ -183,7 +183,7 @@ async function TableauDeBordEntreprise({
           </div>
         </div>
 
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-sans text-sm text-encre/75">{t("documentsCeMois")}</p>
@@ -206,7 +206,7 @@ async function TableauDeBordEntreprise({
           )}
         </div>
 
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-sans text-sm text-encre/75">{t("clientsActifs")}</p>
@@ -229,7 +229,7 @@ async function TableauDeBordEntreprise({
           )}
         </div>
 
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-sans text-sm text-encre/75">{t("catalogue")}</p>
@@ -259,7 +259,7 @@ async function TableauDeBordEntreprise({
           </div>
         </div>
 
-        <div className="mt-4 overflow-x-auto rounded-sm border border-encre/20 bg-white/40 p-4 sm:p-6">
+        <div className="mt-4 overflow-x-auto rounded-sm border border-encre/15 bg-surface shadow-sm p-4 sm:p-6">
           <GraphiqueMensuel mois={compta.mois} />
         </div>
 

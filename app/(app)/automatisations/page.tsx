@@ -3,7 +3,8 @@ import { Zap } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { basculerActifAutomatisation } from "@/lib/actions/automatisations";
+import { basculerActifAutomatisation, creerModeleAutomatisations } from "@/lib/actions/automatisations";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export default async function AutomatisationsPage() {
   const session = await requireSession();
@@ -27,7 +28,13 @@ export default async function AutomatisationsPage() {
       </div>
 
       {automatisations.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState
+          icon={Zap}
+          titre={t("emptyDefault")}
+          description={t("explication")}
+          secondaryActionForm={creerModeleAutomatisations}
+          secondaryActionLabel={t("partirModele")}
+        />
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {automatisations.map((automatisation) => (

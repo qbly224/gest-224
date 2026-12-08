@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ListChecks } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { changerStatutTache } from "@/lib/actions/taches";
+import { changerStatutTache, creerModeleTaches } from "@/lib/actions/taches";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import type { StatutTache } from "@prisma/client";
@@ -43,7 +44,13 @@ export default async function TachesPage() {
       </div>
 
       {taches.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState
+          icon={ListChecks}
+          titre={t("emptyDefault")}
+          description={t("emptyConseil")}
+          secondaryActionForm={creerModeleTaches}
+          secondaryActionLabel={t("partirModele")}
+        />
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
           {COLONNES.map((colonne, indexColonne) => {

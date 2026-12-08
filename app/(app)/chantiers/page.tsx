@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { HardHat } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { changerStatutChantier, supprimerChantier } from "@/lib/actions/chantiers";
 import { BoutonSupprimer } from "@/components/forms/bouton-supprimer";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatEuros, formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import type { Prisma, StatutChantier } from "@prisma/client";
@@ -88,7 +90,12 @@ export default async function ChantiersPage({
       </form>
 
       {chantiers.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{q ? t("emptyFiltre") : t("emptyDefault")}</p>
+        <EmptyState
+          icon={HardHat}
+          titre={q ? t("emptyFiltre") : t("emptyDefault")}
+          description={q ? undefined : t("emptyConseil")}
+          accentClassName="bg-accentEntreprise-soft text-accentEntreprise"
+        />
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {COLONNES.map((colonne, indexColonne) => {

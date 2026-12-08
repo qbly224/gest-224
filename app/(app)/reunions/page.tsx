@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { MapPin, Users } from "lucide-react";
+import { CalendarDays, MapPin, Users } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 
@@ -36,7 +37,12 @@ export default async function ReunionsPage() {
       </div>
 
       {reunions.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState
+          icon={CalendarDays}
+          titre={t("emptyDefault")}
+          description={t("emptyConseil")}
+          accentClassName="bg-accentAssociation-soft text-accentAssociation"
+        />
       ) : (
         <>
           <h2 className="mt-8 font-titre text-lg text-encre">{t("aVenir")}</h2>

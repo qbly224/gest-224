@@ -62,7 +62,7 @@ export default async function EntreprisePage() {
       )}
 
       {tenant.typeCompte === "entreprise" && (
-        <div className="mt-12 rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="mt-12 rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <h2 className="font-titre text-lg text-encre">{t("relancesTitre")}</h2>
           <p className="mt-1 font-sans text-sm text-encre/70">{t("relancesDescription")}</p>
           <form action={basculerRelancesActivees} className="mt-4">
@@ -80,13 +80,13 @@ export default async function EntreprisePage() {
         </div>
       )}
 
-      <div className="mt-8 rounded-sm border border-encre/20 bg-white/40 p-6">
+      <div className="mt-8 rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
         <h2 className="font-titre text-lg text-encre">{t("totpTitre")}</h2>
         <p className="mt-1 font-sans text-sm text-encre/70">{t("totpDescription")}</p>
         <TotpSection totpEnabled={utilisateur.totpEnabled} />
       </div>
 
-      <div className="mt-8 rounded-sm border border-encre/20 bg-white/40 p-6">
+      <div className="mt-8 rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
         <h2 className="font-titre text-lg text-encre">{t("journalAuditTitre")}</h2>
         <p className="mt-1 font-sans text-sm text-encre/70">{t("journalAuditDescription")}</p>
         {journalAudit.length === 0 ? (

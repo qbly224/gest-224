@@ -79,6 +79,29 @@ export async function updateObjectifPersonnel(
   return { success: true };
 }
 
+const MODELE_OBJECTIFS = [
+  "Économiser 1 000 € cette année",
+  "Faire du sport 3 fois par semaine",
+  "Lire 12 livres cette année",
+];
+
+// Modèle de démarrage (bouton "Partir d'un modèle" sur l'écran vide).
+export async function creerModeleObjectifs(): Promise<void> {
+  const session = await requireSession();
+
+  await prisma.objectifPersonnel.createMany({
+    data: MODELE_OBJECTIFS.map((titre) => ({
+      tenantId: session.tenantId,
+      titre,
+      statut: "en_cours" as const,
+      progression: 0,
+    })),
+  });
+
+  revalidatePath("/objectifs");
+  redirect(withToast("/objectifs", "Objectifs modèles créés."));
+}
+
 // Déplacement d'une carte entre colonnes du Kanban (/objectifs) : passer en
 // "atteint" fixe la progression à 100%, en revenir à "en_cours" la laisse
 // inchangée (on ne force pas à 0, l'utilisateur garde sa progression saisie).

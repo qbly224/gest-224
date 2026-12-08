@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { toggleArticleActif } from "@/lib/actions/articles";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export default async function CataloguePage() {
   const session = await requireSession();
@@ -48,7 +49,12 @@ export default async function CataloguePage() {
       )}
 
       {articles.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState
+          icon={Package}
+          titre={t("emptyDefault")}
+          description={t("emptyConseil")}
+          accentClassName="bg-accentEntreprise-soft text-accentEntreprise"
+        />
       ) : (
         <div className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse font-sans text-sm">

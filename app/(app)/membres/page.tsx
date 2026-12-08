@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { Phone, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { toggleMembreActif } from "@/lib/actions/membres";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { Prisma } from "@prisma/client";
 
 export default async function MembresPage({
@@ -92,9 +93,12 @@ export default async function MembresPage({
       </form>
 
       {membres.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">
-          {q || statut ? t("emptyFiltre") : t("emptyDefault")}
-        </p>
+        <EmptyState
+          icon={Users}
+          titre={q || statut ? t("emptyFiltre") : t("emptyDefault")}
+          description={q || statut ? undefined : t("emptyConseil")}
+          accentClassName="bg-accentAssociation-soft text-accentAssociation"
+        />
       ) : (
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[620px] border-collapse font-sans text-sm">

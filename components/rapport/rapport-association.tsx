@@ -110,17 +110,17 @@ export async function RapportAssociation({
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <p className={`font-mono text-3xl ${soldeAnnee >= 0 ? "text-encre" : "text-red-700"}`}>
             {formatEuros(soldeAnnee, locale)}
           </p>
           <p className="mt-1 font-sans text-sm text-encre/70">{t("soldeAnnee")}</p>
         </div>
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <p className="font-mono text-3xl text-encre">{formatEuros(totalRecettesAnnee, locale)}</p>
           <p className="mt-1 font-sans text-sm text-encre/70">{t("recettesAnnee")}</p>
         </div>
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <p className="font-mono text-3xl text-encre">{formatEuros(totalDepenses, locale)}</p>
           <p className="mt-1 font-sans text-sm text-encre/70">{t("depensesAnnee")}</p>
         </div>
@@ -129,11 +129,11 @@ export async function RapportAssociation({
       <div>
         <h2 className="font-titre text-lg text-encre">{t("cotisationsTitre")}</h2>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+          <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
             <p className="font-mono text-xl text-encre">{formatEuros(totalCotisationsDues, locale)}</p>
             <p className="mt-1 font-sans text-xs text-encre/70">{t("totalDues")}</p>
           </div>
-          <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+          <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
             <p className="font-mono text-xl text-encre">
               {formatEuros(totalCotisationsEncaissees, locale)}
             </p>
@@ -147,7 +147,7 @@ export async function RapportAssociation({
               </div>
             )}
           </div>
-          <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+          <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
             <p className="font-mono text-xl text-red-700">
               {formatEuros(totalCotisationsImpayees, locale)}
             </p>

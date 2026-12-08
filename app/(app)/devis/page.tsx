@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FileText } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -46,6 +47,8 @@ export default async function DevisPage({
       <DocumentList
         basePath="/devis"
         emptyLabel={q || statut || depuis || jusqua ? t("emptyFiltre") : t("emptyDefault")}
+        emptyIcon={FileText}
+        emptyConseil={t("emptyConseil")}
         q={q}
         statut={statut}
         depuis={depuis}

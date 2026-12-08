@@ -589,6 +589,7 @@
       "nouveauTitre": "Nouvelle note",
       "modifierTitre": "Modifier la note",
       "emptyDefault": "Aucune note pour l'instant.",
+      "emptyConseil": "Notez vos idées, listes ou pense-bêtes - épinglez les plus importantes.",
       "titreChamp": "Titre",
       "contenu": "Contenu",
       "epingler": "Épingler",
@@ -615,7 +616,9 @@
       "confirmSuppression": "Supprimer cet objectif ?",
       "deplacerPrecedent": "Déplacer vers la colonne précédente",
       "deplacerSuivant": "Déplacer vers la colonne suivante",
-      "colonneVide": "Aucun objectif ici."
+      "colonneVide": "Aucun objectif ici.",
+      "emptyConseil": "Fixez-vous des objectifs concrets, suivez votre progression et célébrez-les une fois atteints.",
+      "partirModele": "Partir d'un modèle"
     },
     "mesDocuments": {
       "titre": "Mes documents",
@@ -638,7 +641,8 @@
       "filtrer": "Filtrer",
       "reinitialiser": "Réinitialiser",
       "telecharger": "Télécharger",
-      "confirmSuppression": "Supprimer ce document ?"
+      "confirmSuppression": "Supprimer ce document ?",
+      "emptyConseil": "Gardez vos papiers importants (identité, santé, logement...) au même endroit, en sécurité."
     },
     "vehicules": {
       "titre": "Véhicules",
@@ -659,7 +663,8 @@
       "confirmSuppression": "Supprimer ce véhicule ?",
       "echeanceExpiree": "Expiré",
       "echeanceBientot": "Bientôt",
-      "echeanceAJour": "À jour"
+      "echeanceAJour": "À jour",
+      "emptyConseil": "Suivez l'entretien, l'assurance et le contrôle technique de vos véhicules."
     },
     "logements": {
       "titre": "Logement",
@@ -677,7 +682,8 @@
       "notes": "Notes",
       "enregistrer": "Enregistrer",
       "enregistre": "Logement enregistré.",
-      "confirmSuppression": "Supprimer ce logement ?"
+      "confirmSuppression": "Supprimer ce logement ?",
+      "emptyConseil": "Centralisez les informations de vos résidences, principales ou secondaires."
     },
     "voyages": {
       "titre": "Voyages",
@@ -699,13 +705,16 @@
       "enregistre": "Voyage enregistré.",
       "confirmSuppression": "Supprimer ce voyage ?",
       "sectionVisites": "Visités",
-      "sectionEnvie": "Envie d'y aller"
+      "sectionEnvie": "Envie d'y aller",
+      "emptyConseil": "Planifiez vos envies de voyage et gardez une trace de ceux déjà vécus."
     },
     "achats": {
       "titre": "Achats et inventaire",
       "nouveauBouton": "Ajouter un objet",
       "nouveauTitre": "Ajouter un objet",
       "modifierTitre": "Modifier l'objet",
+      "emptyDefault": "Aucun objet pour l'instant.",
+      "emptyConseil": "Notez ce que vous voulez acheter et suivez votre inventaire avec les garanties.",
       "listeSouhaits": "Liste de souhaits",
       "emptySouhaits": "Aucun achat prévu pour l'instant.",
       "inventaire": "Inventaire",
@@ -732,6 +741,7 @@
       "nouveauTitre": "Ajouter une étape",
       "modifierTitre": "Modifier l'étape",
       "emptyDefault": "Aucune étape pour l'instant.",
+      "emptyConseil": "Retracez votre parcours professionnel et vos formations sur une frise chronologique.",
       "titreChamp": "Titre (poste ou formation)",
       "type": "Type",
       "typeEmploi": "Emploi",
@@ -754,6 +764,7 @@
       "nouveauTitre": "Nouvelle séance",
       "modifierTitre": "Modifier la séance",
       "emptyDefault": "Aucune séance pour l'instant.",
+      "emptyConseil": "Enregistrez vos séances pour suivre votre activité physique dans le temps.",
       "nbSeances": "Séances",
       "dureeTotale": "Durée totale",
       "minutesCourt": "min",
@@ -773,6 +784,7 @@
       "nouveauTitre": "Ajouter une œuvre",
       "modifierTitre": "Modifier l'œuvre",
       "emptyDefault": "Aucune œuvre pour l'instant.",
+      "emptyConseil": "Gardez une trace de vos livres, films, séries, podcasts... avec votre avis et votre progression.",
       "titreChamp": "Titre",
       "type": "Type",
       "typeLivre": "Livre",
@@ -812,6 +824,7 @@
       "nouveauTitre": "Nouveau rendez-vous",
       "modifierTitre": "Modifier le rendez-vous",
       "emptyDefault": "Aucun rendez-vous à venir.",
+      "emptyConseil": "Gardez une trace de vos rendez-vous médicaux, rien à oublier.",
       "aVenir": "À venir",
       "passes": "Passés",
       "dansNJours": "Dans {nombre} jour(s)",
@@ -859,6 +872,7 @@
       "nouveauTitre": "Nouveau contact",
       "modifierTitre": "Modifier le contact",
       "emptyDefault": "Aucun contact pour l'instant.",
+      "emptyConseil": "Centralisez vos proches et ne manquez plus un anniversaire.",
       "prenom": "Prénom",
       "nom": "Nom",
       "relation": "Relation",
@@ -900,7 +914,8 @@
       "basculerActif": "Activer ou désactiver",
       "enregistrer": "Enregistrer",
       "enregistre": "Automatisation enregistrée.",
-      "confirmSuppression": "Supprimer cette automatisation ?"
+      "confirmSuppression": "Supprimer cette automatisation ?",
+      "partirModele": "Partir d'un modèle"
     },
     "patrimoine": {
       "titre": "Patrimoine",
@@ -908,6 +923,7 @@
       "nouveauTitre": "Nouvel actif",
       "modifierTitre": "Modifier l'actif",
       "emptyDefault": "Aucun actif pour l'instant.",
+      "emptyConseil": "Suivez la valeur de votre épargne, placements et biens dans le temps.",
       "totalEstime": "Valeur totale estimée :",
       "repartition": "Répartition par type",
       "nomChamp": "Nom",
@@ -932,6 +948,8 @@
     },
     "succession": {
       "titre": "Succession",
+      "emptyDefault": "Rien pour l'instant.",
+      "emptyConseil": "Listez vos biens importants et vos personnes de confiance.",
       "biens": "Biens importants",
       "nouveauBienBouton": "Nouveau bien",
       "nouveauBienTitre": "Nouveau bien",
@@ -969,6 +987,7 @@
       "nouveauTitre": "Nouveau vêtement",
       "modifierTitre": "Modifier le vêtement",
       "emptyDefault": "Aucun vêtement pour l'instant.",
+      "emptyConseil": "Inventoriez vos vêtements par catégorie pour tout retrouver facilement.",
       "nomChamp": "Nom",
       "categorie": "Catégorie",
       "categories": {
@@ -992,6 +1011,7 @@
       "nouveauTitre": "Nouvelle plante",
       "modifierTitre": "Modifier la plante",
       "emptyDefault": "Aucune plante pour l'instant.",
+      "emptyConseil": "Suivez l'arrosage et l'entretien de vos plantes.",
       "nomChamp": "Nom",
       "espece": "Espèce",
       "emplacement": "Emplacement",
@@ -1030,7 +1050,9 @@
       "confirmSuppression": "Supprimer cette tâche ?",
       "deplacerPrecedent": "Déplacer vers la colonne précédente",
       "deplacerSuivant": "Déplacer vers la colonne suivante",
-      "colonneVide": "Aucune tâche ici."
+      "colonneVide": "Aucune tâche ici.",
+      "emptyConseil": "Organisez votre quotidien avec un tableau façon Trello : glissez vos tâches de colonne en colonne au fil de leur avancement.",
+      "partirModele": "Partir d'un modèle"
     },
     "statuts": {
       "brouillon": "Brouillon",
@@ -1097,6 +1119,7 @@
       "reinitialiser": "Réinitialiser",
       "emptyFiltre": "Aucun client ne correspond à ces critères.",
       "emptyDefault": "Aucun client pour l'instant.",
+      "emptyConseil": "Ajoutez votre premier client pour pouvoir lui envoyer des devis et des factures.",
       "nbActifsSurTotal": "{actifs} actifs sur {total}",
       "colNom": "Nom / Raison sociale",
       "colVille": "Ville",
@@ -1152,6 +1175,7 @@
       "reinitialiser": "Réinitialiser",
       "emptyFiltre": "Aucun membre ne correspond à ces critères.",
       "emptyDefault": "Aucun membre pour l'instant.",
+      "emptyConseil": "Ajoutez votre premier membre pour commencer à suivre les adhésions et cotisations.",
       "nbActifsSurTotal": "{actifs} actifs sur {total}",
       "colNom": "Nom",
       "colRole": "Rôle",
@@ -1214,6 +1238,7 @@
       "reinitialiser": "Réinitialiser",
       "emptyFiltre": "Aucune cotisation ne correspond à ces critères.",
       "emptyDefault": "Aucune cotisation pour l'instant.",
+      "emptyConseil": "Enregistrez une cotisation pour suivre les paiements de vos membres.",
       "colMembre": "Membre",
       "colPeriode": "Période",
       "colMontant": "Montant",
@@ -1252,6 +1277,7 @@
       "enregistrer": "Enregistrer",
       "enregistre": "Réunion enregistrée.",
       "emptyDefault": "Aucune réunion pour l'instant.",
+      "emptyConseil": "Planifiez une réunion pour inviter vos membres et suivre les présences.",
       "nbParticipants": "{count, plural, one {{count} participant} other {{count} participants}}",
       "confirmSuppression": "Supprimer définitivement cette réunion ?",
       "aVenir": "À venir",
@@ -1269,6 +1295,7 @@
       "avertissementDiffusion": "La diffusion est irréversible : l'annonce est mise en file d'envoi par email vers tous les membres actifs ayant une adresse email (envoi en arrière-plan, généralement en quelques minutes).",
       "diffuser": "Diffuser aux membres",
       "emptyDefault": "Aucune annonce pour l'instant.",
+      "emptyConseil": "Publiez une annonce pour informer tous vos membres par email.",
       "confirmSuppression": "Supprimer cette annonce de l'historique ? Les emails déjà envoyés ne peuvent pas être rappelés."
     },
     "documents": {
@@ -1284,6 +1311,7 @@
       "filtrer": "Filtrer",
       "reinitialiser": "Réinitialiser",
       "emptyDefault": "Aucun document archivé pour l'instant.",
+      "emptyConseil": "Archivez vos statuts, règlements et procès-verbaux pour les retrouver facilement.",
       "confirmSuppression": "Supprimer définitivement ce document de l'archive ?",
       "categories": {
         "statuts": "Statuts",
@@ -1314,6 +1342,7 @@
       "reinitialiser": "Réinitialiser",
       "emptyFiltre": "Aucun don ne correspond à ces critères.",
       "emptyDefault": "Aucun don ou subvention pour l'instant.",
+      "emptyConseil": "Enregistrez un don ou une subvention pour suivre vos ressources collectées.",
       "totalLabel": "Total : {total}",
       "totalCollecte": "Total collecté",
       "totalDons": "Dons",
@@ -1338,6 +1367,7 @@
       "soldePrevisionnel": "Solde prévisionnel : {solde}",
       "soldePrevisionnelLabel": "Solde prévisionnel",
       "voirRapport": "Voir le rapport financier",
+      "partirModele": "Partir d'un modèle",
       "nouveauTitre": "Nouvelle ligne de budget",
       "modifierTitre": "Modifier la ligne de budget",
       "annee": "Année",
@@ -1386,6 +1416,7 @@
       "nouveauTitre": "Nouvel article",
       "modifierTitre": "Modifier l'article",
       "emptyDefault": "Aucun article pour l'instant.",
+      "emptyConseil": "Ajoutez vos produits et prestations pour les réutiliser facilement dans vos devis et factures.",
       "nbActifsSurTotal": "{actifs} actifs sur {total}",
       "colDesignation": "Désignation",
       "colPrixHt": "Prix HT",
@@ -1431,6 +1462,7 @@
       "titreModifier": "Modifier le devis {numero}",
       "emptyDefault": "Aucun devis pour l'instant.",
       "emptyFiltre": "Aucun devis ne correspond à ces critères.",
+      "emptyConseil": "Créez votre premier devis et envoyez-le à un client.",
       "pasDeClient": "Créez d'abord un client avant d'émettre un devis.",
       "convertiEn": "Converti en"
     },
@@ -1442,6 +1474,7 @@
       "titreModifier": "Modifier le bon de commande {numero}",
       "emptyDefault": "Aucun bon de commande pour l'instant.",
       "emptyFiltre": "Aucun bon de commande ne correspond à ces critères.",
+      "emptyConseil": "Formalisez les commandes de vos clients.",
       "pasDeClient": "Créez d'abord un client avant d'émettre un bon de commande.",
       "avertissementNouveau": "Pour confirmer un devis accepté, utilisez plutôt le bouton « Convertir en bon de commande » depuis la fiche du devis.",
       "etablieSuiteDevis": "Établi suite au devis",
@@ -1455,6 +1488,7 @@
       "titreModifier": "Modifier le bon de livraison {numero}",
       "emptyDefault": "Aucun bon de livraison pour l'instant.",
       "emptyFiltre": "Aucun bon de livraison ne correspond à ces critères.",
+      "emptyConseil": "Confirmez la livraison de vos commandes.",
       "pasDeClient": "Créez d'abord un client avant d'émettre un bon de livraison.",
       "avertissementNouveau": "Pour livrer un bon de commande envoyé, utilisez plutôt le bouton « Convertir en bon de livraison » depuis sa fiche. Les prix ne sont pas imprimés sur ce document.",
       "etablieSuiteBonCommande": "Établi suite au bon de commande",
@@ -1468,6 +1502,7 @@
       "titreModifier": "Modifier la facture {numero}",
       "emptyDefault": "Aucune facture pour l'instant.",
       "emptyFiltre": "Aucune facture ne correspond à ces critères.",
+      "emptyConseil": "Facturez vos clients et suivez les paiements.",
       "pasDeClient": "Créez d'abord un client avant d'émettre une facture.",
       "avertissementNouveau": "Pour facturer un devis déjà accepté, utilisez plutôt le bouton « Convertir en facture » depuis la fiche du devis.",
       "enRetardBanner": "Factures envoyées dont la date d'échéance est dépassée.",
@@ -1482,6 +1517,7 @@
       "titreModifier": "Modifier la facture d'acompte {numero}",
       "emptyDefault": "Aucune facture d'acompte pour l'instant.",
       "emptyFiltre": "Aucune facture d'acompte ne correspond à ces critères.",
+      "emptyConseil": "Demandez un acompte avant de démarrer une prestation.",
       "pasDeClient": "Créez d'abord un client avant d'émettre une facture d'acompte.",
       "enRetardBanner": "Factures d'acompte envoyées dont la date d'échéance est dépassée."
     },
@@ -1491,6 +1527,7 @@
       "titreModifier": "Modifier l'avoir {numero}",
       "emptyDefault": "Aucun avoir pour l'instant.",
       "emptyFiltre": "Aucun avoir ne correspond à ces critères.",
+      "emptyConseil": "Un avoir annule ou corrige une facture déjà émise.",
       "montantADeduire": "Montant à déduire",
       "montantTtcADeduire": "Montant TTC à déduire",
       "intro": "Un avoir se crée depuis la fiche d'une facture déjà émise (bouton « Créer un avoir »).",
@@ -1549,6 +1586,7 @@
       "titre": "Dépenses",
       "nouveauBouton": "Nouvelle dépense",
       "emptyDefault": "Aucune dépense enregistrée pour l'instant.",
+      "emptyConseil": "Suivez vos dépenses pour garder un œil sur votre budget.",
       "colDate": "Date",
       "colLibelle": "Libellé",
       "colCategorie": "Catégorie",
@@ -1863,6 +1901,7 @@
       "nouveauTitre": "Nouvelle facture récurrente",
       "modifierTitre": "Modifier la facture récurrente",
       "emptyDefault": "Aucune facture récurrente configurée pour l'instant.",
+      "emptyConseil": "Créez un modèle pour facturer automatiquement un client chaque mois ou chaque année.",
       "pasDeClient": "Ajoutez d'abord un client avant de créer une facture récurrente.",
       "colDesignation": "Désignation",
       "colClient": "Client",
@@ -1904,6 +1943,7 @@
       "modifierTitre": "Modifier le chantier",
       "emptyDefault": "Aucun chantier pour l'instant.",
       "emptyFiltre": "Aucun chantier ne correspond à ces critères.",
+      "emptyConseil": "Créez un chantier pour suivre son avancement, son client et son échéance.",
       "rechercherPlaceholder": "Titre ou nom de client…",
       "tous": "Tous",
       "filtrer": "Filtrer",

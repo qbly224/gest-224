@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Truck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -46,6 +47,8 @@ export default async function BonsLivraisonPage({
       <DocumentList
         basePath="/bons-livraison"
         emptyLabel={q || statut || depuis || jusqua ? t("emptyFiltre") : t("emptyDefault")}
+        emptyIcon={Truck}
+        emptyConseil={t("emptyConseil")}
         showMontant={false}
         q={q}
         statut={statut}

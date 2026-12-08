@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { LineChart } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatEuros } from "@/lib/format";
 import { BarreProgression, MiniLigne } from "@/components/dashboard/mini-charts";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { Locale } from "@/i18n/config";
 import type { TypeActifPatrimonial } from "@prisma/client";
 
@@ -57,12 +59,12 @@ export default async function PatrimoinePage() {
 
       {actifs.length > 0 && (
         <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+          <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
             <p className="font-sans text-sm text-encre/75">{t("totalEstime")}</p>
             <p className="mt-1 font-mono text-2xl text-encre">{formatEuros(total, locale)}</p>
           </div>
           {repartition.length > 0 && (
-            <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+            <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
               <p className="font-sans text-sm text-encre/75">{t("repartition")}</p>
               <ul className="mt-3 space-y-2">
                 {repartition.map(([type, montant]) => (
@@ -83,7 +85,7 @@ export default async function PatrimoinePage() {
       )}
 
       {actifs.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState icon={LineChart} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
         <ul className="mt-8 divide-y divide-encre/10">
           {actifs.map((actif) => {

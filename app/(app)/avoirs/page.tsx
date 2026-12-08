@@ -1,3 +1,4 @@
+import { Undo2 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -38,6 +39,8 @@ export default async function AvoirsPage({
       <DocumentList
         basePath="/avoirs"
         emptyLabel={q || statut || depuis || jusqua ? t("emptyFiltre") : t("emptyDefault")}
+        emptyIcon={Undo2}
+        emptyConseil={t("emptyConseil")}
         montantLabel={t("montantADeduire")}
         q={q}
         statut={statut}

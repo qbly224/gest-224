@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Gift } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatEuros, formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 
@@ -68,21 +70,24 @@ export default async function DonsPage({
       </form>
 
       {dons.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">
-          {type ? t("emptyFiltre") : t("emptyDefault")}
-        </p>
+        <EmptyState
+          icon={Gift}
+          titre={type ? t("emptyFiltre") : t("emptyDefault")}
+          description={type ? undefined : t("emptyConseil")}
+          accentClassName="bg-accentAssociation-soft text-accentAssociation"
+        />
       ) : (
         <>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-sm border border-encre/20 bg-white/40 p-4">
+            <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-4">
               <p className="font-sans text-sm text-encre/75">{t("totalCollecte")}</p>
               <p className="mt-1 font-mono text-xl text-accentAssociation">{formatEuros(total, locale)}</p>
             </div>
-            <div className="rounded-sm border border-encre/20 bg-white/40 p-4">
+            <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-4">
               <p className="font-sans text-sm text-encre/75">{t("totalDons")}</p>
               <p className="mt-1 font-mono text-xl text-encre">{formatEuros(totalDons, locale)}</p>
             </div>
-            <div className="rounded-sm border border-encre/20 bg-white/40 p-4">
+            <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-4">
               <p className="font-sans text-sm text-encre/75">{t("totalSubventions")}</p>
               <p className="mt-1 font-mono text-xl text-encre">{formatEuros(totalSubventions, locale)}</p>
             </div>

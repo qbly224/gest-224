@@ -589,6 +589,7 @@
       "nouveauTitre": "New note",
       "modifierTitre": "Edit note",
       "emptyDefault": "No notes yet.",
+      "emptyConseil": "Jot down ideas, lists or reminders - pin the most important ones.",
       "titreChamp": "Title",
       "contenu": "Content",
       "epingler": "Pin",
@@ -615,7 +616,9 @@
       "confirmSuppression": "Delete this goal?",
       "deplacerPrecedent": "Move to previous column",
       "deplacerSuivant": "Move to next column",
-      "colonneVide": "No goals here."
+      "colonneVide": "No goals here.",
+      "emptyConseil": "Set concrete goals, track your progress, and celebrate once you reach them.",
+      "partirModele": "Start from a template"
     },
     "mesDocuments": {
       "titre": "My documents",
@@ -638,7 +641,8 @@
       "filtrer": "Filter",
       "reinitialiser": "Reset",
       "telecharger": "Download",
-      "confirmSuppression": "Delete this document?"
+      "confirmSuppression": "Delete this document?",
+      "emptyConseil": "Keep your important papers (ID, health, housing...) safe in one place."
     },
     "vehicules": {
       "titre": "Vehicles",
@@ -659,7 +663,8 @@
       "confirmSuppression": "Delete this vehicle?",
       "echeanceExpiree": "Expired",
       "echeanceBientot": "Due soon",
-      "echeanceAJour": "Up to date"
+      "echeanceAJour": "Up to date",
+      "emptyConseil": "Track maintenance, insurance and inspection due dates for your vehicles."
     },
     "logements": {
       "titre": "Housing",
@@ -677,7 +682,8 @@
       "notes": "Notes",
       "enregistrer": "Save",
       "enregistre": "Home saved.",
-      "confirmSuppression": "Delete this home?"
+      "confirmSuppression": "Delete this home?",
+      "emptyConseil": "Keep information about your homes, primary or secondary, in one place."
     },
     "voyages": {
       "titre": "Travel",
@@ -699,13 +705,16 @@
       "enregistre": "Trip saved.",
       "confirmSuppression": "Delete this trip?",
       "sectionVisites": "Visited",
-      "sectionEnvie": "Want to go"
+      "sectionEnvie": "Want to go",
+      "emptyConseil": "Plan the trips you want to take and keep track of the ones you've already lived."
     },
     "achats": {
       "titre": "Purchases and inventory",
       "nouveauBouton": "Add an item",
       "nouveauTitre": "Add an item",
       "modifierTitre": "Edit item",
+      "emptyDefault": "No items yet.",
+      "emptyConseil": "Note what you'd like to buy and track your inventory along with warranties.",
       "listeSouhaits": "Wish list",
       "emptySouhaits": "No planned purchases yet.",
       "inventaire": "Inventory",
@@ -732,6 +741,7 @@
       "nouveauTitre": "Add an entry",
       "modifierTitre": "Edit entry",
       "emptyDefault": "No entries yet.",
+      "emptyConseil": "Track your career path and education on a timeline.",
       "titreChamp": "Title (role or course)",
       "type": "Type",
       "typeEmploi": "Job",
@@ -754,6 +764,7 @@
       "nouveauTitre": "New session",
       "modifierTitre": "Edit session",
       "emptyDefault": "No sessions yet.",
+      "emptyConseil": "Log your sessions to track your physical activity over time.",
       "nbSeances": "Sessions",
       "dureeTotale": "Total duration",
       "minutesCourt": "min",
@@ -773,6 +784,7 @@
       "nouveauTitre": "Add an entry",
       "modifierTitre": "Edit entry",
       "emptyDefault": "No entries yet.",
+      "emptyConseil": "Keep track of your books, movies, shows, podcasts... with your rating and progress.",
       "titreChamp": "Title",
       "type": "Type",
       "typeLivre": "Book",
@@ -812,6 +824,7 @@
       "nouveauTitre": "New appointment",
       "modifierTitre": "Edit appointment",
       "emptyDefault": "No upcoming appointment.",
+      "emptyConseil": "Keep track of your medical appointments - never miss one.",
       "aVenir": "Upcoming",
       "passes": "Past",
       "dansNJours": "In {nombre} day(s)",
@@ -859,6 +872,7 @@
       "nouveauTitre": "New contact",
       "modifierTitre": "Edit contact",
       "emptyDefault": "No contacts yet.",
+      "emptyConseil": "Keep track of the people close to you and never miss a birthday.",
       "prenom": "First name",
       "nom": "Last name",
       "relation": "Relation",
@@ -900,7 +914,8 @@
       "basculerActif": "Turn on or off",
       "enregistrer": "Save",
       "enregistre": "Automation saved.",
-      "confirmSuppression": "Delete this automation?"
+      "confirmSuppression": "Delete this automation?",
+      "partirModele": "Start from a template"
     },
     "patrimoine": {
       "titre": "Assets",
@@ -908,6 +923,7 @@
       "nouveauTitre": "New asset",
       "modifierTitre": "Edit asset",
       "emptyDefault": "No assets yet.",
+      "emptyConseil": "Track the value of your savings, investments and property over time.",
       "totalEstime": "Total estimated value:",
       "repartition": "Breakdown by type",
       "nomChamp": "Name",
@@ -932,6 +948,8 @@
     },
     "succession": {
       "titre": "Estate planning",
+      "emptyDefault": "Nothing yet.",
+      "emptyConseil": "List your important assets and trusted contacts.",
       "biens": "Important assets",
       "nouveauBienBouton": "New asset",
       "nouveauBienTitre": "New asset",
@@ -969,6 +987,7 @@
       "nouveauTitre": "New item",
       "modifierTitre": "Edit item",
       "emptyDefault": "No items yet.",
+      "emptyConseil": "Inventory your clothes by category so you can find everything easily.",
       "nomChamp": "Name",
       "categorie": "Category",
       "categories": {
@@ -992,6 +1011,7 @@
       "nouveauTitre": "New plant",
       "modifierTitre": "Edit plant",
       "emptyDefault": "No plants yet.",
+      "emptyConseil": "Track watering and care for your plants.",
       "nomChamp": "Name",
       "espece": "Species",
       "emplacement": "Location",
@@ -1030,7 +1050,9 @@
       "confirmSuppression": "Delete this task?",
       "deplacerPrecedent": "Move to previous column",
       "deplacerSuivant": "Move to next column",
-      "colonneVide": "No tasks here."
+      "colonneVide": "No tasks here.",
+      "emptyConseil": "Organize your day with a Trello-style board: drag tasks from column to column as they progress.",
+      "partirModele": "Start from a template"
     },
     "statuts": {
       "brouillon": "Draft",
@@ -1097,6 +1119,7 @@
       "reinitialiser": "Reset",
       "emptyFiltre": "No client matches these criteria.",
       "emptyDefault": "No clients yet.",
+      "emptyConseil": "Add your first client so you can send them quotes and invoices.",
       "nbActifsSurTotal": "{actifs} active out of {total}",
       "colNom": "Name / Company name",
       "colVille": "City",
@@ -1152,6 +1175,7 @@
       "reinitialiser": "Reset",
       "emptyFiltre": "No member matches these criteria.",
       "emptyDefault": "No members yet.",
+      "emptyConseil": "Add your first member to start tracking memberships and dues.",
       "nbActifsSurTotal": "{actifs} active out of {total}",
       "colNom": "Name",
       "colRole": "Role",
@@ -1214,6 +1238,7 @@
       "reinitialiser": "Reset",
       "emptyFiltre": "No membership dues match these criteria.",
       "emptyDefault": "No membership dues yet.",
+      "emptyConseil": "Record a membership dues entry to track your members' payments.",
       "colMembre": "Member",
       "colPeriode": "Period",
       "colMontant": "Amount",
@@ -1252,6 +1277,7 @@
       "enregistrer": "Save",
       "enregistre": "Meeting saved.",
       "emptyDefault": "No meetings yet.",
+      "emptyConseil": "Schedule a meeting to invite your members and track attendance.",
       "nbParticipants": "{count, plural, one {{count} participant} other {{count} participants}}",
       "confirmSuppression": "Permanently delete this meeting?",
       "aVenir": "Upcoming",
@@ -1269,6 +1295,7 @@
       "avertissementDiffusion": "Sending cannot be undone: the announcement is queued for email delivery to every active member with an email address (sent in the background, usually within a few minutes).",
       "diffuser": "Send to members",
       "emptyDefault": "No announcements yet.",
+      "emptyConseil": "Publish an announcement to inform all your members by email.",
       "confirmSuppression": "Remove this announcement from history? Emails already sent cannot be recalled."
     },
     "documents": {
@@ -1284,6 +1311,7 @@
       "filtrer": "Filter",
       "reinitialiser": "Reset",
       "emptyDefault": "No archived documents yet.",
+      "emptyConseil": "Archive your bylaws, internal rules and minutes to find them easily.",
       "confirmSuppression": "Permanently delete this document from the archive?",
       "categories": {
         "statuts": "Bylaws",
@@ -1314,6 +1342,7 @@
       "reinitialiser": "Reset",
       "emptyFiltre": "No donation matches these criteria.",
       "emptyDefault": "No donations or grants yet.",
+      "emptyConseil": "Record a donation or grant to track your collected resources.",
       "totalLabel": "Total: {total}",
       "totalCollecte": "Total collected",
       "totalDons": "Donations",
@@ -1338,6 +1367,7 @@
       "soldePrevisionnel": "Forecast balance: {solde}",
       "soldePrevisionnelLabel": "Forecast balance",
       "voirRapport": "View financial report",
+      "partirModele": "Start from a template",
       "nouveauTitre": "New budget line",
       "modifierTitre": "Edit budget line",
       "annee": "Year",
@@ -1386,6 +1416,7 @@
       "nouveauTitre": "New item",
       "modifierTitre": "Edit item",
       "emptyDefault": "No items yet.",
+      "emptyConseil": "Add your products and services to reuse them easily in your quotes and invoices.",
       "nbActifsSurTotal": "{actifs} active out of {total}",
       "colDesignation": "Description",
       "colPrixHt": "Price excl. tax",
@@ -1431,6 +1462,7 @@
       "titreModifier": "Edit quote {numero}",
       "emptyDefault": "No quotes yet.",
       "emptyFiltre": "No quote matches these criteria.",
+      "emptyConseil": "Create your first quote and send it to a client.",
       "pasDeClient": "Add a client first before issuing a quote.",
       "convertiEn": "Converted to"
     },
@@ -1442,6 +1474,7 @@
       "titreModifier": "Edit purchase order {numero}",
       "emptyDefault": "No purchase orders yet.",
       "emptyFiltre": "No purchase order matches these criteria.",
+      "emptyConseil": "Formalize your clients' orders.",
       "pasDeClient": "Add a client first before issuing a purchase order.",
       "avertissementNouveau": "To confirm an accepted quote, use the \"Convert to purchase order\" button from the quote's page instead.",
       "etablieSuiteDevis": "Created from quote",
@@ -1455,6 +1488,7 @@
       "titreModifier": "Edit delivery note {numero}",
       "emptyDefault": "No delivery notes yet.",
       "emptyFiltre": "No delivery note matches these criteria.",
+      "emptyConseil": "Confirm delivery of your orders.",
       "pasDeClient": "Add a client first before issuing a delivery note.",
       "avertissementNouveau": "To deliver a sent purchase order, use the \"Convert to delivery note\" button from its page instead. Prices are not printed on this document.",
       "etablieSuiteBonCommande": "Created from purchase order",
@@ -1468,6 +1502,7 @@
       "titreModifier": "Edit invoice {numero}",
       "emptyDefault": "No invoices yet.",
       "emptyFiltre": "No invoice matches these criteria.",
+      "emptyConseil": "Invoice your clients and track payments.",
       "pasDeClient": "Add a client first before issuing an invoice.",
       "avertissementNouveau": "To invoice an already-accepted quote, use the \"Convert to invoice\" button from the quote's page instead.",
       "enRetardBanner": "Sent invoices whose due date has passed.",
@@ -1482,6 +1517,7 @@
       "titreModifier": "Edit deposit invoice {numero}",
       "emptyDefault": "No deposit invoices yet.",
       "emptyFiltre": "No deposit invoice matches these criteria.",
+      "emptyConseil": "Request a deposit before starting a job.",
       "pasDeClient": "Add a client first before issuing a deposit invoice.",
       "enRetardBanner": "Sent deposit invoices whose due date has passed."
     },
@@ -1491,6 +1527,7 @@
       "titreModifier": "Edit credit note {numero}",
       "emptyDefault": "No credit notes yet.",
       "emptyFiltre": "No credit note matches these criteria.",
+      "emptyConseil": "A credit note cancels or corrects an already-issued invoice.",
       "montantADeduire": "Amount to deduct",
       "montantTtcADeduire": "Total amount to deduct (incl. tax)",
       "intro": "A credit note is created from an already-issued invoice's page (\"Create a credit note\" button).",
@@ -1549,6 +1586,7 @@
       "titre": "Expenses",
       "nouveauBouton": "New expense",
       "emptyDefault": "No expenses recorded yet.",
+      "emptyConseil": "Track your expenses to keep an eye on your budget.",
       "colDate": "Date",
       "colLibelle": "Description",
       "colCategorie": "Category",
@@ -1863,6 +1901,7 @@
       "nouveauTitre": "New recurring invoice",
       "modifierTitre": "Edit recurring invoice",
       "emptyDefault": "No recurring invoice set up yet.",
+      "emptyConseil": "Create a template to automatically bill a client every month or every year.",
       "pasDeClient": "Add a client first before creating a recurring invoice.",
       "colDesignation": "Description",
       "colClient": "Client",
@@ -1904,6 +1943,7 @@
       "modifierTitre": "Edit job",
       "emptyDefault": "No job yet.",
       "emptyFiltre": "No job matches these criteria.",
+      "emptyConseil": "Create a job to track its progress, client and deadline.",
       "rechercherPlaceholder": "Title or client name…",
       "tous": "All",
       "filtrer": "Filter",

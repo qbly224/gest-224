@@ -61,7 +61,7 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="flex items-center justify-between rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="flex items-center justify-between rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <div>
             <p className="font-sans text-sm text-encre/75">{t("tachesEnCours")}</p>
             <p className="mt-1 font-mono text-2xl text-encre">{tachesAFaire}</p>
@@ -78,7 +78,7 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
 
         <Link
           href="/depenses"
-          className="flex items-center justify-between rounded-sm border border-encre/20 bg-white/40 p-5 hover:bg-white/60"
+          className="flex items-center justify-between rounded-sm border border-encre/15 bg-surface shadow-sm p-5 hover:border-encre/30"
         >
           <div>
             <p className="font-sans text-sm text-encre/75">{t("ceMois")}</p>
@@ -93,7 +93,7 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
           />
         </Link>
 
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <div className="flex items-center justify-between gap-3">
             <p className="font-sans text-sm text-encre/75">{t("objectifsEnCours")}</p>
             <Link href="/objectifs" className="font-sans text-xs text-encre underline">
@@ -121,7 +121,7 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
         ) : (
           <ul className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {objectifsEnCours.map((objectif, i) => (
-              <li key={objectif.id} className="rounded-sm border border-encre/20 bg-white/40 p-4">
+              <li key={objectif.id} className="rounded-sm border border-encre/15 bg-surface shadow-sm p-4">
                 <div className="flex items-center justify-between gap-3">
                   <Link
                     href={`/objectifs/${objectif.id}`}

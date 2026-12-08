@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { FileText, Image as ImageIcon, File as FileIcon } from "lucide-react";
+import { FileArchive, FileText, Image as ImageIcon, File as FileIcon } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { supprimerDocumentPersonnel } from "@/lib/actions/documents-personnels";
 import { BoutonSupprimer } from "@/components/forms/bouton-supprimer";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import type { CategorieDocumentPersonnel } from "@prisma/client";
@@ -89,7 +90,7 @@ export default async function MesDocumentsPage({
       </form>
 
       {documents.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState icon={FileArchive} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {documents.map((doc) => (

@@ -92,6 +92,31 @@ export async function supprimerTache(tacheId: string): Promise<void> {
   redirect(withToast("/taches", "Tâche supprimée."));
 }
 
+const MODELE_TACHES = [
+  "Explorer le calendrier et programmer un premier événement",
+  "Ajouter un premier objectif",
+  "Renseigner vos dépenses du mois",
+  "Compléter votre profil (espace Mon compte)",
+];
+
+// Modèle de démarrage (bouton "Partir d'un modèle" sur l'écran vide) :
+// quelques tâches de prise en main, à cocher ou supprimer normalement.
+export async function creerModeleTaches(): Promise<void> {
+  const session = await requireSession();
+
+  await prisma.tache.createMany({
+    data: MODELE_TACHES.map((titre) => ({
+      tenantId: session.tenantId,
+      titre,
+      priorite: "normale" as const,
+      statut: "a_faire" as const,
+    })),
+  });
+
+  revalidatePath("/taches");
+  redirect(withToast("/taches", "Tâches modèles créées."));
+}
+
 // Déplacement d'une carte entre colonnes du Kanban (/taches).
 export async function changerStatutTache(
   tacheId: string,

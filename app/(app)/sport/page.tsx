@@ -2,8 +2,10 @@ import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { Dumbbell } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import { MiniBarres } from "@/components/dashboard/mini-charts";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { Locale } from "@/i18n/config";
 
 const NB_SEMAINES = 8;
@@ -58,24 +60,24 @@ export default async function SportPage() {
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <p className="font-sans text-sm text-encre/75">{t("nbSeances")}</p>
           <p className="mt-1 font-mono text-2xl text-encre">{nbSeances}</p>
         </div>
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <p className="font-sans text-sm text-encre/75">{t("dureeTotale")}</p>
           <p className="mt-1 font-mono text-2xl text-encre">
             {dureeTotale._sum.dureeMinutes ?? 0} {t("minutesCourt")}
           </p>
         </div>
-        <div className="flex items-center justify-between rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="flex items-center justify-between rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <p className="font-sans text-sm text-encre/75">{t("activiteRecente")}</p>
           <MiniBarres valeurs={minutesParSemaine} couleur={COULEUR_SPORT} />
         </div>
       </div>
 
       {seances.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState icon={Dumbbell} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
         <ul className="mt-6 divide-y divide-encre/10">
           {seances.map((seance) => (

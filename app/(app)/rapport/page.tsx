@@ -63,7 +63,7 @@ export default async function RapportPage({
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <p
             className={`font-mono text-3xl ${rapport.soldeEtVueMensuelle.solde >= 0 ? "text-encre" : "text-red-700"}`}
           >
@@ -71,13 +71,13 @@ export default async function RapportPage({
           </p>
           <p className="mt-1 font-sans text-sm text-encre/70">{t("soldeGlobal")}</p>
         </div>
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <p className="font-mono text-3xl text-encre">
             {formatEuros(rapport.soldeEtVueMensuelle.totalRecettes, locale)}
           </p>
           <p className="mt-1 font-sans text-sm text-encre/70">{t("totalRecettes")}</p>
         </div>
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <p className="font-mono text-3xl text-encre">
             {formatEuros(rapport.soldeEtVueMensuelle.totalDepenses, locale)}
           </p>
@@ -171,7 +171,7 @@ export default async function RapportPage({
         </table>
       </div>
 
-      <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+      <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
         <h2 className="font-titre text-lg text-encre">{t("fecTitre")}</h2>
         <p className="mt-1 max-w-2xl font-sans text-sm text-encre/70">{t("fecDescription")}</p>
         <form

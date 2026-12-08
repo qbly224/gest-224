@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CreditCard } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -69,6 +70,8 @@ export default async function FacturesAcomptePage({
       <DocumentList
         basePath="/factures-acompte"
         emptyLabel={q || statut || depuis || jusqua ? t("emptyFiltre") : t("emptyDefault")}
+        emptyIcon={CreditCard}
+        emptyConseil={t("emptyConseil")}
         q={q}
         statut={statut}
         depuis={depuis}

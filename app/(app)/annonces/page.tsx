@@ -7,6 +7,7 @@ import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { supprimerAnnonce } from "@/lib/actions/annonces";
 import { BoutonSupprimer } from "@/components/forms/bouton-supprimer";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatDate } from "@/lib/format";
 import { withToast } from "@/lib/toast";
 import type { Locale } from "@/i18n/config";
@@ -43,7 +44,12 @@ export default async function AnnoncesPage() {
       </div>
 
       {annonces.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState
+          icon={Megaphone}
+          titre={t("emptyDefault")}
+          description={t("emptyConseil")}
+          accentClassName="bg-accentAssociation-soft text-accentAssociation"
+        />
       ) : (
         <div className="mt-6 space-y-4">
           {annonces.map((annonce) => (

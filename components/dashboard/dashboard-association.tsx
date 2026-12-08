@@ -37,7 +37,7 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <p className="font-sans text-sm text-encre/75">{t("membresActifs")}</p>
           <p className="mt-1 font-mono text-2xl text-encre">
             {nbMembresActifs}
@@ -50,7 +50,7 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
           </p>
         </div>
 
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <p className="font-sans text-sm text-encre/75">{t("cotisationsImpayees")}</p>
           <p className="mt-1 font-mono text-2xl text-encre">{cotisationsImpayees.length}</p>
           {cotisationsImpayees.length > 0 && (
@@ -60,7 +60,7 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
           )}
         </div>
 
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-5">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
           <p className="font-sans text-sm text-encre/75">{t("prochainesReunions")}</p>
           <p className="mt-1 font-mono text-2xl text-encre">{prochainesReunions.length}</p>
         </div>

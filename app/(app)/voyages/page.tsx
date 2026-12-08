@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { MapPin, CheckCircle2 } from "lucide-react";
+import { MapPin, CheckCircle2, Plane } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatDate, formatEuros } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { Locale } from "@/i18n/config";
 import type { VoyagePersonnel } from "@prisma/client";
 
@@ -78,7 +79,7 @@ export default async function VoyagesPage() {
       </div>
 
       {voyages.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState icon={Plane} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
         <div className="mt-8 space-y-8">
           {envie.length > 0 && (

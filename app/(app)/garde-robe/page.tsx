@@ -3,6 +3,7 @@ import { Shirt, Footprints, Umbrella, Watch, Box } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { CategorieVetement, VetementPersonnel } from "@prisma/client";
 
 const ICONES_PAR_CATEGORIE: Record<CategorieVetement, typeof Shirt> = {
@@ -50,7 +51,7 @@ export default async function GardeRobePage() {
       </div>
 
       {vetements.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState icon={Shirt} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
         <div className="mt-8 space-y-8">
           {ORDRE_CATEGORIES.map((categorie) => {

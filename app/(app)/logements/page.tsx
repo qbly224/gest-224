@@ -3,6 +3,7 @@ import { Home, Building2, KeyRound, Box } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { LogementPersonnel, TypeLogement } from "@prisma/client";
 
 const ICONES_PAR_TYPE: Record<TypeLogement, typeof Home> = {
@@ -41,7 +42,7 @@ export default async function LogementsPage() {
       </div>
 
       {logements.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState icon={Home} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
         <div className="mt-8 space-y-8">
           {ORDRE_TYPES.map((type) => {

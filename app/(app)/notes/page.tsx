@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Pin } from "lucide-react";
+import { Pin, StickyNote } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { basculerEpingleNote } from "@/lib/actions/notes-personnelles";
 import { formatDate } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { Locale } from "@/i18n/config";
 
 export default async function NotesPage() {
@@ -30,7 +31,7 @@ export default async function NotesPage() {
       </div>
 
       {notes.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState icon={StickyNote} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {notes.map((note) => (
@@ -39,7 +40,7 @@ export default async function NotesPage() {
               className={`flex flex-col rounded-sm border p-4 shadow-sm ${
                 note.epinglee
                   ? "border-accentAssociation/30 bg-accentAssociation-soft"
-                  : "border-encre/20 bg-white/40"
+                  : "border-encre/15 bg-surface"
               }`}
             >
               <div className="flex items-start justify-between gap-2">

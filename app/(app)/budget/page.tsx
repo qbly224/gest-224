@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, PiggyBank } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
+import { creerModeleBudget } from "@/lib/actions/budget";
 import { formatEuros } from "@/lib/format";
 import { BarreProgression } from "@/components/dashboard/mini-charts";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { Locale } from "@/i18n/config";
 
 export default async function BudgetPage({
@@ -54,6 +56,17 @@ export default async function BudgetPage({
         </div>
       </div>
       <p className="mt-1 font-sans text-sm text-encre/70">{t("description")}</p>
+
+      {lignes.length === 0 && (
+        <EmptyState
+          icon={PiggyBank}
+          titre={t("emptyDefault")}
+          description={t("description")}
+          accentClassName="bg-accentAssociation-soft text-accentAssociation"
+          secondaryActionForm={creerModeleBudget.bind(null, anneeCourante)}
+          secondaryActionLabel={t("partirModele")}
+        />
+      )}
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
         <section>
@@ -147,7 +160,7 @@ export default async function BudgetPage({
         </section>
       </div>
 
-      <div className="mt-8 rounded-sm border border-encre/20 bg-white/40 p-5">
+      <div className="mt-8 rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
         <p
           className="font-mono text-xl"
           style={{ color: totalRecettes - totalDepenses >= 0 ? "#187B6D" : "#b91c1c" }}

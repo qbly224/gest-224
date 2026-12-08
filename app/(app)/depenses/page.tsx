@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Wallet } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { exigerAcces } from "@/lib/permissions";
@@ -8,6 +9,7 @@ import { calculerAgregatsFinancesPersonnelles } from "@/lib/comptabilite/agregat
 import { GraphiqueDepensesPersonnelles } from "@/components/dashboard/graphique-depenses-personnelles";
 import { BarreProgression } from "@/components/dashboard/mini-charts";
 import { BoutonSupprimer } from "@/components/forms/bouton-supprimer";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatEuros, formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 
@@ -57,7 +59,7 @@ export default async function DepensesPage() {
 
       {agregats && (
         <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-5">
-          <div className="rounded-sm border border-encre/20 bg-white/40 p-5 lg:col-span-1">
+          <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5 lg:col-span-1">
             <p className="font-sans text-sm text-encre/75">{t("ceMois")}</p>
             <p className="mt-1 font-mono text-2xl text-encre">
               {formatEuros(agregats.totalMoisCourant, locale)}
@@ -81,7 +83,7 @@ export default async function DepensesPage() {
             )}
           </div>
 
-          <div className="rounded-sm border border-encre/20 bg-white/40 p-5 lg:col-span-2">
+          <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5 lg:col-span-2">
             <p className="font-sans text-sm text-encre/75">{t("evolutionMensuelle")}</p>
             <div className="mt-2">
               <GraphiqueDepensesPersonnelles mois={agregats.mois} />
@@ -89,7 +91,7 @@ export default async function DepensesPage() {
           </div>
 
           {agregats.parCategorie.length > 0 && (
-            <div className="rounded-sm border border-encre/20 bg-white/40 p-5 lg:col-span-2">
+            <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5 lg:col-span-2">
               <p className="font-sans text-sm text-encre/75">{t("parCategorie")}</p>
               <ul className="mt-3 space-y-2">
                 {agregats.parCategorie.map((c, i) => (
@@ -113,7 +115,7 @@ export default async function DepensesPage() {
       )}
 
       {depenses.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState icon={Wallet} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
         <div className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse font-sans text-sm">

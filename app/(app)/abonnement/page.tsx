@@ -78,7 +78,7 @@ export default async function AbonnementPage({
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {!estAssociation && (
-          <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+          <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
             <p className="font-mono text-2xl text-encre">
               {nbDocumentsCeMois}
               {planActuel.limiteDocumentsParMois !== null && (
@@ -88,7 +88,7 @@ export default async function AbonnementPage({
             <p className="mt-1 font-sans text-sm text-encre/70">{t("documentsCeMois")}</p>
           </div>
         )}
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <p className="font-mono text-2xl text-encre">
             {nbClientsOuMembres}
             {(estAssociation ? planActuel.limiteMembres : planActuel.limiteClients) !== null && (
@@ -103,7 +103,7 @@ export default async function AbonnementPage({
           </p>
         </div>
         {planActuel.limiteDepensesParMois !== 0 && (
-          <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+          <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
             <p className="font-mono text-2xl text-encre">
               {nbDepensesCeMois}
               {planActuel.limiteDepensesParMois !== null && (
@@ -182,7 +182,7 @@ export default async function AbonnementPage({
             <div
               key={plan.id}
               className={`flex flex-col rounded-sm border p-6 ${
-                estActuel ? "border-encre bg-encre/5" : "border-encre/20 bg-white/40"
+                estActuel ? "border-encre bg-encre/5" : "border-encre/15 bg-surface shadow-sm"
               }`}
             >
               <div className="flex items-center justify-between">

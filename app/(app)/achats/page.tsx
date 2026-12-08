@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { ShoppingBag } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatDate, formatEuros } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { Locale } from "@/i18n/config";
 
 const JOURS_ALERTE = 30;
@@ -53,52 +55,58 @@ export default async function AchatsPage() {
         </Link>
       </div>
 
-      <h2 className="mt-8 font-titre text-lg text-encre">{t("listeSouhaits")}</h2>
-      {souhaites.length === 0 ? (
-        <p className="mt-3 font-sans text-sm text-encre/75">{t("emptySouhaits")}</p>
+      {souhaites.length === 0 && possedes.length === 0 ? (
+        <EmptyState icon={ShoppingBag} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
-        <div className="mt-3 flex gap-3 overflow-x-auto pb-2">
-          {souhaites.map((objet) => (
-            <Link
-              key={objet.id}
-              href={`/achats/${objet.id}`}
-              className="flex w-44 shrink-0 flex-col rounded-sm border border-encre/15 bg-surface p-3 shadow-sm hover:border-encre/30"
-            >
-              <p className="truncate font-sans text-sm text-encre" title={objet.nom}>
-                {objet.nom}
-              </p>
-              {objet.prix !== null && (
-                <p className="mt-1 font-mono text-xs text-encre/70">{formatEuros(Number(objet.prix), locale)}</p>
-              )}
-            </Link>
-          ))}
-        </div>
-      )}
+        <>
+          <h2 className="mt-8 font-titre text-lg text-encre">{t("listeSouhaits")}</h2>
+          {souhaites.length === 0 ? (
+            <p className="mt-3 font-sans text-sm text-encre/75">{t("emptySouhaits")}</p>
+          ) : (
+            <div className="mt-3 flex gap-3 overflow-x-auto pb-2">
+              {souhaites.map((objet) => (
+                <Link
+                  key={objet.id}
+                  href={`/achats/${objet.id}`}
+                  className="flex w-44 shrink-0 flex-col rounded-sm border border-encre/15 bg-surface p-3 shadow-sm hover:border-encre/30"
+                >
+                  <p className="truncate font-sans text-sm text-encre" title={objet.nom}>
+                    {objet.nom}
+                  </p>
+                  {objet.prix !== null && (
+                    <p className="mt-1 font-mono text-xs text-encre/70">{formatEuros(Number(objet.prix), locale)}</p>
+                  )}
+                </Link>
+              ))}
+            </div>
+          )}
 
-      <h2 className="mt-10 font-titre text-lg text-encre">{t("inventaire")}</h2>
-      {possedes.length === 0 ? (
-        <p className="mt-3 font-sans text-sm text-encre/75">{t("emptyInventaire")}</p>
-      ) : (
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {possedes.map((objet) => (
-            <Link
-              key={objet.id}
-              href={`/achats/${objet.id}`}
-              className="flex flex-col rounded-sm border border-encre/15 bg-surface p-4 shadow-sm hover:border-encre/30"
-            >
-              <p className="font-sans text-sm text-encre">{objet.nom}</p>
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-encre/60">
-                {objet.dateAchat && <span>{formatDate(objet.dateAchat, locale, { dateStyle: "long" })}</span>}
-                {objet.prix !== null && <span>{formatEuros(Number(objet.prix), locale)}</span>}
-              </div>
-              {objet.finGarantie && (
-                <div className="mt-2">
-                  <BadgeGarantie date={objet.finGarantie} t={t} />
-                </div>
-              )}
-            </Link>
-          ))}
-        </div>
+          <h2 className="mt-10 font-titre text-lg text-encre">{t("inventaire")}</h2>
+          {possedes.length === 0 ? (
+            <p className="mt-3 font-sans text-sm text-encre/75">{t("emptyInventaire")}</p>
+          ) : (
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {possedes.map((objet) => (
+                <Link
+                  key={objet.id}
+                  href={`/achats/${objet.id}`}
+                  className="flex flex-col rounded-sm border border-encre/15 bg-surface p-4 shadow-sm hover:border-encre/30"
+                >
+                  <p className="font-sans text-sm text-encre">{objet.nom}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-encre/60">
+                    {objet.dateAchat && <span>{formatDate(objet.dateAchat, locale, { dateStyle: "long" })}</span>}
+                    {objet.prix !== null && <span>{formatEuros(Number(objet.prix), locale)}</span>}
+                  </div>
+                  {objet.finGarantie && (
+                    <div className="mt-2">
+                      <BadgeGarantie date={objet.finGarantie} t={t} />
+                    </div>
+                  )}
+                </Link>
+              ))}
+            </div>
+          )}
+        </>
       )}
     </div>
   );

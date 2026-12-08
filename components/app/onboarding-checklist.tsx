@@ -14,7 +14,7 @@ export async function OnboardingChecklist({ etapes }: { etapes: EtapeOnboarding[
   if (toutesFaites) return null;
 
   return (
-    <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+    <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
       <div className="flex items-center justify-between">
         <h2 className="font-titre text-lg text-encre">{t("titre")}</h2>
         <form action={masquerOnboarding}>

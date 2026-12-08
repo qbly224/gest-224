@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Car } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatDate } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { Locale } from "@/i18n/config";
 
 const JOURS_ALERTE = 30;
@@ -58,7 +60,7 @@ export default async function VehiculesPage() {
       </div>
 
       {vehicules.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState icon={Car} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {vehicules.map((vehicule) => (

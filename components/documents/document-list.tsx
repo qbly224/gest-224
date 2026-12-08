@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { FileText, type LucideIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { lienTri, flecheTri } from "@/lib/documents/tri";
 import { formatDate, formatEuros } from "@/lib/format";
 import { obtenirLocale } from "@/i18n/request";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { StatutDocument } from "@prisma/client";
 
 // Badge de statut façon Stripe Invoicing/QuickBooks : une couleur par
@@ -33,6 +35,8 @@ export async function DocumentList({
   rows,
   basePath,
   emptyLabel,
+  emptyIcon = FileText,
+  emptyConseil,
   showMontant = true,
   montantLabel,
   q,
@@ -45,6 +49,8 @@ export async function DocumentList({
   rows: DocumentListRow[];
   basePath: string;
   emptyLabel: string;
+  emptyIcon?: LucideIcon;
+  emptyConseil?: string;
   showMontant?: boolean;
   montantLabel?: string;
   q?: string;
@@ -60,7 +66,14 @@ export async function DocumentList({
   const libelleMontant = montantLabel ?? t("totalTtc");
 
   if (rows.length === 0) {
-    return <p className="mt-8 font-sans text-sm text-encre/75">{emptyLabel}</p>;
+    return (
+      <EmptyState
+        icon={emptyIcon}
+        titre={emptyLabel}
+        description={emptyConseil}
+        accentClassName="bg-accentEntreprise-soft text-accentEntreprise"
+      />
+    );
   }
 
   const params = { q, statut, depuis, jusqua };

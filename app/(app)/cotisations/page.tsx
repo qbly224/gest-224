@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { Coins } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { marquerCotisationPayee } from "@/lib/actions/cotisations";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatDate, formatEuros } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import type { Prisma } from "@prisma/client";
@@ -59,11 +61,11 @@ export default async function CotisationsPage({
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-4">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-4">
           <p className="font-sans text-sm text-encre/75">{t("totalCollecte")}</p>
           <p className="mt-1 font-mono text-xl text-accentAssociation">{formatEuros(totalCollecte, locale)}</p>
         </div>
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-4">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-4">
           <p className="font-sans text-sm text-encre/75">{t("totalImpaye")}</p>
           <p className="mt-1 font-mono text-xl text-encre">{formatEuros(totalImpaye, locale)}</p>
         </div>
@@ -94,9 +96,12 @@ export default async function CotisationsPage({
       </form>
 
       {cotisations.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">
-          {statut ? t("emptyFiltre") : t("emptyDefault")}
-        </p>
+        <EmptyState
+          icon={Coins}
+          titre={statut ? t("emptyFiltre") : t("emptyDefault")}
+          description={statut ? undefined : t("emptyConseil")}
+          accentClassName="bg-accentAssociation-soft text-accentAssociation"
+        />
       ) : (
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[620px] border-collapse font-sans text-sm">

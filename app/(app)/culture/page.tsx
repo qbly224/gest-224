@@ -3,6 +3,7 @@ import { BookOpen, Film, Tv, Mic, Video, Gamepad2, Music2, Sparkles } from "luci
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { OeuvreCulturelle, TypeOeuvre } from "@prisma/client";
 
 const ICONES_PAR_TYPE: Record<TypeOeuvre, typeof BookOpen> = {
@@ -67,7 +68,7 @@ export default async function CulturePage() {
       </div>
 
       {oeuvres.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState icon={BookOpen} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (
         <div className="mt-8 space-y-8">
           {GROUPES.map((groupe) => {

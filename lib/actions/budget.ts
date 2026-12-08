@@ -94,6 +94,38 @@ export async function updateLigneBudget(
   return { success: true };
 }
 
+const MODELE_LIGNES: { categorie: string; type: "recette" | "depense" }[] = [
+  { categorie: "Cotisations", type: "recette" },
+  { categorie: "Dons", type: "recette" },
+  { categorie: "Subventions", type: "recette" },
+  { categorie: "Loyer et charges", type: "depense" },
+  { categorie: "Assurance", type: "depense" },
+  { categorie: "Événements", type: "depense" },
+  { categorie: "Communication", type: "depense" },
+  { categorie: "Fournitures", type: "depense" },
+];
+
+// Modèle de démarrage (bouton "Partir d'un modèle" sur l'écran vide) :
+// catégories courantes d'une petite association, montant à 0 - l'utilisateur
+// renseigne ensuite ses propres montants prévisionnels.
+export async function creerModeleBudget(annee: number): Promise<void> {
+  const session = await requireSession();
+  if (!peutAcceder(session.role, "budget")) return;
+
+  await prisma.ligneBudget.createMany({
+    data: MODELE_LIGNES.map((ligne) => ({
+      tenantId: session.tenantId,
+      annee,
+      categorie: ligne.categorie,
+      type: ligne.type,
+      montantPrevu: 0,
+    })),
+  });
+
+  revalidatePath("/budget");
+  redirect(withToast(`/budget?annee=${annee}`, "Modèle de budget créé."));
+}
+
 export async function supprimerLigneBudget(ligneId: string): Promise<void> {
   const session = await requireSession();
   if (!peutAcceder(session.role, "budget")) return;

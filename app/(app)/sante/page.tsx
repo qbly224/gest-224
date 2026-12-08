@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { HeartPulse } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { activerSanteFeminine, desactiverSanteFeminine } from "@/lib/actions/suivi-cycle";
 import { formatDate } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { Locale } from "@/i18n/config";
 
 export default async function SantePage() {
@@ -40,6 +42,10 @@ export default async function SantePage() {
         </Link>
       </div>
 
+      {aVenir.length === 0 && passes.length === 0 ? (
+        <EmptyState icon={HeartPulse} titre={t("emptyDefault")} description={t("emptyConseil")} />
+      ) : (
+      <>
       <h2 className="mt-8 font-titre text-lg text-encre">{t("aVenir")}</h2>
       {aVenir.length === 0 ? (
         <p className="mt-3 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
@@ -101,6 +107,8 @@ export default async function SantePage() {
             ))}
           </ul>
         </>
+      )}
+      </>
       )}
 
       <div className="mt-10 rounded-sm border border-encre/15 bg-white/50 p-4">

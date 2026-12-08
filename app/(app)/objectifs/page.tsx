@@ -1,10 +1,14 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Target } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { changerStatutObjectifPersonnel } from "@/lib/actions/objectifs-personnels";
+import {
+  changerStatutObjectifPersonnel,
+  creerModeleObjectifs,
+} from "@/lib/actions/objectifs-personnels";
 import { BarreProgression } from "@/components/dashboard/mini-charts";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import type { StatutObjectif } from "@prisma/client";
@@ -44,7 +48,13 @@ export default async function ObjectifsPage() {
       </div>
 
       {objectifs.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState
+          icon={Target}
+          titre={t("emptyDefault")}
+          description={t("emptyConseil")}
+          secondaryActionForm={creerModeleObjectifs}
+          secondaryActionLabel={t("partirModele")}
+        />
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
           {COLONNES.map((colonne, indexColonne) => {

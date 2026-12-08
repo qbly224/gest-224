@@ -38,18 +38,18 @@ export default async function AdminPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <p className="font-mono text-3xl text-encre">
             {tenants.length}
             <span className="text-encre/70"> / {nbTenantsActifs} {t("actives")}</span>
           </p>
           <p className="mt-1 font-sans text-sm text-encre/70">{t("entreprisesInscrites")}</p>
         </div>
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <p className="font-mono text-3xl text-encre">{nbUsersTotal}</p>
           <p className="mt-1 font-sans text-sm text-encre/70">{t("utilisateurs")}</p>
         </div>
-        <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+        <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
           <p className="font-mono text-3xl text-encre">{nbDocumentsTotal}</p>
           <p className="mt-1 font-sans text-sm text-encre/70">{t("documentsCrees")}</p>
         </div>
@@ -146,11 +146,11 @@ export default async function AdminPage() {
         <p className="mt-1 font-sans text-sm text-encre/70">{t("audienceDescription")}</p>
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+          <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
             <p className="font-mono text-3xl text-encre">{audience.vues7Jours}</p>
             <p className="mt-1 font-sans text-sm text-encre/70">{t("audience7Jours")}</p>
           </div>
-          <div className="rounded-sm border border-encre/20 bg-white/40 p-6">
+          <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
             <p className="font-mono text-3xl text-encre">{audience.vues30Jours}</p>
             <p className="mt-1 font-sans text-sm text-encre/70">{t("audience30Jours")}</p>
           </div>

@@ -7,6 +7,7 @@ import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { supprimerDocumentAssociatif } from "@/lib/actions/documents-associatifs";
 import { BoutonSupprimer } from "@/components/forms/bouton-supprimer";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatDate } from "@/lib/format";
 import { withToast } from "@/lib/toast";
 import type { Locale } from "@/i18n/config";
@@ -101,7 +102,12 @@ export default async function DocumentsPage({
       </form>
 
       {documents.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState
+          icon={FileText}
+          titre={t("emptyDefault")}
+          description={t("emptyConseil")}
+          accentClassName="bg-accentAssociation-soft text-accentAssociation"
+        />
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {documents.map((doc) => (

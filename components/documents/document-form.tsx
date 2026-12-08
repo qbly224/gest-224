@@ -279,7 +279,7 @@ export function DocumentForm({
             <div
               key={ligne.key}
               data-testid="ligne-row"
-              className="rounded-sm border border-encre/15 bg-white/40 p-4"
+              className="rounded-sm border border-encre/15 bg-surface shadow-sm p-4"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs text-encre/70">

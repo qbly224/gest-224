@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { Repeat } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { toggleFactureRecurrenteActive, supprimerFactureRecurrente } from "@/lib/actions/factures-recurrentes";
 import { BoutonSupprimer } from "@/components/forms/bouton-supprimer";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatEuros, formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 
@@ -33,7 +35,12 @@ export default async function FacturesRecurrentesPage() {
       <p className="mt-1 font-sans text-sm text-encre/70">{t("description")}</p>
 
       {modeles.length === 0 ? (
-        <p className="mt-8 font-sans text-sm text-encre/75">{t("emptyDefault")}</p>
+        <EmptyState
+          icon={Repeat}
+          titre={t("emptyDefault")}
+          description={t("emptyConseil")}
+          accentClassName="bg-accentEntreprise-soft text-accentEntreprise"
+        />
       ) : (
         <div className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[620px] border-collapse font-sans text-sm">
