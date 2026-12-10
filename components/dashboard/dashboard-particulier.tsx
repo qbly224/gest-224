@@ -5,6 +5,7 @@ import { formatDate, formatEuros } from "@/lib/format";
 import { obtenirLocale } from "@/i18n/request";
 import { calculerAgregatsFinancesPersonnelles } from "@/lib/comptabilite/agregats-personnels";
 import { MiniBarres, MiniDonut, BarreProgression } from "@/components/dashboard/mini-charts";
+import { ModuleLauncherPersonnel } from "@/components/dashboard/module-launcher-personnel";
 import type { SessionPayload } from "@/lib/session";
 
 const COULEUR_TACHES = "#187B6D";
@@ -59,6 +60,8 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
         <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
         <p className="mt-1 font-sans text-sm text-encre/70">{tenant.raisonSociale}</p>
       </div>
+
+      <ModuleLauncherPersonnel />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="flex items-center justify-between rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
