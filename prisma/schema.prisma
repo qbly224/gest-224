@@ -15,18 +15,18 @@ datasource db {
 // ---------------------------------------------------------------------------
 
 enum RegimeTva {
-  normal    // TVA calculée et affichée par taux
+  normal // TVA calculée et affichée par taux
   franchise // Franchise en base (art. 293 B du CGI) : aucune TVA facturée
 }
 
 enum RoleUtilisateur {
-  owner         // Créateur du compte / titulaire de l'entreprise, ou président pour une association
-  membre        // Collaborateur additionnel côté entreprise (accès complet, inchangé)
+  owner // Créateur du compte / titulaire de l'entreprise, ou président pour une association
+  membre // Collaborateur additionnel côté entreprise (accès complet, inchangé)
   // Rôles d'équipe réservés aux comptes association (cf. lib/permissions.ts) :
   // aucune restriction nouvelle n'est introduite pour owner/membre côté entreprise.
-  tresorier     // Cotisations, dons, budget, dépenses, rapport financier
+  tresorier // Cotisations, dons, budget, dépenses, rapport financier
   communication // Annonces et diffusion aux membres
-  secretaire    // Membres et réunions (comptes-rendus)
+  secretaire // Membres et réunions (comptes-rendus)
 }
 
 // Aucun paiement réel traité en Phase 5 : le plan choisi à l'inscription
@@ -70,8 +70,8 @@ enum StatutDocument {
   envoye
   accepte
   refuse
-  converti           // ex. devis transformé en facture
-  livre              // bon_livraison réceptionné
+  converti // ex. devis transformé en facture
+  livre // bon_livraison réceptionné
   payee_partiellement
   payee
   en_retard
@@ -130,42 +130,42 @@ enum StatutMembre {
 // ---------------------------------------------------------------------------
 
 model Tenant {
-  id                     String    @id @default(uuid())
+  id String @id @default(uuid())
 
   // "entreprise" (historique) ou "association" - choisi une fois à
   // l'inscription, jamais modifié ensuite (changer de type reviendrait à
   // changer de produit ; cf. lib/actions/auth.ts et sidebar-nav.tsx).
-  typeCompte             TypeCompte @default(entreprise) @map("type_compte")
+  typeCompte TypeCompte @default(entreprise) @map("type_compte")
 
   // "Raison sociale" pour une entreprise, nom de l'association pour une
   // association - un seul champ, le libellé affiché change selon
   // typeCompte (cf. components/auth/signup-form.tsx).
-  raisonSociale          String    @map("raison_sociale")
-  formeJuridique         String?   @map("forme_juridique")
+  raisonSociale     String    @map("raison_sociale")
+  formeJuridique    String?   @map("forme_juridique")
   // Optionnel : une association loi 1901 n'a pas toujours de SIRET. Reste
   // obligatoire côté applicatif pour un compte "entreprise" (cf.
   // lib/validation/auth.ts).
-  siret                  String?   @unique @db.VarChar(14)
-  siren                  String?   @db.VarChar(9)
+  siret             String?   @unique @db.VarChar(14)
+  siren             String?   @db.VarChar(9)
   // Numéro RNA (Répertoire National des Associations, format W + 9
   // chiffres) - équivalent du SIRET pour une association sans existence
   // commerciale.
-  numeroRna              String?   @map("numero_rna")
-  numeroTvaIntracom      String?   @map("numero_tva_intracom")
-  regimeTva              RegimeTva @default(franchise) @map("regime_tva")
-  capitalSocial          Decimal?  @map("capital_social") @db.Decimal(12, 2)
+  numeroRna         String?   @map("numero_rna")
+  numeroTvaIntracom String?   @map("numero_tva_intracom")
+  regimeTva         RegimeTva @default(franchise) @map("regime_tva")
+  capitalSocial     Decimal?  @map("capital_social") @db.Decimal(12, 2)
 
-  adresseLigne1          String    @map("adresse_ligne1")
-  adresseLigne2          String?   @map("adresse_ligne2")
-  codePostal             String    @map("code_postal") @db.VarChar(10)
-  ville                  String
-  pays                   String    @default("France")
+  adresseLigne1 String  @map("adresse_ligne1")
+  adresseLigne2 String? @map("adresse_ligne2")
+  codePostal    String  @map("code_postal") @db.VarChar(10)
+  ville         String
+  pays          String  @default("France")
 
-  email                  String?
-  telephone              String?
+  email     String?
+  telephone String?
 
-  iban                   String?
-  bic                    String?
+  iban String?
+  bic  String?
 
   // Moyens de paiement affichés sur les factures - sous-ensemble de
   // "virement", "especes", "cheque", "carte", "prelevement" (cf.
@@ -176,13 +176,13 @@ model Tenant {
 
   // Mentions légales additionnelles libres à faire apparaître sur les PDF
   // (assurance RC pro, numéro d'agrément, etc.)
-  mentionsLegalesLibres  String?   @map("mentions_legales_libres")
+  mentionsLegalesLibres String? @map("mentions_legales_libres")
 
   // Logo encodé en data URL (base64), affiché sur les documents PDF et dans
   // l'interface. Limité côté applicatif à 500 Ko / image (cf.
   // lib/actions/entreprise.ts) : pas de stockage objet séparé pour un MVP,
   // simple colonne texte suffit à ce volume.
-  logoDataUrl            String?   @map("logo_data_url")
+  logoDataUrl String? @map("logo_data_url")
 
   // Paiement des abonnements (Stripe). Null tant que l'entreprise n'a
   // jamais payé (plan gratuit ou changement de plan encore en attente de
@@ -190,8 +190,8 @@ model Tenant {
   // (app/api/stripe/webhook/route.ts) et lib/actions/paiement.ts - jamais
   // écrits ailleurs, pour que `plan` reste toujours le reflet de ce que
   // Stripe facture réellement.
-  stripeCustomerId       String?   @unique @map("stripe_customer_id")
-  stripeSubscriptionId   String?   @map("stripe_subscription_id")
+  stripeCustomerId     String? @unique @map("stripe_customer_id")
+  stripeSubscriptionId String? @map("stripe_subscription_id")
 
   // Toujours vrai pour le plan gratuit (rien à payer). Pour un plan payant :
   // vrai dès que Stripe confirme le paiement (webhook), ou en attente
@@ -199,7 +199,7 @@ model Tenant {
   // lib/paiement-guard.ts, qui bloque la création de nouveaux
   // documents/clients/articles/dépenses tant que c'est faux (lecture de
   // l'historique toujours possible).
-  paiementValide         Boolean   @default(true) @map("paiement_valide")
+  paiementValide Boolean @default(true) @map("paiement_valide")
 
   // Date du premier échec de paiement récurrent non résolu (webhook Stripe
   // invoice.payment_failed), remise à null dès que le paiement repasse
@@ -208,76 +208,77 @@ model Tenant {
   // reste pleinement actif jusqu'au 5 du mois (relances par email entre
   // temps), puis paiementValide bascule à false s'il n'est toujours pas
   // résolu (job planifié quotidien).
-  paiementEnEchecDepuis  DateTime? @map("paiement_en_echec_depuis")
+  paiementEnEchecDepuis DateTime? @map("paiement_en_echec_depuis")
 
   // Désactive l'envoi des emails de relance automatique pour les factures
   // en retard (cf. app/api/cron/relances/route.ts) sans toucher au reste du
   // compte.
-  relancesActivees       Boolean   @default(true) @map("relances_activees")
+  relancesActivees Boolean @default(true) @map("relances_activees")
 
-  plan                   PlanAbonnement @default(gratuit)
+  plan                 PlanAbonnement @default(gratuit)
   // Masque le guide de démarrage sur le tableau de bord une fois que
   // l'entreprise n'en a plus besoin (indépendamment de son avancement réel).
-  onboardingMasque       Boolean   @default(false) @map("onboarding_masque")
+  onboardingMasque     Boolean        @default(false) @map("onboarding_masque")
   // Active ou non le module santé féminine (compte "particulier") -
   // toujours faux par défaut, jamais activé automatiquement : données de
   // santé particulièrement sensibles, chiffrées en plus (cf.
   // lib/crypto-sensible.ts) et jamais utilisées hors de ce module.
-  santeFeminineActivee   Boolean   @default(false) @map("sante_feminine_activee")
+  santeFeminineActivee Boolean        @default(false) @map("sante_feminine_activee")
 
-  actif                  Boolean   @default(true)
-  createdAt              DateTime  @default(now()) @map("created_at")
-  updatedAt              DateTime  @updatedAt @map("updated_at")
+  actif     Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  users                  User[]
-  clients                Client[]
-  articles               Article[]
-  documents              Document[]
-  numberingSequences     NumberingSequence[]
-  recettes               Recette[]
-  depenses               Depense[]
-  facturesRecurrentes    FactureRecurrente[]
-  chantiers              Chantier[]
-  auditLogs              AuditLog[]
-  membres                Membre[]
-  cotisations            Cotisation[]
-  reunions               Reunion[]
-  dons                   Don[]
-  lignesBudget           LigneBudget[]
-  annonces               Annonce[]
-  documentsAssociatifs   DocumentAssociatif[]
-  jobsEmail              JobEmail[]
-  generationsPdf         GenerationPdf[]
-  taches                 Tache[]
-  evenementsPersonnels   EvenementPersonnel[]
-  notesPersonnelles      NotePersonnelle[]
-  objectifsPersonnels    ObjectifPersonnel[]
-  documentsPersonnels    DocumentPersonnel[]
-  vehiculesPersonnels    VehiculePersonnel[]
-  logementsPersonnels    LogementPersonnel[]
-  voyagesPersonnels      VoyagePersonnel[]
-  objetsPersonnels       ObjetPersonnel[]
-  etapesParcours         EtapeParcours[]
-  seancesSportives       SeanceSportive[]
-  oeuvresCulturelles     OeuvreCulturelle[]
-  rendezVousSante        RendezVousSante[]
-  contactsPersonnels     ContactPersonnel[]
-  suivisCycle            SuiviCycle[]
-  automatisationsPersonnelles AutomatisationPersonnelle[]
-  actifsPatrimoniaux     ActifPatrimonial[]
-  biensSuccession        BienSuccession[]
+  users                        User[]
+  clients                      Client[]
+  articles                     Article[]
+  documents                    Document[]
+  numberingSequences           NumberingSequence[]
+  recettes                     Recette[]
+  depenses                     Depense[]
+  facturesRecurrentes          FactureRecurrente[]
+  chantiers                    Chantier[]
+  auditLogs                    AuditLog[]
+  membres                      Membre[]
+  cotisations                  Cotisation[]
+  reunions                     Reunion[]
+  dons                         Don[]
+  lignesBudget                 LigneBudget[]
+  annonces                     Annonce[]
+  documentsAssociatifs         DocumentAssociatif[]
+  jobsEmail                    JobEmail[]
+  generationsPdf               GenerationPdf[]
+  taches                       Tache[]
+  evenementsPersonnels         EvenementPersonnel[]
+  notesPersonnelles            NotePersonnelle[]
+  objectifsPersonnels          ObjectifPersonnel[]
+  documentsPersonnels          DocumentPersonnel[]
+  vehiculesPersonnels          VehiculePersonnel[]
+  logementsPersonnels          LogementPersonnel[]
+  voyagesPersonnels            VoyagePersonnel[]
+  objetsPersonnels             ObjetPersonnel[]
+  etapesParcours               EtapeParcours[]
+  seancesSportives             SeanceSportive[]
+  oeuvresCulturelles           OeuvreCulturelle[]
+  rendezVousSante              RendezVousSante[]
+  contactsPersonnels           ContactPersonnel[]
+  suivisCycle                  SuiviCycle[]
+  automatisationsPersonnelles  AutomatisationPersonnelle[]
+  actifsPatrimoniaux           ActifPatrimonial[]
+  biensSuccession              BienSuccession[]
   personnesConfianceSuccession PersonneConfianceSuccession[]
-  vetementsPersonnels    VetementPersonnel[]
-  plantesPersonnelles    PlantePersonnelle[]
+  vetementsPersonnels          VetementPersonnel[]
+  plantesPersonnelles          PlantePersonnelle[]
+  personnesArbre               PersonneArbre[]
 
   @@map("tenants")
 }
 
 model User {
-  id            String          @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId      String          @map("tenant_id")
-  tenant        Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   // Volontairement non unique globalement (cf. lib/actions/auth.ts) : un
   // même email peut être rattaché à plusieurs espaces (une ligne par
@@ -285,37 +286,37 @@ model User {
   // Entreprise ET Particulier par exemple. L'unicité d'une identité au
   // fil du temps repose sur le mot de passe (identique sur toutes les
   // lignes, propagé par reinitialiserMotDePasse), pas sur l'email seul.
-  email         String          @map("email")
-  passwordHash  String          @map("password_hash")
-  nom           String
-  prenom        String
-  role          RoleUtilisateur @default(owner)
-  actif         Boolean         @default(true)
+  email              String          @map("email")
+  passwordHash       String          @map("password_hash")
+  nom                String
+  prenom             String
+  role               RoleUtilisateur @default(owner)
+  actif              Boolean         @default(true)
   // Habilité à gérer la plateforme dans son ensemble (tous tenants
   // confondus, cf. lib/auth-admin.ts et /admin) - jamais vrai par défaut,
   // promu manuellement en base pour un compte donné.
-  estAdminPlateforme Boolean    @default(false) @map("est_admin_plateforme")
+  estAdminPlateforme Boolean         @default(false) @map("est_admin_plateforme")
 
-  lastLoginAt   DateTime?       @map("last_login_at")
+  lastLoginAt       DateTime? @map("last_login_at")
   // Horodatage du dernier changement de mot de passe : une session JWT émise
   // avant cette date est refusée par requireSession(), ce qui invalide tous
   // les jetons en circulation dès qu'un mot de passe est réinitialisé.
-  passwordChangedAt DateTime?   @map("password_changed_at")
+  passwordChangedAt DateTime? @map("password_changed_at")
 
   // Double authentification (TOTP, RFC 6238). Le secret n'est présent et
   // significatif que si totpEnabled vaut true ; sinon il peut rester d'un
   // enrôlement abandonné sans donner accès à rien. Codes de secours stockés
   // hachés (bcrypt) - retirés du tableau à l'usage (usage unique chacun).
-  totpSecret        String?     @map("totp_secret")
-  totpEnabled       Boolean     @default(false) @map("totp_enabled")
-  totpBackupCodes   String[]    @map("totp_backup_codes")
+  totpSecret      String?  @map("totp_secret")
+  totpEnabled     Boolean  @default(false) @map("totp_enabled")
+  totpBackupCodes String[] @map("totp_backup_codes")
 
-  createdAt     DateTime        @default(now()) @map("created_at")
-  updatedAt     DateTime        @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  documentsCrees Document[]     @relation("DocumentCreePar")
+  documentsCrees   Document[]        @relation("DocumentCreePar")
   resetsMotDePasse ResetMotDePasse[]
-  auditLogs      AuditLog[]
+  auditLogs        AuditLog[]
 
   @@index([tenantId])
   @@index([email])
@@ -327,47 +328,47 @@ model User {
 // ---------------------------------------------------------------------------
 
 model Client {
-  id                    String     @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId              String     @map("tenant_id")
-  tenant                Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  type                  TypeClient @default(professionnel)
+  type TypeClient @default(professionnel)
 
   // Professionnel
-  raisonSociale         String?    @map("raison_sociale")
-  siret                 String?
-  numeroTvaIntracom     String?    @map("numero_tva_intracom")
+  raisonSociale     String? @map("raison_sociale")
+  siret             String?
+  numeroTvaIntracom String? @map("numero_tva_intracom")
 
   // Particulier
-  civilite              String?
-  nom                   String?
-  prenom                String?
+  civilite String?
+  nom      String?
+  prenom   String?
 
-  adresseLigne1         String     @map("adresse_ligne1")
-  adresseLigne2         String?    @map("adresse_ligne2")
-  codePostal            String     @map("code_postal") @db.VarChar(10)
-  ville                 String
-  pays                  String     @default("France")
+  adresseLigne1 String  @map("adresse_ligne1")
+  adresseLigne2 String? @map("adresse_ligne2")
+  codePostal    String  @map("code_postal") @db.VarChar(10)
+  ville         String
+  pays          String  @default("France")
 
-  email                 String?
-  telephone             String?
-  notes                 String?
+  email     String?
+  telephone String?
+  notes     String?
 
   // Relances automatiques de factures en retard (cf. lib/relances.ts) :
   // réglage par client, en plus de l'interrupteur général du tenant - un
   // client fidèle qui paie toujours peut être exclu, un autre relancé plus
   // ou moins souvent (en jours entre deux relances).
-  relancesActivees      Boolean    @default(true) @map("relances_activees")
-  relanceIntervalleJours Int       @default(7) @map("relance_intervalle_jours")
+  relancesActivees       Boolean @default(true) @map("relances_activees")
+  relanceIntervalleJours Int     @default(7) @map("relance_intervalle_jours")
 
-  actif                 Boolean    @default(true)
-  createdAt             DateTime   @default(now()) @map("created_at")
-  updatedAt             DateTime   @updatedAt @map("updated_at")
+  actif     Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  documents             Document[]
-  facturesRecurrentes   FactureRecurrente[]
-  chantiers             Chantier[]
+  documents           Document[]
+  facturesRecurrentes FactureRecurrente[]
+  chantiers           Chantier[]
 
   @@index([tenantId])
   @@map("clients")
@@ -378,28 +379,28 @@ model Client {
 // ---------------------------------------------------------------------------
 
 model Article {
-  id               String          @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId         String          @map("tenant_id")
-  tenant           Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  type             TypeArticle     @default(service)
-  reference        String?
-  designation      String
-  description      String?
-  uniteMesure      String?         @default("unité") @map("unite_mesure")
+  type        TypeArticle @default(service)
+  reference   String?
+  designation String
+  description String?
+  uniteMesure String?     @default("unité") @map("unite_mesure")
 
-  prixUnitaireHt   Decimal         @map("prix_unitaire_ht") @db.Decimal(10, 2)
+  prixUnitaireHt Decimal  @map("prix_unitaire_ht") @db.Decimal(10, 2)
   // Nul si le tenant est en franchise en base (aucune TVA ne s'applique).
   // Valeurs autorisées en régime normal : 0 / 5.5 / 10 / 20 - contrôlé au
   // niveau applicatif (cf. note).
-  tauxTva          Decimal?        @map("taux_tva") @db.Decimal(4, 2)
+  tauxTva        Decimal? @map("taux_tva") @db.Decimal(4, 2)
 
-  actif            Boolean         @default(true)
-  createdAt        DateTime        @default(now()) @map("created_at")
-  updatedAt        DateTime        @updatedAt @map("updated_at")
+  actif     Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  documentLignes   DocumentLigne[]
+  documentLignes DocumentLigne[]
 
   @@index([tenantId])
   @@map("articles")
@@ -410,17 +411,17 @@ model Article {
 // ---------------------------------------------------------------------------
 
 model NumberingSequence {
-  id             String       @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId       String       @map("tenant_id")
-  tenant         Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  typeDocument   TypeDocument @map("type_document")
-  annee          Int
-  prefixe        String       @db.VarChar(10) // "DEV", "FA", "BC", "BL", "AC", "AV"
-  dernierNumero  Int          @default(0) @map("dernier_numero")
+  typeDocument  TypeDocument @map("type_document")
+  annee         Int
+  prefixe       String       @db.VarChar(10) // "DEV", "FA", "BC", "BL", "AC", "AV"
+  dernierNumero Int          @default(0) @map("dernier_numero")
 
-  updatedAt      DateTime     @updatedAt @map("updated_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   // Une seule séquence par entreprise / type / année : le numéro suivant
   // est obtenu par un SELECT ... FOR UPDATE sur cette ligne dans la même
@@ -434,65 +435,65 @@ model NumberingSequence {
 // ---------------------------------------------------------------------------
 
 model Document {
-  id             String          @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId       String          @map("tenant_id")
-  tenant         Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  type           TypeDocument
+  type   TypeDocument
   // Numéro complet, ex. "FA-2026-0001" - généré via NumberingSequence,
   // jamais modifiable une fois le document validé (sortie de "brouillon").
-  numero         String
-  statut         StatutDocument  @default(brouillon)
+  numero String
+  statut StatutDocument @default(brouillon)
 
-  clientId       String          @map("client_id")
-  client         Client          @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  clientId String @map("client_id")
+  client   Client @relation(fields: [clientId], references: [id], onDelete: Restrict)
 
   // Document d'origine dans la chaîne devis -> commande -> livraison ->
   // facture, ou facture d'origine pour un avoir.
-  refDocumentId  String?         @map("ref_document_id")
-  refDocument    Document?       @relation("ChaineDocumentaire", fields: [refDocumentId], references: [id])
-  documentsAval  Document[]      @relation("ChaineDocumentaire")
+  refDocumentId String?    @map("ref_document_id")
+  refDocument   Document?  @relation("ChaineDocumentaire", fields: [refDocumentId], references: [id])
+  documentsAval Document[] @relation("ChaineDocumentaire")
 
-  dateEmission   DateTime        @default(now()) @map("date_emission")
+  dateEmission DateTime  @default(now()) @map("date_emission")
   // Pertinent pour facture / facture_acompte.
-  dateEcheance   DateTime?       @map("date_echeance")
+  dateEcheance DateTime? @map("date_echeance")
 
-  conditionsPaiement String?     @map("conditions_paiement")
+  conditionsPaiement   String?  @map("conditions_paiement")
   // Mentions obligatoires factures : taux de pénalités de retard et
   // indemnité forfaitaire de recouvrement (40 € par défaut, Code de
   // commerce art. L441-10).
-  tauxPenaliteRetard Decimal?    @map("taux_penalite_retard") @db.Decimal(5, 2)
+  tauxPenaliteRetard   Decimal? @map("taux_penalite_retard") @db.Decimal(5, 2)
   indemniteForfaitaire Decimal  @default(40) @map("indemnite_forfaitaire") @db.Decimal(6, 2)
 
-  notes          String?
+  notes String?
 
-  montantHt      Decimal         @default(0) @map("montant_ht") @db.Decimal(12, 2)
-  montantTva     Decimal         @default(0) @map("montant_tva") @db.Decimal(12, 2)
-  montantTtc     Decimal         @default(0) @map("montant_ttc") @db.Decimal(12, 2)
+  montantHt  Decimal @default(0) @map("montant_ht") @db.Decimal(12, 2)
+  montantTva Decimal @default(0) @map("montant_tva") @db.Decimal(12, 2)
+  montantTtc Decimal @default(0) @map("montant_ttc") @db.Decimal(12, 2)
 
   // Copies figées de l'identité vendeur / acheteur au moment de l'émission
   // (raison sociale, SIRET, adresse, IBAN, régime TVA...). Obligatoire pour
   // que les mentions légales d'un document déjà émis restent exactes même
   // si la fiche entreprise ou la fiche client est modifiée ensuite.
-  emetteurSnapshot Json          @map("emetteur_snapshot")
-  clientSnapshot   Json          @map("client_snapshot")
+  emetteurSnapshot Json @map("emetteur_snapshot")
+  clientSnapshot   Json @map("client_snapshot")
 
-  createdById    String?         @map("created_by_id")
-  createdBy      User?           @relation("DocumentCreePar", fields: [createdById], references: [id])
+  createdById String? @map("created_by_id")
+  createdBy   User?   @relation("DocumentCreePar", fields: [createdById], references: [id])
 
-  envoyeAt       DateTime?       @map("envoye_at")
-  payeAt         DateTime?       @map("paye_at")
+  envoyeAt              DateTime? @map("envoye_at")
+  payeAt                DateTime? @map("paye_at")
   // Date du dernier email de relance de retard envoyé au client pour cette
   // facture (cf. app/api/cron/relances/route.ts) - évite de relancer plus
   // d'une fois par jour tant que la facture reste en retard.
   dernierRappelEnvoyeAt DateTime? @map("dernier_rappel_envoye_at")
 
-  createdAt      DateTime        @default(now()) @map("created_at")
-  updatedAt      DateTime        @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  lignes         DocumentLigne[]
-  recette        Recette?
+  lignes  DocumentLigne[]
+  recette Recette?
 
   // Numéro unique par entreprise et par type de document (pas de collision
   // entre séries : FA-2026-0001 et DEV-2026-0001 coexistent).
@@ -504,29 +505,29 @@ model Document {
 }
 
 model DocumentLigne {
-  id                String    @id @default(uuid())
+  id String @id @default(uuid())
 
-  documentId        String    @map("document_id")
-  document          Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  documentId String   @map("document_id")
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
 
-  articleId         String?   @map("article_id")
-  article           Article?  @relation(fields: [articleId], references: [id], onDelete: SetNull)
+  articleId String?  @map("article_id")
+  article   Article? @relation(fields: [articleId], references: [id], onDelete: SetNull)
 
-  ordre             Int
+  ordre Int
 
   designation       String
   description       String?
-  uniteMesure       String?   @map("unite_mesure")
-  quantite          Decimal   @db.Decimal(10, 2)
-  prixUnitaireHt    Decimal   @map("prix_unitaire_ht") @db.Decimal(10, 2)
+  uniteMesure       String?  @map("unite_mesure")
+  quantite          Decimal  @db.Decimal(10, 2)
+  prixUnitaireHt    Decimal  @map("prix_unitaire_ht") @db.Decimal(10, 2)
   // Nul si le tenant est en franchise en base.
-  tauxTva           Decimal?  @map("taux_tva") @db.Decimal(4, 2)
-  remisePourcentage Decimal   @default(0) @map("remise_pourcentage") @db.Decimal(5, 2)
+  tauxTva           Decimal? @map("taux_tva") @db.Decimal(4, 2)
+  remisePourcentage Decimal  @default(0) @map("remise_pourcentage") @db.Decimal(5, 2)
 
   // Montant HT de la ligne, calculé à l'enregistrement (quantite *
   // prix_unitaire_ht * (1 - remise_pourcentage/100)) et persisté pour
   // garantir l'immuabilité d'un document déjà émis.
-  montantHt         Decimal   @map("montant_ht") @db.Decimal(12, 2)
+  montantHt Decimal @map("montant_ht") @db.Decimal(12, 2)
 
   @@index([documentId])
   @@map("document_lignes")
@@ -539,18 +540,18 @@ model DocumentLigne {
 // Une ligne de recette par document marqué "payée" (facture ou facture
 // d'acompte) - générée automatiquement, jamais saisie à la main.
 model Recette {
-  id            String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId      String   @map("tenant_id")
-  tenant        Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  documentId    String   @unique @map("document_id")
-  document      Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  documentId String   @unique @map("document_id")
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
 
-  montant       Decimal  @db.Decimal(12, 2)
-  datePaiement  DateTime @map("date_paiement")
+  montant      Decimal  @db.Decimal(12, 2)
+  datePaiement DateTime @map("date_paiement")
 
-  createdAt     DateTime @default(now()) @map("created_at")
+  createdAt DateTime @default(now()) @map("created_at")
 
   @@index([tenantId])
   @@map("recettes")
@@ -559,20 +560,20 @@ model Recette {
 // Dépense saisie manuellement (catégorie libre, pas de rattachement à un
 // document).
 model Depense {
-  id         String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId   String   @map("tenant_id")
-  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  date       DateTime
-  libelle    String
-  montant    Decimal  @db.Decimal(12, 2)
-  categorie  String?
+  date      DateTime
+  libelle   String
+  montant   Decimal  @db.Decimal(12, 2)
+  categorie String?
 
   piecesJointes DepensePieceJointe[]
 
-  createdAt  DateTime @default(now()) @map("created_at")
-  updatedAt  DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("depenses")
@@ -586,17 +587,17 @@ model Depense {
 // lib/depense-pieces-jointes.ts). Inclus automatiquement dans la
 // sauvegarde JSON quotidienne (toutes les tables du schema public).
 model DepensePieceJointe {
-  id           String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  depenseId    String   @map("depense_id")
-  depense      Depense  @relation(fields: [depenseId], references: [id], onDelete: Cascade)
+  depenseId String  @map("depense_id")
+  depense   Depense @relation(fields: [depenseId], references: [id], onDelete: Cascade)
 
-  nomFichier   String   @map("nom_fichier")
-  typeMime     String   @map("type_mime")
-  tailleOctets Int      @map("taille_octets")
+  nomFichier   String @map("nom_fichier")
+  typeMime     String @map("type_mime")
+  tailleOctets Int    @map("taille_octets")
   contenu      Bytes
 
-  createdAt    DateTime @default(now()) @map("created_at")
+  createdAt DateTime @default(now()) @map("created_at")
 
   @@index([depenseId])
   @@map("depenses_pieces_jointes")
@@ -613,30 +614,30 @@ model DepensePieceJointe {
 // La génération elle-même (cf. app/api/cron/factures-recurrentes/route.ts)
 // crée la facture en brouillon, jamais envoyée automatiquement au client.
 model FactureRecurrente {
-  id                      String              @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId                String              @map("tenant_id")
-  tenant                  Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  clientId                String              @map("client_id")
-  client                  Client              @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  clientId String @map("client_id")
+  client   Client @relation(fields: [clientId], references: [id], onDelete: Restrict)
 
-  designation             String
-  description             String?
-  quantite                Decimal             @default(1) @db.Decimal(10, 2)
-  prixUnitaireHt          Decimal             @map("prix_unitaire_ht") @db.Decimal(10, 2)
+  designation        String
+  description        String?
+  quantite           Decimal  @default(1) @db.Decimal(10, 2)
+  prixUnitaireHt     Decimal  @map("prix_unitaire_ht") @db.Decimal(10, 2)
   // Nul si le tenant est en franchise en base.
-  tauxTva                 Decimal?            @map("taux_tva") @db.Decimal(4, 2)
-  conditionsPaiement      String?             @map("conditions_paiement")
+  tauxTva            Decimal? @map("taux_tva") @db.Decimal(4, 2)
+  conditionsPaiement String?  @map("conditions_paiement")
 
   frequence               FrequenceRecurrence
   prochaineGenerationDate DateTime            @map("prochaine_generation_date")
   active                  Boolean             @default(true)
 
-  dernierDocumentGenereId String?             @map("dernier_document_genere_id")
+  dernierDocumentGenereId String? @map("dernier_document_genere_id")
 
-  createdAt               DateTime            @default(now()) @map("created_at")
-  updatedAt               DateTime            @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("factures_recurrentes")
@@ -650,14 +651,14 @@ model FactureRecurrente {
 // le jeton en clair : une fuite de la base ne permet pas de réutiliser un
 // lien de réinitialisation en circulation.
 model ResetMotDePasse {
-  id        String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  userId    String   @map("user_id")
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  token     String   @unique
-  expireA   DateTime @map("expire_a")
-  utilise   Boolean  @default(false)
+  token   String   @unique
+  expireA DateTime @map("expire_a")
+  utilise Boolean  @default(false)
 
   createdAt DateTime @default(now()) @map("created_at")
 
@@ -699,28 +700,28 @@ enum StatutChantier {
 // client est volontairement optionnel (cf. décision produit) pour couvrir
 // aussi un travail interne sans client identifié.
 model Chantier {
-  id             String         @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId       String         @map("tenant_id")
-  tenant         Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  clientId       String?        @map("client_id")
-  client         Client?        @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  clientId String? @map("client_id")
+  client   Client? @relation(fields: [clientId], references: [id], onDelete: SetNull)
 
-  titre          String
-  description    String?
-  adresse        String?
-  montant        Decimal?       @db.Decimal(12, 2)
+  titre       String
+  description String?
+  adresse     String?
+  montant     Decimal? @db.Decimal(12, 2)
 
-  statut         StatutChantier @default(a_faire)
-  dateDebut      DateTime?      @map("date_debut")
-  dateEcheance   DateTime?      @map("date_echeance")
+  statut          StatutChantier @default(a_faire)
+  dateDebut       DateTime?      @map("date_debut")
+  dateEcheance    DateTime?      @map("date_echeance")
   // Renseignée automatiquement au passage au statut "fait" (cf.
   // lib/actions/chantiers.ts), jamais saisie directement.
-  dateRealisation DateTime?     @map("date_realisation")
+  dateRealisation DateTime?      @map("date_realisation")
 
-  createdAt      DateTime       @default(now()) @map("created_at")
-  updatedAt      DateTime       @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("chantiers")
@@ -732,31 +733,31 @@ model Chantier {
 // ---------------------------------------------------------------------------
 
 model Membre {
-  id             String       @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId       String       @map("tenant_id")
-  tenant         Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  civilite       String?
-  prenom         String
-  nom            String
-  email          String?
-  telephone      String?
+  civilite  String?
+  prenom    String
+  nom       String
+  email     String?
+  telephone String?
 
-  adresseLigne1  String?      @map("adresse_ligne1")
-  adresseLigne2  String?      @map("adresse_ligne2")
-  codePostal     String?      @map("code_postal") @db.VarChar(10)
-  ville          String?
-  pays           String       @default("France")
+  adresseLigne1 String? @map("adresse_ligne1")
+  adresseLigne2 String? @map("adresse_ligne2")
+  codePostal    String? @map("code_postal") @db.VarChar(10)
+  ville         String?
+  pays          String  @default("France")
 
-  dateAdhesion   DateTime     @default(now()) @map("date_adhesion")
-  role           RoleMembre   @default(membre)
-  statut         StatutMembre @default(actif)
-  notes          String?
+  dateAdhesion DateTime     @default(now()) @map("date_adhesion")
+  role         RoleMembre   @default(membre)
+  statut       StatutMembre @default(actif)
+  notes        String?
 
-  actif          Boolean      @default(true)
-  createdAt      DateTime     @default(now()) @map("created_at")
-  updatedAt      DateTime     @updatedAt @map("updated_at")
+  actif     Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   cotisations    Cotisation[]
   participations ParticipantReunion[]
@@ -769,13 +770,13 @@ model Membre {
 // statut séparé qui pourrait se désynchroniser (même logique que payeAt sur
 // Document).
 model Cotisation {
-  id            String    @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId      String    @map("tenant_id")
-  tenant        Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  membreId      String    @map("membre_id")
-  membre        Membre    @relation(fields: [membreId], references: [id], onDelete: Cascade)
+  membreId String @map("membre_id")
+  membre   Membre @relation(fields: [membreId], references: [id], onDelete: Cascade)
 
   // Libre (ex. "2026" ou "2026-2027") pour coller à l'année sociale propre
   // à chaque association plutôt que d'imposer une année civile stricte.
@@ -784,8 +785,8 @@ model Cotisation {
   datePaiement  DateTime? @map("date_paiement")
   moyenPaiement String?   @map("moyen_paiement")
 
-  createdAt     DateTime  @default(now()) @map("created_at")
-  updatedAt     DateTime  @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@index([membreId])
@@ -798,10 +799,10 @@ model Cotisation {
 // personnel, plus simple qu'une Reunion (pas de participants/compte-rendu
 // - ça n'a pas de sens pour un usage individuel).
 model EvenementPersonnel {
-  id          String    @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId    String    @map("tenant_id")
-  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   titre       String
   description String?
@@ -809,8 +810,8 @@ model EvenementPersonnel {
   fin         DateTime?
   lieu        String?
 
-  createdAt   DateTime  @default(now()) @map("created_at")
-  updatedAt   DateTime  @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("evenements_personnels")
@@ -820,17 +821,17 @@ model EvenementPersonnel {
 // carnets/catégories pour ce premier lot - cf. cahier des charges fourni,
 // cette structuration plus fine viendra plus tard si besoin).
 model NotePersonnelle {
-  id          String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId    String   @map("tenant_id")
-  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  titre       String
-  contenu     String
-  epinglee    Boolean  @default(false)
+  titre    String
+  contenu  String
+  epinglee Boolean @default(false)
 
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("notes_personnelles")
@@ -845,10 +846,10 @@ enum StatutObjectif {
 // Module 04 du compte "particulier" : objectif personnel avec suivi de
 // progression simple (0-100), sans sous-étapes pour ce premier lot.
 model ObjectifPersonnel {
-  id          String         @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId    String         @map("tenant_id")
-  tenant      Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   titre       String
   description String?
@@ -858,8 +859,8 @@ model ObjectifPersonnel {
   // l'instant - cf. lib/validation/objectif-personnel.ts).
   progression Int            @default(0)
 
-  createdAt   DateTime       @default(now()) @map("created_at")
-  updatedAt   DateTime       @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("objectifs_personnels")
@@ -879,10 +880,10 @@ enum CategorieDocumentPersonnel {
 // pas de stockage objet séparé pour ce volume) mais catégories adaptées
 // à un usage individuel plutôt qu'associatif.
 model DocumentPersonnel {
-  id           String                     @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId     String                     @map("tenant_id")
-  tenant       Tenant                     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   categorie    CategorieDocumentPersonnel @default(autre)
   titre        String
@@ -891,7 +892,7 @@ model DocumentPersonnel {
   tailleOctets Int                        @map("taille_octets")
   contenu      Bytes
 
-  createdAt    DateTime                   @default(now()) @map("created_at")
+  createdAt DateTime @default(now()) @map("created_at")
 
   biensSuccession BienSuccession[]
 
@@ -903,21 +904,21 @@ model DocumentPersonnel {
 // d'entretien/assurance/contrôle technique en dates simples (pas de
 // rappels automatiques pour ce lot).
 model VehiculePersonnel {
-  id                        String    @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId                  String    @map("tenant_id")
-  tenant                    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  marque                    String
-  modele                    String
-  immatriculation           String?
-  kilometrage               Int?
-  dateAssurance             DateTime? @map("date_assurance")
-  dateControleTechnique     DateTime? @map("date_controle_technique")
-  notes                     String?
+  marque                String
+  modele                String
+  immatriculation       String?
+  kilometrage           Int?
+  dateAssurance         DateTime? @map("date_assurance")
+  dateControleTechnique DateTime? @map("date_controle_technique")
+  notes                 String?
 
-  createdAt                 DateTime  @default(now()) @map("created_at")
-  updatedAt                 DateTime  @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("vehicules_personnels")
@@ -934,18 +935,18 @@ enum TypeLogement {
 // lot (pas de suivi factures/travaux détaillé - les dépenses associées
 // passent par /depenses, les documents par /mes-documents).
 model LogementPersonnel {
-  id        String       @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId  String       @map("tenant_id")
-  tenant    Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  nom       String
-  type      TypeLogement @default(principale)
-  adresse   String?
-  notes     String?
+  nom     String
+  type    TypeLogement @default(principale)
+  adresse String?
+  notes   String?
 
-  createdAt DateTime     @default(now()) @map("created_at")
-  updatedAt DateTime     @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("logements_personnels")
@@ -962,10 +963,10 @@ enum StatutVoyage {
 // détaillé/réservations pour ce lot - cf. cahier des charges, réservé à
 // une évolution ultérieure si besoin).
 model VoyagePersonnel {
-  id          String       @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId    String       @map("tenant_id")
-  tenant      Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   destination String
   dateDebut   DateTime?    @map("date_debut")
@@ -974,8 +975,8 @@ model VoyagePersonnel {
   statut      StatutVoyage @default(projet)
   notes       String?
 
-  createdAt   DateTime     @default(now()) @map("created_at")
-  updatedAt   DateTime     @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("voyages_personnels")
@@ -991,20 +992,20 @@ enum StatutObjet {
 // distingue "à acheter" de "possédé", avec une date de fin de garantie
 // optionnelle pour ce second cas.
 model ObjetPersonnel {
-  id           String      @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId     String      @map("tenant_id")
-  tenant       Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  nom          String
-  statut       StatutObjet @default(souhaite)
-  prix         Decimal?    @db.Decimal(10, 2)
-  dateAchat    DateTime?   @map("date_achat")
-  finGarantie  DateTime?   @map("fin_garantie")
-  notes        String?
+  nom         String
+  statut      StatutObjet @default(souhaite)
+  prix        Decimal?    @db.Decimal(10, 2)
+  dateAchat   DateTime?   @map("date_achat")
+  finGarantie DateTime?   @map("fin_garantie")
+  notes       String?
 
-  createdAt    DateTime    @default(now()) @map("created_at")
-  updatedAt    DateTime    @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("objets_personnels")
@@ -1020,20 +1021,20 @@ enum TypeEtapeParcours {
 // (cf. cahier des charges) en une seule timeline, le type distingue un
 // emploi d'une formation/certification.
 model EtapeParcours {
-  id             String            @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId       String            @map("tenant_id")
-  tenant         Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  type           TypeEtapeParcours @default(emploi)
-  titre          String
-  organisation   String?
-  dateDebut      DateTime?         @map("date_debut")
-  dateFin        DateTime?         @map("date_fin")
-  description    String?
+  type         TypeEtapeParcours @default(emploi)
+  titre        String
+  organisation String?
+  dateDebut    DateTime?         @map("date_debut")
+  dateFin      DateTime?         @map("date_fin")
+  description  String?
 
-  createdAt      DateTime          @default(now()) @map("created_at")
-  updatedAt      DateTime          @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("etapes_parcours")
@@ -1042,18 +1043,18 @@ model EtapeParcours {
 // Module 11 du compte "particulier" : séance sportive simple (pas de
 // programmes/exercices détaillés pour ce lot).
 model SeanceSportive {
-  id           String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId     String   @map("tenant_id")
-  tenant       Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   activite     String
   date         DateTime
   dureeMinutes Int?     @map("duree_minutes")
   notes        String?
 
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("seances_sportives")
@@ -1081,25 +1082,25 @@ enum StatutOeuvre {
 // (cf. cahier des charges) en une seule collection générique plutôt que
 // des modèles séparés par type d'œuvre.
 model OeuvreCulturelle {
-  id        String       @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId  String       @map("tenant_id")
-  tenant    Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  type      TypeOeuvre   @default(livre)
-  titre     String
-  auteur    String?
-  statut    StatutOeuvre @default(a_decouvrir)
+  type        TypeOeuvre   @default(livre)
+  titre       String
+  auteur      String?
+  statut      StatutOeuvre @default(a_decouvrir)
   // 1 à 5, optionnel - validé côté applicatif (cf.
   // lib/validation/oeuvre-culturelle.ts).
-  note      Int?
+  note        Int?
   // Texte libre : "Saison 2, épisode 4", "Page 180/320"... - un seul champ
   // flexible plutôt que des colonnes dédiées par type d'œuvre.
   progression String?
-  notes     String?
+  notes       String?
 
-  createdAt DateTime     @default(now()) @map("created_at")
-  updatedAt DateTime     @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("oeuvres_culturelles")
@@ -1110,10 +1111,10 @@ model OeuvreCulturelle {
 // données de santé plus sensibles, délibérément différées - cf. cahier
 // des charges fourni sur la protection renforcée de ces données).
 model RendezVousSante {
-  id            String    @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId      String    @map("tenant_id")
-  tenant        Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   motif         String
   professionnel String?
@@ -1121,8 +1122,8 @@ model RendezVousSante {
   lieu          String?
   notes         String?
 
-  createdAt     DateTime  @default(now()) @map("created_at")
-  updatedAt     DateTime  @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("rendez_vous_sante")
@@ -1140,21 +1141,21 @@ enum RelationContact {
 // distinct des Client (entreprise) et Membre (association) - pas de
 // lien commercial ou associatif, juste un répertoire de proches.
 model ContactPersonnel {
-  id               String           @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId         String           @map("tenant_id")
-  tenant           Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   prenom           String
   nom              String?
-  relation         RelationContact  @default(ami)
+  relation         RelationContact @default(ami)
   email            String?
   telephone        String?
-  dateAnniversaire DateTime?        @map("date_anniversaire")
+  dateAnniversaire DateTime?       @map("date_anniversaire")
   notes            String?
 
-  createdAt        DateTime         @default(now()) @map("created_at")
-  updatedAt        DateTime         @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("contacts_personnels")
@@ -1173,22 +1174,22 @@ enum IntensiteCycle {
 // expose pas en clair. Les dates restent en clair (nécessaires au tri et
 // à l'affichage du calendrier de cycle).
 model SuiviCycle {
-  id          String          @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId    String          @map("tenant_id")
-  tenant      Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  dateDebut   DateTime        @map("date_debut")
-  dateFin     DateTime?       @map("date_fin")
-  intensite   IntensiteCycle?
+  dateDebut DateTime        @map("date_debut")
+  dateFin   DateTime?       @map("date_fin")
+  intensite IntensiteCycle?
   // Champs chiffrés (blob base64 produit par chiffrer()) - jamais du
   // texte en clair dans ces colonnes.
-  symptomes   String?
-  humeur      String?
-  notes       String?
+  symptomes String?
+  humeur    String?
+  notes     String?
 
-  createdAt   DateTime        @default(now()) @map("created_at")
-  updatedAt   DateTime        @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("suivis_cycle")
@@ -1207,21 +1208,21 @@ enum DeclencheurAutomatisation {
 // échéance) - cf. lib/automatisations/executer.ts, exécuté
 // quotidiennement par un job planifié (cf. app/api/cron/automatisations).
 model AutomatisationPersonnelle {
-  id                String                   @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId          String                   @map("tenant_id")
-  tenant            Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   nom               String
   declencheur       DeclencheurAutomatisation
-  joursAvant        Int                      @default(1) @map("jours_avant")
-  actif             Boolean                  @default(true)
+  joursAvant        Int                       @default(1) @map("jours_avant")
+  actif             Boolean                   @default(true)
   // Dernière date (jour civil) où cette règle a déjà envoyé son rappel -
   // évite un doublon si le job tourne plusieurs fois le même jour.
-  derniereExecution DateTime?                @map("derniere_execution")
+  derniereExecution DateTime?                 @map("derniere_execution")
 
-  createdAt         DateTime                 @default(now()) @map("created_at")
-  updatedAt         DateTime                 @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("automatisations_personnelles")
@@ -1235,33 +1236,33 @@ enum TypeActifPatrimonial {
 }
 
 model ActifPatrimonial {
-  id             String                @id @default(uuid())
-  tenantId       String                @map("tenant_id")
-  tenant         Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  id       String @id @default(uuid())
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   nom            String
-  type           TypeActifPatrimonial  @default(epargne)
-  valeurActuelle Decimal?              @map("valeur_actuelle") @db.Decimal(12, 2)
+  type           TypeActifPatrimonial @default(epargne)
+  valeurActuelle Decimal?             @map("valeur_actuelle") @db.Decimal(12, 2)
   notes          String?
 
-  historique     ValeurHistoriquePatrimoine[]
+  historique ValeurHistoriquePatrimoine[]
 
-  createdAt      DateTime              @default(now()) @map("created_at")
-  updatedAt      DateTime              @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("actifs_patrimoniaux")
 }
 
 model ValeurHistoriquePatrimoine {
-  id        String           @id @default(uuid())
-  actifId   String           @map("actif_id")
-  actif     ActifPatrimonial @relation(fields: [actifId], references: [id], onDelete: Cascade)
+  id      String           @id @default(uuid())
+  actifId String           @map("actif_id")
+  actif   ActifPatrimonial @relation(fields: [actifId], references: [id], onDelete: Cascade)
 
-  date      DateTime
-  valeur    Decimal          @db.Decimal(12, 2)
+  date   DateTime
+  valeur Decimal  @db.Decimal(12, 2)
 
-  createdAt DateTime         @default(now()) @map("created_at")
+  createdAt DateTime @default(now()) @map("created_at")
 
   @@index([actifId])
   @@map("valeurs_historique_patrimoine")
@@ -1281,9 +1282,9 @@ enum RoleConfianceSuccession {
 }
 
 model PersonneConfianceSuccession {
-  id        String                  @id @default(uuid())
-  tenantId  String                  @map("tenant_id")
-  tenant    Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  id       String @id @default(uuid())
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   nom       String
   role      RoleConfianceSuccession @default(autre)
@@ -1291,27 +1292,27 @@ model PersonneConfianceSuccession {
   email     String?
   notes     String?
 
-  createdAt DateTime                @default(now()) @map("created_at")
-  updatedAt DateTime                @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("personnes_confiance_succession")
 }
 
 model BienSuccession {
-  id                  String             @id @default(uuid())
-  tenantId            String             @map("tenant_id")
-  tenant              Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  id       String @id @default(uuid())
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  nom                 String
-  description         String?
-  valeurEstimee       Decimal?           @map("valeur_estimee") @db.Decimal(12, 2)
+  nom           String
+  description   String?
+  valeurEstimee Decimal? @map("valeur_estimee") @db.Decimal(12, 2)
 
   documentPersonnelId String?            @map("document_personnel_id")
   documentPersonnel   DocumentPersonnel? @relation(fields: [documentPersonnelId], references: [id], onDelete: SetNull)
 
-  createdAt           DateTime           @default(now()) @map("created_at")
-  updatedAt           DateTime           @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("biens_succession")
@@ -1327,27 +1328,27 @@ enum CategorieVetement {
 }
 
 model VetementPersonnel {
-  id         String            @id @default(uuid())
-  tenantId   String            @map("tenant_id")
-  tenant     Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  id       String @id @default(uuid())
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  nom        String
-  categorie  CategorieVetement @default(autre)
-  taille     String?
-  couleur    String?
-  notes      String?
+  nom       String
+  categorie CategorieVetement @default(autre)
+  taille    String?
+  couleur   String?
+  notes     String?
 
-  createdAt  DateTime          @default(now()) @map("created_at")
-  updatedAt  DateTime          @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("vetements_personnels")
 }
 
 model PlantePersonnelle {
-  id                     String    @id @default(uuid())
-  tenantId               String    @map("tenant_id")
-  tenant                 Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  id       String @id @default(uuid())
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   nom                    String
   espece                 String?
@@ -1357,18 +1358,58 @@ model PlantePersonnelle {
   derniereTaille         DateTime? @map("derniere_taille")
   notes                  String?
 
-  createdAt              DateTime  @default(now()) @map("created_at")
-  updatedAt               DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("plantes_personnelles")
 }
 
-model Tache {
-  id          String        @id @default(uuid())
+// Arbre généalogique (compte Particulier) : chaque ligne est une personne,
+// reliée à ses deux parents par auto-référence (pereId/mereId). Un nouveau
+// nœud n'est jamais créé comme parent d'un nœud déjà existant (seul le
+// formulaire "ajouter père/mère" crée un nœud frais rattaché à un enfant
+// précis) - la structure reste donc toujours un arbre, sans risque de cycle.
+// La photo est stockée en base comme les autres fichiers de l'app (cf.
+// DocumentPersonnel) et servie par app/api/arbre-genealogique/[id]/photo.
+model PersonneArbre {
+  id       String @id @default(uuid())
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  tenantId    String        @map("tenant_id")
-  tenant      Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  prenom        String
+  nom           String    @default("")
+  estMoi        Boolean   @default(false) @map("est_moi")
+  dateNaissance DateTime? @map("date_naissance")
+  dateDeces     DateTime? @map("date_deces")
+  notes         String?
+
+  photoTypeMime     String? @map("photo_type_mime")
+  photoTailleOctets Int?    @map("photo_taille_octets")
+  photoContenu      Bytes?  @map("photo_contenu")
+
+  pereId           String?         @map("pere_id")
+  pere             PersonneArbre?  @relation("ParentPaternel", fields: [pereId], references: [id], onDelete: SetNull)
+  enfantsPaternels PersonneArbre[] @relation("ParentPaternel")
+
+  mereId           String?         @map("mere_id")
+  mere             PersonneArbre?  @relation("ParentMaternel", fields: [mereId], references: [id], onDelete: SetNull)
+  enfantsMaternels PersonneArbre[] @relation("ParentMaternel")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@index([pereId])
+  @@index([mereId])
+  @@map("personnes_arbre")
+}
+
+model Tache {
+  id String @id @default(uuid())
+
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   titre       String
   description String?
@@ -1376,32 +1417,32 @@ model Tache {
   priorite    PrioriteTache @default(normale)
   statut      StatutTache   @default(a_faire)
 
-  createdAt   DateTime      @default(now()) @map("created_at")
-  updatedAt   DateTime      @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("taches")
 }
 
 model Reunion {
-  id            String    @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId      String    @map("tenant_id")
-  tenant        Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  titre         String
-  date          DateTime
-  lieu          String?
-  description   String?
-  compteRendu   String?   @map("compte_rendu")
+  titre              String
+  date               DateTime
+  lieu               String?
+  description        String?
+  compteRendu        String?   @map("compte_rendu")
   // Diffusé par email aux participants inscrits lors de la publication
   // (cf. publierCompteRendu) - évite une republication/renvoi accidentel.
   compteRenduPublieA DateTime? @map("compte_rendu_publie_a")
 
-  createdAt     DateTime  @default(now()) @map("created_at")
-  updatedAt     DateTime  @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  participants  ParticipantReunion[]
+  participants ParticipantReunion[]
 
   @@index([tenantId])
   @@map("reunions")
@@ -1410,17 +1451,17 @@ model Reunion {
 // Inscription d'un membre à une réunion, et suivi de sa présence effective
 // (cf. lib/actions/reunions.ts : synchroniserParticipants, enregistrerPresences).
 model ParticipantReunion {
-  id         String  @id @default(uuid())
+  id String @id @default(uuid())
 
-  reunionId  String  @map("reunion_id")
-  reunion    Reunion @relation(fields: [reunionId], references: [id], onDelete: Cascade)
+  reunionId String  @map("reunion_id")
+  reunion   Reunion @relation(fields: [reunionId], references: [id], onDelete: Cascade)
 
-  membreId   String  @map("membre_id")
-  membre     Membre  @relation(fields: [membreId], references: [id], onDelete: Cascade)
+  membreId String @map("membre_id")
+  membre   Membre @relation(fields: [membreId], references: [id], onDelete: Cascade)
 
-  present    Boolean @default(false)
+  present Boolean @default(false)
 
-  createdAt  DateTime @default(now()) @map("created_at")
+  createdAt DateTime @default(now()) @map("created_at")
 
   @@unique([reunionId, membreId])
   @@index([membreId])
@@ -1431,13 +1472,13 @@ model ParticipantReunion {
 // email, au moment de sa création (cf. lib/actions/annonces.ts) - conservée
 // ensuite comme historique des actualités, pas éditable après diffusion.
 model Annonce {
-  id        String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId  String   @map("tenant_id")
-  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  titre     String
-  contenu   String
+  titre   String
+  contenu String
 
   createdAt DateTime @default(now()) @map("created_at")
 
@@ -1458,21 +1499,21 @@ enum StatutJobEmail {
 // (cf. app/api/cron/traiter-file-emails/route.ts) traite la file en
 // arrière-plan, avec un nombre de tentatives borné.
 model JobEmail {
-  id           String         @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId     String         @map("tenant_id")
-  tenant       Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   destinataire String
   sujet        String
   corps        String
 
-  statut       StatutJobEmail @default(en_attente)
-  tentatives   Int            @default(0)
-  erreur       String?
+  statut     StatutJobEmail @default(en_attente)
+  tentatives Int            @default(0)
+  erreur     String?
 
-  createdAt    DateTime       @default(now()) @map("created_at")
-  traiteA      DateTime?      @map("traite_a")
+  createdAt DateTime  @default(now()) @map("created_at")
+  traiteA   DateTime? @map("traite_a")
 
   @@index([statut, createdAt])
   @@index([tenantId])
@@ -1489,16 +1530,16 @@ enum TypeDon {
 // d'un tiers libre (personne, entreprise, collectivité) et n'a pas de
 // statut payé/impayé, il est enregistré au moment où il est reçu.
 model Don {
-  id        String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId  String   @map("tenant_id")
-  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  type      TypeDon  @default(don)
-  donateur  String
-  montant   Decimal  @db.Decimal(12, 2)
-  date      DateTime @default(now())
-  notes     String?
+  type     TypeDon  @default(don)
+  donateur String
+  montant  Decimal  @db.Decimal(12, 2)
+  date     DateTime @default(now())
+  notes    String?
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -1516,19 +1557,19 @@ enum TypeLigneBudget {
 // par année, comparé ensuite au réalisé (cotisations+dons pour les
 // recettes, Depense pour les dépenses) dans le rapport financier.
 model LigneBudget {
-  id           String          @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId     String          @map("tenant_id")
-  tenant       Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   annee        Int
   categorie    String
   type         TypeLigneBudget
-  montantPrevu Decimal         @db.Decimal(12, 2) @map("montant_prevu")
+  montantPrevu Decimal         @map("montant_prevu") @db.Decimal(12, 2)
   notes        String?
 
-  createdAt    DateTime        @default(now()) @map("created_at")
-  updatedAt    DateTime        @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@index([tenantId])
   @@map("lignes_budget")
@@ -1547,19 +1588,19 @@ enum CategorieDocumentAssociatif {
 // PV, rapports d'activité...) - fichier stocké en base comme pour
 // DepensePieceJointe, même principe de volume (cf. app/api/documents-association/[id]/route.ts).
 model DocumentAssociatif {
-  id           String                     @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId     String                     @map("tenant_id")
-  tenant       Tenant                     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   categorie    CategorieDocumentAssociatif @default(autre)
   titre        String
-  nomFichier   String                     @map("nom_fichier")
-  typeMime     String                     @map("type_mime")
-  tailleOctets Int                        @map("taille_octets")
+  nomFichier   String                      @map("nom_fichier")
+  typeMime     String                      @map("type_mime")
+  tailleOctets Int                         @map("taille_octets")
   contenu      Bytes
 
-  createdAt    DateTime                   @default(now()) @map("created_at")
+  createdAt DateTime @default(now()) @map("created_at")
 
   @@index([tenantId])
   @@map("documents_associatifs")
@@ -1570,10 +1611,10 @@ model DocumentAssociatif {
 // mensuelle du plan gratuit (cf. lib/pdf/limite.ts), jamais affiché à
 // l'utilisateur.
 model GenerationPdf {
-  id        String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId  String   @map("tenant_id")
-  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now()) @map("created_at")
 
@@ -1592,20 +1633,20 @@ model GenerationPdf {
 // action update/delete n'est exposée dessus dans le code applicatif).
 // `userId` est nul pour les actions système (jobs planifiés).
 model AuditLog {
-  id        String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  tenantId  String   @map("tenant_id")
-  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  userId    String?  @map("user_id")
-  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId String? @map("user_id")
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   // Identifiant d'action stable, ex. "document.envoye", "document.paye",
   // "depense.supprimee", "admin.plan_modifie" - voir lib/audit.ts.
-  action    String
-  entite    String?
-  entiteId  String?  @map("entite_id")
-  details   Json?
+  action   String
+  entite   String?
+  entiteId String? @map("entite_id")
+  details  Json?
 
   createdAt DateTime @default(now()) @map("created_at")
 

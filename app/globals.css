@@ -94,3 +94,57 @@ body {
 .tuile-apparition {
   animation: tuile-apparition 0.35s ease-out both;
 }
+
+/* Connecteurs de l'arbre généalogique (components/arbre-genealogique/arbre-noeud.tsx) :
+   chaque personne a toujours exactement deux emplacements enfants (père/mère,
+   remplis ou non), ce qui permet d'utiliser first-child/last-child plutôt
+   qu'un calcul dynamique de largeur - technique CSS "pure" classique pour un
+   organigramme, sans bibliothèque de diagramme ni SVG. */
+.arbre-liste-enfants {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.arbre-liste-enfants::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 1.25rem;
+  border-left: 1px solid rgb(var(--color-encre) / 0.2);
+}
+
+.arbre-enfant {
+  position: relative;
+  padding-top: 1.25rem;
+}
+
+.arbre-enfant::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 1.25rem;
+  border-left: 1px solid rgb(var(--color-encre) / 0.2);
+}
+
+.arbre-enfant::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 0;
+  border-top: 1px solid rgb(var(--color-encre) / 0.2);
+}
+
+.arbre-enfant:first-child::after {
+  left: 50%;
+  right: -0.75rem;
+}
+
+.arbre-enfant:last-child::after {
+  left: -0.75rem;
+  right: 50%;
+}

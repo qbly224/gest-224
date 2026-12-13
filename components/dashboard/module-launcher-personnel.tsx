@@ -21,6 +21,7 @@ import {
   ScrollText,
   Shirt,
   Sprout,
+  TreeDeciduous,
   type LucideIcon,
 } from "lucide-react";
 
@@ -48,6 +49,7 @@ const MODULES: { href: string; cle: string; Icon: LucideIcon }[] = [
   { href: "/succession", cle: "succession", Icon: ScrollText },
   { href: "/garde-robe", cle: "gardeRobe", Icon: Shirt },
   { href: "/jardinage", cle: "jardinage", Icon: Sprout },
+  { href: "/arbre-genealogique", cle: "arbreGenealogique", Icon: TreeDeciduous },
 ];
 
 // Palette purement décorative pour ce lanceur (hub d'accueil ludique) :

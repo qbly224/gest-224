@@ -1027,6 +1027,30 @@
       "arrosageBientot": "Watering due soon",
       "arrosageAJour": "Watering up to date"
     },
+    "arbreGenealogique": {
+      "titre": "Family tree",
+      "intro": "Build your family tree across several generations, with a photo for each person.",
+      "emptyDefault": "Your tree is empty for now.",
+      "emptyConseil": "Start by creating your own entry, then add your parents and grandparents over time.",
+      "creerMaFiche": "Create my entry",
+      "creerMaFicheTitre": "Create my entry",
+      "maFicheTitre": "My entry",
+      "modifierTitre": "Edit {prenom}",
+      "ajouterPereTitre": "Add {prenom}'s father",
+      "ajouterMereTitre": "Add {prenom}'s mother",
+      "ajouterPere": "Add father",
+      "ajouterMere": "Add mother",
+      "prenom": "First name",
+      "nom": "Last name",
+      "dateNaissance": "Date of birth",
+      "dateDeces": "Date of death",
+      "photo": "Photo",
+      "photoActuelle": "Current photo (leave empty to keep it)",
+      "notes": "Notes",
+      "enregistrer": "Save",
+      "enregistre": "Saved.",
+      "confirmSuppression": "Remove {prenom} from the tree? Any children already recorded stay, only this link is removed."
+    },
     "taches": {
       "titre": "Tasks",
       "nouveauBouton": "New task",
@@ -2044,6 +2068,7 @@
       "succession": "Estate planning",
       "gardeRobe": "Wardrobe",
       "jardinage": "Gardening",
+      "arbreGenealogique": "Family tree",
       "monEspace": "My space"
     }
   }

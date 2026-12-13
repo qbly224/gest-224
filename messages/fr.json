@@ -1027,6 +1027,30 @@
       "arrosageBientot": "Bientôt à arroser",
       "arrosageAJour": "Arrosage à jour"
     },
+    "arbreGenealogique": {
+      "titre": "Arbre généalogique",
+      "intro": "Reconstituez votre famille sur plusieurs générations, avec une photo pour chaque personne.",
+      "emptyDefault": "Votre arbre est vide pour l'instant.",
+      "emptyConseil": "Commencez par créer votre propre fiche, puis ajoutez vos parents et grands-parents au fil du temps.",
+      "creerMaFiche": "Créer ma fiche",
+      "creerMaFicheTitre": "Créer ma fiche",
+      "maFicheTitre": "Ma fiche",
+      "modifierTitre": "Modifier {prenom}",
+      "ajouterPereTitre": "Ajouter le père de {prenom}",
+      "ajouterMereTitre": "Ajouter la mère de {prenom}",
+      "ajouterPere": "Ajouter le père",
+      "ajouterMere": "Ajouter la mère",
+      "prenom": "Prénom",
+      "nom": "Nom",
+      "dateNaissance": "Date de naissance",
+      "dateDeces": "Date de décès",
+      "photo": "Photo",
+      "photoActuelle": "Photo actuelle (laissez vide pour la conserver)",
+      "notes": "Notes",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Enregistré.",
+      "confirmSuppression": "Supprimer {prenom} de l'arbre ? Les enfants déjà renseignés resteront, seul ce lien est retiré."
+    },
     "taches": {
       "titre": "Tâches",
       "nouveauBouton": "Nouvelle tâche",
@@ -2044,6 +2068,7 @@
       "succession": "Succession",
       "gardeRobe": "Garde-robe",
       "jardinage": "Jardinage",
+      "arbreGenealogique": "Arbre généalogique",
       "monEspace": "Mon espace"
     }
   }

@@ -50,6 +50,7 @@ import {
   ScrollText,
   Shirt,
   Sprout,
+  TreeDeciduous,
 } from "lucide-react";
 import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { signOut } from "@/lib/actions/auth";
@@ -133,6 +134,7 @@ const LIENS_PARTICULIER = [
   { href: "/succession", cle: "succession", Icon: ScrollText },
   { href: "/garde-robe", cle: "gardeRobe", Icon: Shirt },
   { href: "/jardinage", cle: "jardinage", Icon: Sprout },
+  { href: "/arbre-genealogique", cle: "arbreGenealogique", Icon: TreeDeciduous },
   { href: "/entreprise", cle: "monEspace", Icon: Building2 },
 ] as const;
 
