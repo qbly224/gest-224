@@ -6,12 +6,14 @@ import type { PersonneArbre } from "@prisma/client";
 import { initialActionState, type ActionState } from "@/lib/actions/types";
 import { FieldError } from "@/components/forms/field-error";
 import { SubmitButton } from "@/components/forms/submit-button";
-import { inputClass, labelClass } from "@/lib/ui";
+import { inputClass, labelClass, selectClass } from "@/lib/ui";
 
 type PersonneFormAction = (
   prevState: ActionState,
   formData: FormData
 ) => Promise<ActionState>;
+
+const SEXES = ["non_precise", "homme", "femme"] as const;
 
 function dateVersChamp(date: Date | null | undefined): string {
   if (!date) return "";
@@ -22,10 +24,12 @@ export function PersonneArbreForm({
   personne,
   action,
   libelleSoumission,
+  conjointsDisponibles,
 }: {
   personne?: PersonneArbre;
   action: PersonneFormAction;
   libelleSoumission: string;
+  conjointsDisponibles?: { id: string; label: string }[];
 }) {
   const t = useTranslations("app.arbreGenealogique");
   const [state, formAction] = useActionState(action, initialActionState);
@@ -63,6 +67,41 @@ export function PersonneArbreForm({
           </label>
           <input id="nom" name="nom" defaultValue={personne?.nom ?? ""} className={inputClass} />
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label className={labelClass} htmlFor="sexe">
+            {t("sexe")}
+          </label>
+          <select
+            id="sexe"
+            name="sexe"
+            defaultValue={personne?.sexe ?? "non_precise"}
+            className={selectClass}
+          >
+            {SEXES.map((valeur) => (
+              <option key={valeur} value={valeur}>
+                {t(`sexes.${valeur}`)}
+              </option>
+            ))}
+          </select>
+        </div>
+        {conjointsDisponibles && (
+          <div>
+            <label className={labelClass} htmlFor="autreParentId">
+              {t("autreParent")}
+            </label>
+            <select id="autreParentId" name="autreParentId" defaultValue="" className={selectClass}>
+              <option value="">{t("autreParentInconnu")}</option>
+              {conjointsDisponibles.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

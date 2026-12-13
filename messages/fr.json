@@ -1049,7 +1049,31 @@
       "notes": "Notes",
       "enregistrer": "Enregistrer",
       "enregistre": "Enregistré.",
-      "confirmSuppression": "Supprimer {prenom} de l'arbre ? Les enfants déjà renseignés resteront, seul ce lien est retiré."
+      "confirmSuppression": "Supprimer {prenom} de l'arbre ? Les enfants déjà renseignés resteront, seul ce lien est retiré.",
+      "sexe": "Sexe",
+      "sexes": {
+        "non_precise": "Non précisé",
+        "homme": "Homme",
+        "femme": "Femme"
+      },
+      "modifierFiche": "Modifier la fiche",
+      "sectionParents": "Parents",
+      "sectionConjoints": "Conjoint(e)s",
+      "sectionEnfants": "Enfants",
+      "sectionFratrie": "Frères et sœurs",
+      "aucunConjoint": "Aucun(e) conjoint(e) renseigné(e).",
+      "aucunEnfant": "Aucun enfant renseigné.",
+      "aucuneFratrie": "Aucun frère ou sœur renseigné(e).",
+      "ajouterConjoint": "Ajouter un(e) conjoint(e)",
+      "ajouterConjointTitre": "Ajouter un(e) conjoint(e) de {prenom}",
+      "ajouterEnfant": "Ajouter un enfant",
+      "ajouterEnfantTitre": "Ajouter un enfant de {prenom}",
+      "ajouterFrereSoeur": "Ajouter un frère/une sœur",
+      "ajouterFrereSoeurTitre": "Ajouter un frère ou une sœur de {prenom}",
+      "autreParent": "Avec quel conjoint(e) ?",
+      "autreParentInconnu": "Non précisé / pas encore dans l'arbre",
+      "autresPersonnes": "Autres personnes de votre arbre",
+      "autresPersonnesConseil": "Conjoint(e)s, enfants, frères et sœurs : toute personne qui n'apparaît pas dans votre lignée directe ci-dessus."
     },
     "taches": {
       "titre": "Tâches",

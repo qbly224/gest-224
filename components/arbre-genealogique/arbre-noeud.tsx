@@ -19,7 +19,7 @@ export type PersonneArbreLite = {
 // lisible mais les cartes deviendraient trop petites sur un écran de téléphone.
 const PROFONDEUR_MAX = 3;
 
-function libelleAnnees(personne: PersonneArbreLite): string | null {
+export function libelleAnnees(personne: PersonneArbreLite): string | null {
   const naissance = personne.dateNaissance?.getUTCFullYear();
   const deces = personne.dateDeces?.getUTCFullYear();
   if (naissance && deces) return `${naissance} – ${deces}`;
@@ -28,11 +28,11 @@ function libelleAnnees(personne: PersonneArbreLite): string | null {
   return null;
 }
 
-async function CartePersonne({ personne }: { personne: PersonneArbreLite }) {
+export async function CartePersonne({ personne }: { personne: PersonneArbreLite }) {
   const annees = libelleAnnees(personne);
   return (
     <Link
-      href={`/arbre-genealogique/${personne.id}/modifier`}
+      href={`/arbre-genealogique/${personne.id}`}
       className={`flex w-24 shrink-0 flex-col items-center gap-1.5 rounded-sm border p-2.5 text-center shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md sm:w-28 ${
         personne.estMoi
           ? "border-accentPersonnel/40 bg-accentPersonnel-soft"
@@ -65,20 +65,48 @@ async function CartePersonne({ personne }: { personne: PersonneArbreLite }) {
   );
 }
 
-async function SlotVide({ enfantId, role }: { enfantId: string; role: "pere" | "mere" }) {
-  const t = await getTranslations("app.arbreGenealogique");
+export function CarteAjout({ href, label }: { href: string; label: string }) {
   return (
     <Link
-      href={`/arbre-genealogique/nouveau?enfantId=${enfantId}&role=${role}`}
+      href={href}
       className="flex w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-encre/25 p-2.5 text-center text-encre/50 transition-colors hover:border-encre/40 hover:text-encre/70 sm:w-28"
       style={{ minHeight: "88px" }}
     >
       <Plus size={16} strokeWidth={1.75} />
-      <span className="font-sans text-[11px] leading-tight">
-        {role === "pere" ? t("ajouterPere") : t("ajouterMere")}
-      </span>
+      <span className="font-sans text-[11px] leading-tight">{label}</span>
     </Link>
   );
+}
+
+async function SlotVide({ enfantId, role }: { enfantId: string; role: "pere" | "mere" }) {
+  const t = await getTranslations("app.arbreGenealogique");
+  return (
+    <CarteAjout
+      href={`/arbre-genealogique/nouveau?enfantId=${enfantId}&role=${role}`}
+      label={role === "pere" ? t("ajouterPere") : t("ajouterMere")}
+    />
+  );
+}
+
+// Utilisé par la page principale pour lister à part les personnes qui
+// n'apparaissent pas dans l'éventail ascendant (conjoint(e)s, fratrie,
+// descendance, oncles/tantes...) - sans quoi elles resteraient invisibles
+// une fois créées depuis la fiche d'une autre personne.
+export function calculerIdsAffiches(
+  racineId: string,
+  map: Map<string, PersonneArbreLite>
+): Set<string> {
+  const ids = new Set<string>();
+  function visiter(id: string, profondeur: number) {
+    if (profondeur > PROFONDEUR_MAX || ids.has(id)) return;
+    ids.add(id);
+    const personne = map.get(id);
+    if (!personne || profondeur === PROFONDEUR_MAX) return;
+    if (personne.pereId) visiter(personne.pereId, profondeur + 1);
+    if (personne.mereId) visiter(personne.mereId, profondeur + 1);
+  }
+  visiter(racineId, 0);
+  return ids;
 }
 
 export async function NoeudArbre({

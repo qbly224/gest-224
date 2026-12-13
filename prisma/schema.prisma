@@ -270,6 +270,7 @@ model Tenant {
   vetementsPersonnels          VetementPersonnel[]
   plantesPersonnelles          PlantePersonnelle[]
   personnesArbre               PersonneArbre[]
+  unionsConjugales             UnionConjugale[]
 
   @@map("tenants")
 }
@@ -1378,10 +1379,11 @@ model PersonneArbre {
   tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   prenom        String
-  nom           String    @default("")
-  estMoi        Boolean   @default(false) @map("est_moi")
-  dateNaissance DateTime? @map("date_naissance")
-  dateDeces     DateTime? @map("date_deces")
+  nom           String       @default("")
+  estMoi        Boolean      @default(false) @map("est_moi")
+  sexe          SexePersonne @default(non_precise)
+  dateNaissance DateTime?    @map("date_naissance")
+  dateDeces     DateTime?    @map("date_deces")
   notes         String?
 
   photoTypeMime     String? @map("photo_type_mime")
@@ -1396,6 +1398,13 @@ model PersonneArbre {
   mere             PersonneArbre?  @relation("ParentMaternel", fields: [mereId], references: [id], onDelete: SetNull)
   enfantsMaternels PersonneArbre[] @relation("ParentMaternel")
 
+  // Une personne peut apparaître des deux côtés selon qui a créé l'union en
+  // premier (cf. ajouterConjoint dans lib/actions/arbre-genealogique.ts) -
+  // les deux relations sont donc toujours consultées ensemble (OR) pour
+  // retrouver tous les conjoints d'une personne, jamais une seule.
+  unionsCoteA UnionConjugale[] @relation("UnionPersonneA")
+  unionsCoteB UnionConjugale[] @relation("UnionPersonneB")
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
@@ -1403,6 +1412,35 @@ model PersonneArbre {
   @@index([pereId])
   @@index([mereId])
   @@map("personnes_arbre")
+}
+
+enum SexePersonne {
+  homme
+  femme
+  non_precise
+}
+
+// Représente un couple (mariage, union libre...). N'implique pas forcément
+// des enfants communs : sert aussi juste à afficher "conjoint(e) de" sur la
+// fiche d'une personne. Une personne peut apparaître dans plusieurs lignes
+// (remariages) - cf. note sur unionsCoteA/unionsCoteB ci-dessus.
+model UnionConjugale {
+  id       String @id @default(uuid())
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  personneAId String        @map("personne_a_id")
+  personneA   PersonneArbre @relation("UnionPersonneA", fields: [personneAId], references: [id], onDelete: Cascade)
+
+  personneBId String        @map("personne_b_id")
+  personneB   PersonneArbre @relation("UnionPersonneB", fields: [personneBId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([tenantId])
+  @@index([personneAId])
+  @@index([personneBId])
+  @@map("unions_conjugales")
 }
 
 model Tache {

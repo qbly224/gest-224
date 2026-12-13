@@ -1049,7 +1049,31 @@
       "notes": "Notes",
       "enregistrer": "Save",
       "enregistre": "Saved.",
-      "confirmSuppression": "Remove {prenom} from the tree? Any children already recorded stay, only this link is removed."
+      "confirmSuppression": "Remove {prenom} from the tree? Any children already recorded stay, only this link is removed.",
+      "sexe": "Sex",
+      "sexes": {
+        "non_precise": "Not specified",
+        "homme": "Male",
+        "femme": "Female"
+      },
+      "modifierFiche": "Edit entry",
+      "sectionParents": "Parents",
+      "sectionConjoints": "Spouse(s)",
+      "sectionEnfants": "Children",
+      "sectionFratrie": "Siblings",
+      "aucunConjoint": "No spouse recorded.",
+      "aucunEnfant": "No children recorded.",
+      "aucuneFratrie": "No siblings recorded.",
+      "ajouterConjoint": "Add a spouse",
+      "ajouterConjointTitre": "Add a spouse of {prenom}",
+      "ajouterEnfant": "Add a child",
+      "ajouterEnfantTitre": "Add a child of {prenom}",
+      "ajouterFrereSoeur": "Add a sibling",
+      "ajouterFrereSoeurTitre": "Add a sibling of {prenom}",
+      "autreParent": "With which spouse?",
+      "autreParentInconnu": "Not specified / not in the tree yet",
+      "autresPersonnes": "Other people in your tree",
+      "autresPersonnesConseil": "Spouses, children, siblings: anyone who doesn't appear in your direct line above."
     },
     "taches": {
       "titre": "Tasks",
