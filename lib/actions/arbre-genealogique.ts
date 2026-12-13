@@ -143,7 +143,8 @@ export async function ajouterParentArbre(
   });
 
   revalidatePath("/arbre-genealogique");
-  redirect(withToast("/arbre-genealogique", "Personne ajoutée à l'arbre."));
+  revalidatePath(`/arbre-genealogique/${enfantId}`);
+  redirect(withToast(`/arbre-genealogique/${enfantId}`, "Personne ajoutée à l'arbre."));
 }
 
 export async function ajouterConjoint(
@@ -312,8 +313,7 @@ export async function modifierPersonneArbre(
 
   revalidatePath("/arbre-genealogique");
   revalidatePath(`/arbre-genealogique/${personneId}`);
-  revalidatePath(`/arbre-genealogique/${personneId}/modifier`);
-  return { success: true };
+  redirect(withToast(`/arbre-genealogique/${personneId}`, "Modifié."));
 }
 
 export async function supprimerPersonneArbre(personneId: string): Promise<void> {

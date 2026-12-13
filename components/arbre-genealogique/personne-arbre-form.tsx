@@ -41,12 +41,6 @@ export function PersonneArbreForm({
           {state.error}
         </p>
       )}
-      {state.success && (
-        <p className="rounded-sm bg-encre/10 px-3 py-2 font-sans text-sm text-encre">
-          {t("enregistre")}
-        </p>
-      )}
-
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className={labelClass} htmlFor="prenom">
