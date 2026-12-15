@@ -1061,6 +1061,7 @@
       "sectionConjoints": "Conjoint(e)s",
       "sectionEnfants": "Enfants",
       "sectionFratrie": "Frères et sœurs",
+      "sectionFratrieEtConjoints": "Fratrie et conjoint(e)s",
       "aucunConjoint": "Aucun(e) conjoint(e) renseigné(e).",
       "aucunEnfant": "Aucun enfant renseigné.",
       "aucuneFratrie": "Aucun frère ou sœur renseigné(e).",

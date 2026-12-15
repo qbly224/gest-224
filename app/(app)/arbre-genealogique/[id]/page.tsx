@@ -7,8 +7,11 @@ import { prisma } from "@/lib/prisma";
 import {
   CartePersonne,
   CarteAjout,
+  PersonneAvecConjoints,
+  trouverFratrie,
   libelleAnnees,
   type PersonneArbreLite,
+  type UnionsParPersonne,
 } from "@/components/arbre-genealogique/arbre-noeud";
 import type { Prisma } from "@prisma/client";
 
@@ -24,28 +27,12 @@ const SELECTION_LEGERE = {
   mereId: true,
 } satisfies Prisma.PersonneArbreSelect;
 
-function ListePersonnes({
-  personnes,
-  videLabel,
-  ajoutHref,
-  ajoutLabel,
-}: {
-  personnes: PersonneArbreLite[];
-  videLabel: string;
-  ajoutHref: string;
-  ajoutLabel: string;
-}) {
-  return (
-    <div className="flex flex-wrap items-start gap-3">
-      {personnes.length === 0 && (
-        <p className="py-3 font-sans text-sm text-encre/50">{videLabel}</p>
-      )}
-      {personnes.map((p) => (
-        <CartePersonne key={p.id} personne={p} />
-      ))}
-      <CarteAjout href={ajoutHref} label={ajoutLabel} />
-    </div>
-  );
+// Trait vertical entre deux rangées de la fiche (parents -> rangée du milieu
+// -> enfants) : même esprit que les connecteurs de l'éventail ascendant
+// (arbre-noeud.tsx/globals.css), ici un simple segment puisqu'il n'y a
+// jamais plus d'une rangée en dessous à relier.
+function TraitVertical() {
+  return <span aria-hidden className="h-6 w-px bg-encre/20" />;
 }
 
 export default async function FichePersonneArbrePage({
@@ -65,7 +52,11 @@ export default async function FichePersonneArbrePage({
     notFound();
   }
 
-  const [pere, mere, unions, enfants, fratrie] = await Promise.all([
+  const [toutesLesPersonnes, pere, mere, unionsLiees, enfants] = await Promise.all([
+    prisma.personneArbre.findMany({
+      where: { tenantId: session.tenantId },
+      select: SELECTION_LEGERE,
+    }),
     personne.pereId
       ? prisma.personneArbre.findFirst({ where: { id: personne.pereId }, select: SELECTION_LEGERE })
       : Promise.resolve(null),
@@ -73,33 +64,38 @@ export default async function FichePersonneArbrePage({
       ? prisma.personneArbre.findFirst({ where: { id: personne.mereId }, select: SELECTION_LEGERE })
       : Promise.resolve(null),
     prisma.unionConjugale.findMany({
-      where: { tenantId: session.tenantId, OR: [{ personneAId: id }, { personneBId: id }] },
-      select: {
-        personneAId: true,
-        personneA: { select: SELECTION_LEGERE },
-        personneB: { select: SELECTION_LEGERE },
-      },
+      where: { tenantId: session.tenantId },
+      select: { personneAId: true, personneBId: true },
     }),
     prisma.personneArbre.findMany({
       where: { tenantId: session.tenantId, OR: [{ pereId: id }, { mereId: id }] },
       select: SELECTION_LEGERE,
     }),
-    personne.pereId || personne.mereId
-      ? prisma.personneArbre.findMany({
-          where: {
-            tenantId: session.tenantId,
-            id: { not: id },
-            OR: [
-              ...(personne.pereId ? [{ pereId: personne.pereId }] : []),
-              ...(personne.mereId ? [{ mereId: personne.mereId }] : []),
-            ],
-          },
-          select: SELECTION_LEGERE,
-        })
-      : Promise.resolve([]),
   ]);
 
-  const conjoints = unions.map((u) => (u.personneAId === id ? u.personneB : u.personneA));
+  const map = new Map<string, PersonneArbreLite>(toutesLesPersonnes.map((p) => [p.id, p]));
+  const unions: UnionsParPersonne = new Map();
+  for (const u of unionsLiees) {
+    unions.set(u.personneAId, [...(unions.get(u.personneAId) ?? []), u.personneBId]);
+    unions.set(u.personneBId, [...(unions.get(u.personneBId) ?? []), u.personneAId]);
+  }
+
+  // Demi-fratrie incluse ici (contrairement à l'éventail ascendant) : un seul
+  // parent en commun suffit, la section n'a pas besoin d'un unique stem
+  // non-ambigu puisqu'elle est propre à cette personne.
+  const fratrieComplete = trouverFratrie(personne, map);
+  const fratrieElargie =
+    personne.pereId || personne.mereId
+      ? toutesLesPersonnes.filter(
+          (p) =>
+            p.id !== id &&
+            !fratrieComplete.some((f) => f.id === p.id) &&
+            ((personne.pereId && p.pereId === personne.pereId) ||
+              (personne.mereId && p.mereId === personne.mereId))
+        )
+      : [];
+  const fratrie = [...fratrieComplete, ...fratrieElargie];
+
   const annees = libelleAnnees(personne);
 
   return (
@@ -133,9 +129,11 @@ export default async function FichePersonneArbrePage({
         </Link>
       </div>
 
-      <section className="mt-8">
-        <h2 className="font-titre text-base text-encre">{t("sectionParents")}</h2>
-        <div className="mt-3 flex flex-wrap gap-3">
+      <div className="mt-8 flex flex-col items-center overflow-x-auto pb-4">
+        <p className="self-center font-sans text-xs uppercase tracking-wide text-encre/50">
+          {t("sectionParents")}
+        </p>
+        <div className="mt-2 flex items-end gap-3">
           {pere ? (
             <CartePersonne personne={pere} />
           ) : (
@@ -153,43 +151,43 @@ export default async function FichePersonneArbrePage({
             />
           )}
         </div>
-      </section>
 
-      <section className="mt-8">
-        <h2 className="font-titre text-base text-encre">{t("sectionConjoints")}</h2>
-        <div className="mt-3">
-          <ListePersonnes
-            personnes={conjoints}
-            videLabel={t("aucunConjoint")}
-            ajoutHref={`/arbre-genealogique/nouveau?conjointDe=${personne.id}`}
-            ajoutLabel={t("ajouterConjoint")}
+        <TraitVertical />
+
+        <p className="font-sans text-xs uppercase tracking-wide text-encre/50">
+          {t("sectionFratrieEtConjoints")}
+        </p>
+        <div className="mt-2 flex flex-wrap items-end justify-center gap-3">
+          {fratrie.map((f) => (
+            <PersonneAvecConjoints key={f.id} personne={f} unions={unions} map={map} />
+          ))}
+          <PersonneAvecConjoints personne={personne} unions={unions} map={map} accentue />
+          <CarteAjout
+            href={`/arbre-genealogique/nouveau?siblingDe=${personne.id}`}
+            label={t("ajouterFrereSoeur")}
+            compact
+          />
+          <CarteAjout
+            href={`/arbre-genealogique/nouveau?conjointDe=${personne.id}`}
+            label={t("ajouterConjoint")}
+            compact
           />
         </div>
-      </section>
 
-      <section className="mt-8">
-        <h2 className="font-titre text-base text-encre">{t("sectionEnfants")}</h2>
-        <div className="mt-3">
-          <ListePersonnes
-            personnes={enfants}
-            videLabel={t("aucunEnfant")}
-            ajoutHref={`/arbre-genealogique/nouveau?parentId=${personne.id}`}
-            ajoutLabel={t("ajouterEnfant")}
+        <TraitVertical />
+        <p className="font-sans text-xs uppercase tracking-wide text-encre/50">
+          {t("sectionEnfants")}
+        </p>
+        <div className="mt-2 flex flex-wrap items-start justify-center gap-3">
+          {enfants.map((e) => (
+            <CartePersonne key={e.id} personne={e} />
+          ))}
+          <CarteAjout
+            href={`/arbre-genealogique/nouveau?parentId=${personne.id}`}
+            label={t("ajouterEnfant")}
           />
         </div>
-      </section>
-
-      <section className="mt-8">
-        <h2 className="font-titre text-base text-encre">{t("sectionFratrie")}</h2>
-        <div className="mt-3">
-          <ListePersonnes
-            personnes={fratrie}
-            videLabel={t("aucuneFratrie")}
-            ajoutHref={`/arbre-genealogique/nouveau?siblingDe=${personne.id}`}
-            ajoutLabel={t("ajouterFrereSoeur")}
-          />
-        </div>
-      </section>
+      </div>
     </div>
   );
 }

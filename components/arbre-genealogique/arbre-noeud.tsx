@@ -14,8 +14,13 @@ export type PersonneArbreLite = {
   mereId: string | null;
 };
 
+// id d'une personne -> ids de ses conjoint(e)s (les deux sens de la table
+// unions_conjugales confondus, cf. pages appelantes qui construisent cette
+// map à partir de prisma.unionConjugale.findMany).
+export type UnionsParPersonne = Map<string, string[]>;
+
 // Pedigree classique : soi + 3 générations d'ancêtres (parents, grands-parents,
-// arrière-grands-parents), soit jusqu'à 15 fiches. Au-delà, l'arbre resterait
+// arrière-grands-parents), soit jusqu'à 15 lignées. Au-delà, l'arbre resterait
 // lisible mais les cartes deviendraient trop petites sur un écran de téléphone.
 const PROFONDEUR_MAX = 3;
 
@@ -28,18 +33,52 @@ export function libelleAnnees(personne: PersonneArbreLite): string | null {
   return null;
 }
 
-export async function CartePersonne({ personne }: { personne: PersonneArbreLite }) {
+// Même père ET même mère uniquement (fratrie "complète") : une demi-fratrie
+// (un seul parent en commun) n'a pas un stem de connexion non-ambigu à
+// afficher dans l'éventail - elle reste consultable sur la fiche du parent
+// commun (section "Frères et sœurs", qui elle couvre aussi la demi-fratrie).
+export function trouverFratrie(
+  personne: PersonneArbreLite,
+  map: Map<string, PersonneArbreLite>
+): PersonneArbreLite[] {
+  if (!personne.pereId || !personne.mereId) return [];
+  const fratrie: PersonneArbreLite[] = [];
+  for (const autre of map.values()) {
+    if (autre.id !== personne.id && autre.pereId === personne.pereId && autre.mereId === personne.mereId) {
+      fratrie.push(autre);
+    }
+  }
+  return fratrie;
+}
+
+export async function CartePersonne({
+  personne,
+  accentue = false,
+  compact = false,
+}: {
+  personne: PersonneArbreLite;
+  accentue?: boolean;
+  compact?: boolean;
+}) {
   const annees = libelleAnnees(personne);
   return (
     <Link
       href={`/arbre-genealogique/${personne.id}`}
-      className={`flex w-24 shrink-0 flex-col items-center gap-1.5 rounded-sm border p-2.5 text-center shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md sm:w-28 ${
+      className={`flex shrink-0 flex-col items-center gap-1.5 rounded-sm border text-center shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md ${
+        compact ? "w-20 p-2 sm:w-24" : "w-24 p-2.5 sm:w-28"
+      } ${
         personne.estMoi
           ? "border-accentPersonnel/40 bg-accentPersonnel-soft"
-          : "border-encre/15 bg-surface"
+          : accentue
+            ? "border-encre/30 bg-surface"
+            : "border-encre/15 bg-surface"
       }`}
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-accentPersonnel-soft text-accentPersonnel sm:h-12 sm:w-12">
+      <span
+        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-accentPersonnel-soft text-accentPersonnel ${
+          compact ? "h-9 w-9" : "h-11 w-11 sm:h-12 sm:w-12"
+        }`}
+      >
         {personne.photoTypeMime ? (
           // Photo servie depuis la base (cf. app/api/arbre-genealogique/[id]/photo) :
           // une balise img classique suffit, pas besoin de next/image pour un contenu
@@ -51,7 +90,7 @@ export async function CartePersonne({ personne }: { personne: PersonneArbreLite 
             className="h-full w-full object-cover"
           />
         ) : (
-          <User size={18} strokeWidth={1.75} />
+          <User size={compact ? 15 : 18} strokeWidth={1.75} />
         )}
       </span>
       <span className="font-sans text-xs font-medium leading-tight text-encre">
@@ -65,12 +104,22 @@ export async function CartePersonne({ personne }: { personne: PersonneArbreLite 
   );
 }
 
-export function CarteAjout({ href, label }: { href: string; label: string }) {
+export function CarteAjout({
+  href,
+  label,
+  compact = false,
+}: {
+  href: string;
+  label: string;
+  compact?: boolean;
+}) {
   return (
     <Link
       href={href}
-      className="flex w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-encre/25 p-2.5 text-center text-encre/50 transition-colors hover:border-encre/40 hover:text-encre/70 sm:w-28"
-      style={{ minHeight: "88px" }}
+      className={`flex shrink-0 flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-encre/25 p-2.5 text-center text-encre/50 transition-colors hover:border-encre/40 hover:text-encre/70 ${
+        compact ? "w-20 sm:w-24" : "w-24 sm:w-28"
+      }`}
+      style={{ minHeight: compact ? "72px" : "88px" }}
     >
       <Plus size={16} strokeWidth={1.75} />
       <span className="font-sans text-[11px] leading-tight">{label}</span>
@@ -88,55 +137,77 @@ async function SlotVide({ enfantId, role }: { enfantId: string; role: "pere" | "
   );
 }
 
-// Utilisé par la page principale pour lister à part les personnes qui
-// n'apparaissent pas dans l'éventail ascendant (conjoint(e)s, fratrie,
-// descendance, oncles/tantes...) - sans quoi elles resteraient invisibles
-// une fois créées depuis la fiche d'une autre personne.
-export function calculerIdsAffiches(
-  racineId: string,
-  map: Map<string, PersonneArbreLite>
-): Set<string> {
-  const ids = new Set<string>();
-  function visiter(id: string, profondeur: number) {
-    if (profondeur > PROFONDEUR_MAX || ids.has(id)) return;
-    ids.add(id);
-    const personne = map.get(id);
-    if (!personne || profondeur === PROFONDEUR_MAX) return;
-    if (personne.pereId) visiter(personne.pereId, profondeur + 1);
-    if (personne.mereId) visiter(personne.mereId, profondeur + 1);
-  }
-  visiter(racineId, 0);
-  return ids;
+// Tiret de liaison conjugale : un simple segment court entre une personne et
+// son ou ses conjoint(e)s, affiché partout où la relation "conjoint" doit
+// apparaître à côté d'une carte (éventail ascendant, fiche détaillée).
+function TraitConjoint() {
+  return <span aria-hidden className="h-px w-3 shrink-0 bg-encre/25 sm:w-4" />;
+}
+
+export async function PersonneAvecConjoints({
+  personne,
+  unions,
+  map,
+  accentue = false,
+}: {
+  personne: PersonneArbreLite;
+  unions: UnionsParPersonne;
+  map: Map<string, PersonneArbreLite>;
+  accentue?: boolean;
+}) {
+  const conjoints = (unions.get(personne.id) ?? [])
+    .map((id) => map.get(id))
+    .filter((p): p is PersonneArbreLite => Boolean(p));
+
+  return (
+    <div className="flex items-center gap-1.5">
+      <CartePersonne personne={personne} accentue={accentue} />
+      {conjoints.map((conjoint) => (
+        <span key={conjoint.id} className="flex items-center gap-1.5">
+          <TraitConjoint />
+          <CartePersonne personne={conjoint} compact />
+        </span>
+      ))}
+    </div>
+  );
 }
 
 export async function NoeudArbre({
   personne,
   profondeur,
   map,
+  unions,
 }: {
   personne: PersonneArbreLite;
   profondeur: number;
   map: Map<string, PersonneArbreLite>;
+  unions: UnionsParPersonne;
 }) {
+  const fratrie = trouverFratrie(personne, map);
   const pere = personne.pereId ? (map.get(personne.pereId) ?? null) : null;
   const mere = personne.mereId ? (map.get(personne.mereId) ?? null) : null;
   const peutMonter = profondeur < PROFONDEUR_MAX;
 
   return (
     <div className="flex flex-col items-center">
-      <CartePersonne personne={personne} />
+      <div className="flex items-end gap-3">
+        {fratrie.map((frere) => (
+          <PersonneAvecConjoints key={frere.id} personne={frere} unions={unions} map={map} />
+        ))}
+        <PersonneAvecConjoints personne={personne} unions={unions} map={map} accentue />
+      </div>
       {peutMonter && (
         <div className="arbre-liste-enfants">
           <div className="arbre-enfant flex flex-col items-center">
             {pere ? (
-              <NoeudArbre personne={pere} profondeur={profondeur + 1} map={map} />
+              <NoeudArbre personne={pere} profondeur={profondeur + 1} map={map} unions={unions} />
             ) : (
               <SlotVide enfantId={personne.id} role="pere" />
             )}
           </div>
           <div className="arbre-enfant flex flex-col items-center">
             {mere ? (
-              <NoeudArbre personne={mere} profondeur={profondeur + 1} map={map} />
+              <NoeudArbre personne={mere} profondeur={profondeur + 1} map={map} unions={unions} />
             ) : (
               <SlotVide enfantId={personne.id} role="mere" />
             )}

@@ -1061,6 +1061,7 @@
       "sectionConjoints": "Spouse(s)",
       "sectionEnfants": "Children",
       "sectionFratrie": "Siblings",
+      "sectionFratrieEtConjoints": "Siblings & spouse(s)",
       "aucunConjoint": "No spouse recorded.",
       "aucunEnfant": "No children recorded.",
       "aucuneFratrie": "No siblings recorded.",
