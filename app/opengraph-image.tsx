@@ -48,7 +48,7 @@ export default function OpengraphImage() {
               display: "flex",
             }}
           >
-            Gestion commerciale multi-entreprises
+            Entreprise, association, vie personnelle - un seul espace
           </div>
           <div
             style={{

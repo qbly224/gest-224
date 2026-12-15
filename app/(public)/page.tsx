@@ -29,6 +29,8 @@ const CLES_FONCTIONNALITES_ASSOCIATION = ["membres", "reunions", "finances", "eq
 
 const CLES_FONCTIONNALITES_PERSONNEL = ["organisation", "finances", "famille", "sante"] as const;
 
+const CLES_FAQ = ["gratuit", "plusieursEspaces", "donnees", "export", "resiliation"] as const;
+
 export default async function AccueilPage() {
   const session = await getSession();
   if (session) {
@@ -39,8 +41,24 @@ export default async function AccueilPage() {
   const tPlans = await getTranslations("plans");
   const nbDocuments = await prisma.document.count();
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: CLES_FAQ.map((cle) => ({
+      "@type": "Question",
+      name: t(`faq.${cle}.question`),
+      acceptedAnswer: { "@type": "Answer", text: t(`faq.${cle}.reponse`) },
+    })),
+  };
+
   return (
     <main>
+      {/* Schéma FAQPage : rich snippet Google pour les questions ci-dessous
+          (section "faqTitre" plus bas). */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -211,6 +229,25 @@ export default async function AccueilPage() {
             </Link>
             {t("personnelNotePart2")}
           </p>
+        </div>
+      </section>
+
+      <section className="border-t border-encre/10 py-16">
+        <div className="mx-auto max-w-2xl px-6">
+          <h2 className="text-center font-titre text-2xl text-encre">{t("faqTitre")}</h2>
+          <div className="mt-8 divide-y divide-encre/10">
+            {CLES_FAQ.map((cle) => (
+              <details key={cle} className="group py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-sans text-sm font-medium text-encre">
+                  {t(`faq.${cle}.question`)}
+                  <span className="shrink-0 text-encre/50 transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 font-sans text-sm text-encre/70">{t(`faq.${cle}.reponse`)}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

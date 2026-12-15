@@ -24,6 +24,11 @@ export const metadata: Metadata = {
     siteName: "UniGest",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "UniGest",
+    description: "Toute votre vie, mieux organisée.",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

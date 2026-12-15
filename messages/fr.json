@@ -116,7 +116,30 @@
       "associationNotePart2": ".",
       "personnelNotePart1": "Pour un usage personnel, UniGest est toujours gratuit et illimité — ",
       "personnelNoteLien": "créer mon espace personnel",
-      "personnelNotePart2": "."
+      "personnelNotePart2": ".",
+      "faqTitre": "Questions fréquentes",
+      "faq": {
+        "gratuit": {
+          "question": "Est-ce vraiment gratuit ?",
+          "reponse": "L'espace Personnel est gratuit et illimité, sans carte bancaire. Les plans Entreprise et Association incluent un mois d'essai gratuit avant tout paiement."
+        },
+        "plusieursEspaces": {
+          "question": "Puis-je avoir un espace personnel et un espace professionnel avec le même compte ?",
+          "reponse": "Oui : un même identifiant peut être rattaché à plusieurs espaces (personnel, entreprise, association) et basculer de l'un à l'autre depuis la barre latérale, sans se reconnecter."
+        },
+        "donnees": {
+          "question": "Mes données sont-elles en sécurité ?",
+          "reponse": "Vos données sont hébergées en Europe. Les informations les plus sensibles, comme la santé, bénéficient d'un chiffrement applicatif dédié et d'une activation volontaire."
+        },
+        "export": {
+          "question": "Puis-je exporter mes données ?",
+          "reponse": "Oui, un export CSV est disponible pour vos clients, votre catalogue, vos dépenses, vos recettes et vos rapports financiers."
+        },
+        "resiliation": {
+          "question": "Puis-je changer de plan ou résilier à tout moment ?",
+          "reponse": "Oui, sans engagement : vous changez de plan ou résiliez depuis la page Abonnement, à tout moment."
+        }
+      }
     },
     "aPropos": {
       "titre": "Pourquoi UniGest",

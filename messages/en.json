@@ -116,7 +116,30 @@
       "associationNotePart2": ".",
       "personnelNotePart1": "For personal use, UniGest is always free and unlimited — ",
       "personnelNoteLien": "create my personal space",
-      "personnelNotePart2": "."
+      "personnelNotePart2": ".",
+      "faqTitre": "Frequently asked questions",
+      "faq": {
+        "gratuit": {
+          "question": "Is it really free?",
+          "reponse": "The Personal space is free and unlimited, no card required. Business and Association plans include a one-month free trial before any payment."
+        },
+        "plusieursEspaces": {
+          "question": "Can I have a personal space and a business space with the same account?",
+          "reponse": "Yes: the same login can be linked to several spaces (personal, business, association) and switch between them from the sidebar, with no need to sign in again."
+        },
+        "donnees": {
+          "question": "Is my data secure?",
+          "reponse": "Your data is hosted in Europe. The most sensitive information, such as health data, gets dedicated application-level encryption and opt-in activation."
+        },
+        "export": {
+          "question": "Can I export my data?",
+          "reponse": "Yes, a CSV export is available for your clients, catalog, expenses, income and financial reports."
+        },
+        "resiliation": {
+          "question": "Can I change plan or cancel at any time?",
+          "reponse": "Yes, with no commitment: you change plan or cancel from the Subscription page, at any time."
+        }
+      }
     },
     "aPropos": {
       "titre": "Why UniGest",
