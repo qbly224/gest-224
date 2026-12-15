@@ -76,13 +76,10 @@ export async function signUp(
   }
 
   const data = parsed.data;
-  // Un compte association n'a qu'un seul plan payant, sans palier (cf.
-  // lib/plans.ts, limitesEffectives) : jamais gratuit ni Pro, quel que
-  // soit ce que le formulaire a soumis - imposé ici, pas seulement côté
-  // UI (components/auth/signup-form.tsx).
-  if (data.typeCompte === "association") {
-    data.plan = "starter";
-  }
+  // Une association choisit désormais entre Gratuit (limité) et Starter
+  // (illimité), comme une entreprise - cf. lib/plans.ts, limitesEffectives
+  // et components/auth/signup-form.tsx, même sélecteur de plan pour les
+  // deux types de compte.
   // Un compte particulier est toujours gratuit et illimité (cf.
   // lib/plans.ts : limitesEffectives) - jamais de Checkout Stripe déclenché
   // pour ce type de compte (cf. plus bas, "if (data.plan !== "gratuit")").

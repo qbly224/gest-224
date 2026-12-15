@@ -8,7 +8,7 @@ import { initialActionState } from "@/lib/actions/types";
 import { FieldError } from "@/components/forms/field-error";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { ledgerInputClass, ledgerLabelClass, ledgerSelectClass, ledgerErrorClass } from "@/lib/auth-ui";
-import { LISTE_PLANS, PLANS } from "@/lib/plans";
+import { LISTE_PLANS } from "@/lib/plans";
 import type { PlanAbonnement } from "@prisma/client";
 
 type TypeCompte = "entreprise" | "association" | "particulier";
@@ -24,7 +24,7 @@ export function SignUpForm({
   const tPlans = useTranslations("plans");
   const [state, formAction] = useActionState(signUp, initialActionState);
   const [plan, setPlan] = useState<PlanAbonnement>(
-    typeCompteInitial === "association" ? "starter" : planInitial
+    typeCompteInitial === "particulier" ? "gratuit" : planInitial
   );
   const [typeCompte, setTypeCompte] = useState<TypeCompte>(typeCompteInitial);
 
@@ -41,12 +41,11 @@ export function SignUpForm({
               type="button"
               onClick={() => {
                 setTypeCompte(tc);
-                // Un compte association n'a qu'un seul plan, payant, sans
-                // palier ; un compte particulier est toujours gratuit (cf.
+                // Un compte particulier est toujours gratuit (cf.
                 // lib/plans.ts, limitesEffectives) : pas de choix de plan à
-                // faire dans les deux cas, contrairement à une entreprise.
-                if (tc === "association") setPlan("starter");
-                else if (tc === "particulier") setPlan("gratuit");
+                // faire. Entreprise et association partagent le même
+                // sélecteur Gratuit/Starter juste en dessous.
+                if (tc === "particulier") setPlan("gratuit");
                 else setPlan(planInitial);
               }}
               className={`rounded-sm border px-3 py-2 text-center font-sans text-sm transition-colors ${
@@ -76,11 +75,11 @@ export function SignUpForm({
             <p className="mt-2 font-sans text-xs text-encre/75">{t("planParticulierDescription")}</p>
           </div>
         </fieldset>
-      ) : typeCompte === "entreprise" ? (
+      ) : (
         <fieldset className="space-y-2">
           <legend className="font-titre text-lg text-encre">{t("plan")}</legend>
           <input type="hidden" name="plan" value={plan} />
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {LISTE_PLANS.map((p) => (
               <button
                 key={p.id}
@@ -108,28 +107,6 @@ export function SignUpForm({
           {plan !== "gratuit" && (
             <p className="font-sans text-xs text-encre/75">{t("essaiGratuit")}</p>
           )}
-        </fieldset>
-      ) : (
-        <fieldset className="space-y-2">
-          <legend className="font-titre text-lg text-encre">{t("plan")}</legend>
-          <input type="hidden" name="plan" value="starter" />
-          <div className="rounded-sm border border-encre bg-encre px-4 py-4 text-center text-ivoire">
-            <p className="font-sans text-sm font-medium">{t("planAssociationTitre")}</p>
-            <p className="mt-1 font-mono text-2xl">
-              {PLANS.starter.prixMensuel} €
-              <span className="font-sans text-sm text-ivoire/80">{t("parMois")}</span>
-            </p>
-            <span className="mt-3 inline-block rounded-full border border-ivoire/50 px-3 py-1 font-sans text-xs font-medium">
-              {t("planAssociationBadge")}
-            </span>
-            <p className="mt-3 font-sans text-xs text-ivoire/85">{t("planAssociationDescription")}</p>
-          </div>
-          <p className="font-sans text-xs text-encre/75">
-            <Link href="/tarifs" className="underline">
-              {t("comparerPlans")}
-            </Link>{" "}
-            - {t("modifiablePlus")}
-          </p>
         </fieldset>
       )}
 

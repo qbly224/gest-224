@@ -111,7 +111,7 @@
         }
       },
       "essaiGratuitBadge": "1 mois gratuit",
-      "associationNotePart1": "Vous gérez une association ? Un plan unique à 19 €/mois, 1 mois d'essai gratuit — ",
+      "associationNotePart1": "Vous gérez une association ? Les mêmes plans Gratuit et Starter s'appliquent, avec 1 mois d'essai gratuit sur Starter — ",
       "associationNoteLien": "voir le détail",
       "associationNotePart2": ".",
       "personnelNotePart1": "Pour un usage personnel, UniGest est toujours gratuit et illimité — ",
@@ -151,7 +151,7 @@
       "p2": "Pour les entreprises, nous construisons une plateforme qui prend en charge la chaîne documentaire complète - du devis à la facture, en passant par le bon de commande, le bon de livraison, la facture d'acompte et l'avoir - dans le respect des règles françaises et européennes de facturation : numérotation séquentielle sans trou, mentions légales obligatoires, gestion de la franchise en base de TVA (art. 293 B du CGI), pénalités de retard.",
       "p3": "À cela s'ajoute une comptabilité simplifiée : les recettes se génèrent automatiquement lorsqu'une facture est marquée payée, les dépenses se saisissent en quelques clics, et un tableau de bord donne une vue claire du solde et de l'activité mensuelle - sans transformer l'utilisateur en comptable.",
       "sousTitreAssociation": "Et pour les associations ?",
-      "p4": "Une association loi 1901 peut choisir ce même compte dès l'inscription : gestion des membres et de leur statut, suivi des cotisations avec génération automatique de reçus, organisation des réunions avec inscriptions et suivi des présences, dons et subventions, budget prévisionnel comparé au réalisé, et un rapport financier dédié. Un seul plan, sans palier, qui donne accès à l'ensemble des fonctionnalités une fois l'abonnement actif - avec un mois d'essai gratuit, comme pour un compte entreprise.",
+      "p4": "Une association loi 1901 peut choisir ce même compte dès l'inscription : gestion des membres et de leur statut, suivi des cotisations avec génération automatique de reçus, organisation des réunions avec inscriptions et suivi des présences, dons et subventions, budget prévisionnel comparé au réalisé, et un rapport financier dédié. Comme pour un compte entreprise, deux plans sont proposés : Gratuit (fonctionnalités limitées) et Starter (accès illimité à tout, avec un mois d'essai gratuit).",
       "p5": "Plusieurs personnes peuvent gérer le même compte association, chacune avec un rôle adapté - président, trésorier, en charge de la communication ou secrétaire - pour que chacune n'accède qu'à ce qui la concerne. Les annonces se diffusent par email à tous les membres actifs, et les documents importants (statuts, règlement intérieur, procès-verbaux, rapports d'activité) se conservent dans une archive dédiée, classée par catégorie.",
       "sousTitreRoadmap": "Toujours en mouvement",
       "p6": "UniGest génère déjà des factures au format Factur-X (PDF/A-3 avec XML CII embarqué), l'un des formats de facturation électronique reconnus par l'administration fiscale française. La transmission via une Plateforme de Dématérialisation Partenaire (PDP), nécessaire à la réforme complète de la facturation électronique interentreprises, fait partie de notre feuille de route."
@@ -163,10 +163,12 @@
       "parMois": "/ mois",
       "choisir": "Choisir {plan}",
       "changementLibre": "Vous pourrez changer de plan à tout moment depuis votre espace.",
-      "metaDescription": "Découvrez les tarifs de UniGest : un espace personnel gratuit et illimité, trois plans pour les entreprises et un plan unique illimité pour les associations, avec un mois d'essai gratuit.",
+      "metaDescription": "Découvrez les tarifs de UniGest : deux plans, Gratuit et Starter, valables pour une entreprise, une association ou un usage personnel (toujours gratuit et illimité), avec un mois d'essai gratuit sur Starter.",
       "essaiGratuitBadge": "1 mois gratuit",
       "toujoursGratuitBadge": "Toujours gratuit",
-      "planLabelAssociation": "Association"
+      "noteUniversNotePart1": "Ces deux plans s'appliquent aussi bien à une entreprise qu'à une association. Pour un usage personnel, UniGest reste toujours gratuit et illimité — ",
+      "noteUniversNoteLien": "créer mon espace personnel",
+      "noteUniversNotePart2": "."
     },
     "legal": {
       "misAJourLabel": "Dernière mise à jour :",
@@ -218,7 +220,7 @@
       "s5Corps": "En cas d'échec de paiement par carte ou de non-validation d'un paiement en espèces, l'accès aux fonctionnalités de création de nouveaux documents peut être suspendu ; les données existantes restent consultables. L'accès complet est rétabli dès régularisation du paiement.",
       "s6Titre": "6. Facturation",
       "s6Corps": "Les factures relatives à un abonnement payé par carte sont accessibles depuis le portail de facturation Stripe, disponible depuis la page Abonnement de l'espace utilisateur.",
-      "s2CorpsAssociation": "Pour un compte association, un seul plan est proposé (sans palier) : une fois l'abonnement actif, il donne accès à l'ensemble des fonctionnalités, avec un mois d'essai gratuit avant le premier prélèvement."
+      "s2CorpsAssociation": "Pour un compte association, deux plans sont proposés comme pour un compte entreprise : Gratuit (fonctionnalités limitées) et Starter (accès illimité à l'ensemble des fonctionnalités, avec un mois d'essai gratuit avant le premier prélèvement)."
     },
     "legalConfidentialite": {
       "titre": "Politique de confidentialité",
@@ -393,9 +395,6 @@
       "comparerPlans": "Comparer les plans",
       "modifiablePlus": "modifiable à tout moment depuis votre espace.",
       "essaiGratuit": "1 mois d'essai gratuit avant le premier prélèvement, sans engagement.",
-      "planAssociationTitre": "Plan unique, accès complet",
-      "planAssociationDescription": "Un seul plan pour les associations, sans palier ni limite : membres, cotisations, réunions, dépenses illimités une fois l'abonnement actif.",
-      "planAssociationBadge": "1 mois d'essai gratuit",
       "parMois": "/mois",
       "typeCompte": "Type de compte",
       "typeCompteEntreprise": "Entreprise",
@@ -468,47 +467,19 @@
     "gratuit": {
       "label": "Gratuit",
       "fonctionnalites": [
-        "4 documents par mois (devis, factures, etc.)",
-        "4 clients",
-        "4 générations de PDF par mois"
+        "Entreprise : 4 documents et 4 clients par mois (devis, factures, etc.)",
+        "Association : jusqu'à 10 membres",
+        "4 générations de PDF par mois",
+        "Personnel : toujours gratuit et illimité, inclus"
       ]
     },
     "starter": {
       "label": "Starter",
       "fonctionnalites": [
-        "50 documents par mois",
-        "100 clients",
-        "Toute la chaîne documentaire (devis à avoir)",
-        "Comptabilité simplifiée illimitée",
-        "Rapport complet (comptabilité + activité)"
-      ]
-    },
-    "pro": {
-      "label": "Pro",
-      "fonctionnalites": [
-        "Documents illimités",
-        "Clients illimités",
-        "Toute la chaîne documentaire (devis à avoir)",
-        "Comptabilité simplifiée illimitée",
-        "Rapport complet (comptabilité + activité)"
-      ]
-    },
-    "association": {
-      "label": "Association",
-      "fonctionnalites": [
-        "Membres et cotisations illimités",
-        "Réunions, présences et comptes-rendus",
-        "Dons, budget et rapport financier",
-        "Équipe multi-rôles et communication"
-      ]
-    },
-    "particulier": {
-      "label": "Particulier",
-      "fonctionnalites": [
-        "Tous les modules, sans limite",
-        "Organisation, finances, famille, santé...",
-        "Chiffrement renforcé des données sensibles",
-        "Toujours gratuit, aucune carte bancaire"
+        "Entreprise : documents et clients illimités, chaîne documentaire complète",
+        "Association : membres, cotisations et réunions illimités",
+        "Comptabilité simplifiée et rapport complet illimités",
+        "Personnel : toujours gratuit et illimité, inclus"
       ]
     }
   },
@@ -1937,10 +1908,7 @@
       "parMois": "/ mois",
       "repasserGratuit": "Repasser au gratuit",
       "payerCarte": "Payer par carte",
-      "payerEspeces": "Payer en espèces / virement",
-      "planAssociationTitre": "Plan unique association",
-      "planAssociationDescription": "Accès illimité à tous les modules (membres, cotisations, réunions, dépenses) sans palier, une fois l'abonnement actif.",
-      "planAssociationBadge": "1 mois d'essai gratuit"
+      "payerEspeces": "Payer en espèces / virement"
     },
     "admin": {
       "titre": "Administration de la plateforme",

@@ -1,7 +1,9 @@
 import { z } from "zod";
 
 export const regimeTvaSchema = z.enum(["normal", "franchise"]);
-export const planSchema = z.enum(["gratuit", "starter", "pro"]);
+// "pro" retiré de la vente (cf. lib/plans.ts) : plus accepté en entrée,
+// même si la valeur reste dans l'enum Prisma pour les tenants existants.
+export const planSchema = z.enum(["gratuit", "starter"]);
 export const typeCompteSchema = z.enum(["entreprise", "association", "particulier"]);
 
 export const signUpSchema = z

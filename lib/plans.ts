@@ -27,29 +27,39 @@ export const PLANS: Record<PlanAbonnement, DefinitionPlan> = {
     limiteMembres: 10,
     rapportComplet: false,
     fonctionnalites: [
-      "4 documents par mois (devis, factures, etc.)",
-      "4 clients",
+      "Entreprise : 4 documents et 4 clients par mois (devis, factures, etc.)",
+      "Association : jusqu'à 10 membres",
       "4 générations de PDF par mois",
+      "Personnel : toujours gratuit et illimité, inclus",
     ],
   },
+  // Un seul plan payant, désormais : accès complet et illimité, quel que
+  // soit l'univers (Entreprise, Association ou Personnel - ce dernier déjà
+  // gratuit et illimité par ailleurs, cf. limitesEffectives). Le plan Pro
+  // à 49 €, qui ne faisait que lever les paliers du Starter, est retiré de
+  // la vente : garder deux paliers payants n'avait plus de sens une fois
+  // Starter lui-même rendu illimité pour tout le monde.
   starter: {
     id: "starter",
     label: "Starter",
     prixMensuel: 19,
-    limiteDocumentsParMois: 50,
-    limiteClients: 100,
+    limiteDocumentsParMois: null,
+    limiteClients: null,
     limiteDepensesParMois: null,
     limitePdfParMois: null,
-    limiteMembres: 150,
+    limiteMembres: null,
     rapportComplet: true,
     fonctionnalites: [
-      "50 documents par mois",
-      "100 clients",
-      "Toute la chaîne documentaire (devis à avoir)",
-      "Comptabilité simplifiée illimitée",
-      "Rapport complet (comptabilité + activité)",
+      "Entreprise : documents et clients illimités, chaîne documentaire complète",
+      "Association : membres, cotisations et réunions illimités",
+      "Comptabilité simplifiée et rapport complet illimités",
+      "Personnel : toujours gratuit et illimité, inclus",
     ],
   },
+  // Conservé uniquement pour la compatibilité du type Prisma PlanAbonnement
+  // (qui garde la valeur "pro" en base - PostgreSQL ne permet pas de
+  // retirer une valeur d'enum sans recréer le type) : plus jamais proposé
+  // à la vente, cf. LISTE_PLANS ci-dessous.
   pro: {
     id: "pro",
     label: "Pro",
@@ -60,48 +70,28 @@ export const PLANS: Record<PlanAbonnement, DefinitionPlan> = {
     limitePdfParMois: null,
     limiteMembres: null,
     rapportComplet: true,
-    fonctionnalites: [
-      "Documents illimités",
-      "Clients illimités",
-      "Toute la chaîne documentaire (devis à avoir)",
-      "Comptabilité simplifiée illimitée",
-      "Rapport complet (comptabilité + activité)",
-    ],
+    fonctionnalites: [],
   },
 };
 
-export const LISTE_PLANS = [PLANS.gratuit, PLANS.starter, PLANS.pro];
+export const LISTE_PLANS = [PLANS.gratuit, PLANS.starter];
 
 export function estPlanValide(value: string): value is PlanAbonnement {
   return value === "gratuit" || value === "starter" || value === "pro";
 }
 
 /**
- * Limites réellement applicables à un tenant : pour un compte association
- * ayant payé (ou en cours d'essai gratuit - les deux mettent
- * paiementValide=true et plan="starter" dès le webhook
- * checkout.session.completed, cf. app/api/stripe/webhook/route.ts),
- * l'accès est illimité quel que soit le plan Starter facturé en arrière-
- * plan - une association ne choisit pas de palier, seulement si elle
- * paie ou non. Tant que le paiement n'a pas été initié (plan encore
- * "gratuit"), les limites du plan gratuit s'appliquent normalement.
+ * Limites réellement applicables à un tenant. Le plan Starter étant
+ * désormais illimité pour tous les univers (cf. PLANS.starter plus haut),
+ * seul le cas du compte particulier reste un cas particulier : toujours
+ * gratuit et illimité, quel que soit `tenant.plan` (cf. lib/actions/auth.ts :
+ * signUp force plan="gratuit" pour ce type de compte, jamais de Checkout
+ * Stripe).
  */
 export function limitesEffectives(tenant: {
   plan: PlanAbonnement;
   typeCompte: TypeCompte;
 }): DefinitionPlan {
-  if (tenant.typeCompte === "association" && tenant.plan !== "gratuit") {
-    return {
-      ...PLANS[tenant.plan],
-      limiteDocumentsParMois: null,
-      limiteClients: null,
-      limiteDepensesParMois: null,
-      limitePdfParMois: null,
-      limiteMembres: null,
-    };
-  }
-  // Toujours gratuit et illimité (cf. lib/actions/auth.ts : signUp force
-  // plan="gratuit" pour ce type de compte, jamais de Checkout Stripe).
   if (tenant.typeCompte === "particulier") {
     return {
       ...PLANS.gratuit,
@@ -123,6 +113,5 @@ export function limitesEffectives(tenant: {
  */
 export function stripePriceId(plan: PlanAbonnement): string | null {
   if (plan === "starter") return process.env.STRIPE_PRICE_STARTER || null;
-  if (plan === "pro") return process.env.STRIPE_PRICE_PRO || null;
   return null;
 }

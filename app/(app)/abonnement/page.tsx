@@ -4,7 +4,7 @@ import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { compterDocumentsMoisCourant } from "@/lib/documents/usage";
 import { compterDepensesMoisCourant } from "@/lib/comptabilite/agregats";
-import { LISTE_PLANS, PLANS, limitesEffectives } from "@/lib/plans";
+import { LISTE_PLANS, limitesEffectives } from "@/lib/plans";
 import {
   choisirPlanPaye,
   demanderPlanEspeces,
@@ -134,48 +134,7 @@ export default async function AbonnementPage({
         )}
       </div>
 
-      {estAssociation ? (
-        <div className="mt-8 max-w-sm">
-          <div className="flex flex-col rounded-sm border border-encre bg-encre/5 p-6">
-            <h2 className="font-titre text-xl text-encre">{t("planAssociationTitre")}</h2>
-            <p className="mt-2 font-mono text-2xl text-encre">
-              {PLANS.starter.prixMensuel} €
-              <span className="font-sans text-sm text-encre/75"> {t("parMois")}</span>
-            </p>
-            <span className="mt-2 inline-block w-fit rounded-full border border-encre/40 px-3 py-1 font-sans text-xs font-medium text-encre">
-              {t("planAssociationBadge")}
-            </span>
-            <p className="mt-2 font-sans text-sm text-encre/80">{t("planAssociationDescription")}</p>
-            {tenant.plan === "gratuit" ? (
-              <div className="mt-6 space-y-2">
-                <form action={choisirPlanPaye}>
-                  <input type="hidden" name="plan" value="starter" />
-                  <button
-                    type="submit"
-                    className="w-full rounded-sm bg-encre px-4 py-2 font-sans text-sm font-medium text-ivoire hover:bg-encre-light"
-                  >
-                    {t("payerCarte")}
-                  </button>
-                </form>
-                <form action={demanderPlanEspeces}>
-                  <input type="hidden" name="plan" value="starter" />
-                  <button
-                    type="submit"
-                    className="w-full rounded-sm border border-encre/30 px-4 py-2 font-sans text-sm text-encre hover:bg-encre/5"
-                  >
-                    {t("payerEspeces")}
-                  </button>
-                </form>
-              </div>
-            ) : (
-              <span className="mt-6 inline-block w-full rounded-sm bg-encre px-4 py-2 text-center font-mono text-xs uppercase text-ivoire opacity-60">
-                {t("planActuelBadge")}
-              </span>
-            )}
-          </div>
-        </div>
-      ) : (
-      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
         {LISTE_PLANS.map((plan) => {
           const estActuel = plan.id === tenant.plan;
           return (
@@ -249,7 +208,6 @@ export default async function AbonnementPage({
           );
         })}
       </div>
-      )}
     </div>
   );
 }

@@ -111,7 +111,7 @@
         }
       },
       "essaiGratuitBadge": "1 month free",
-      "associationNotePart1": "Running an association? A single plan at €19/month, 1-month free trial — ",
+      "associationNotePart1": "Running an association? The same Free and Starter plans apply, with a 1-month free trial on Starter — ",
       "associationNoteLien": "see the details",
       "associationNotePart2": ".",
       "personnelNotePart1": "For personal use, UniGest is always free and unlimited — ",
@@ -151,7 +151,7 @@
       "p2": "For businesses, we're building a platform that handles the full document chain - from quote to invoice, through purchase orders, delivery notes, deposit invoices and credit notes - in line with French and European invoicing rules: gapless sequential numbering, mandatory legal notices, VAT exemption handling (art. 293 B of the French tax code), late payment penalties.",
       "p3": "On top of that, simplified bookkeeping: revenue entries are generated automatically when an invoice is marked paid, expenses are logged in a few clicks, and a dashboard gives a clear view of the balance and monthly activity - without turning the user into an accountant.",
       "sousTitreAssociation": "And for associations?",
-      "p4": "A French non-profit association can choose this same account at signup: member management with status tracking, membership dues with automatic receipt generation, meeting organisation with sign-ups and attendance tracking, donations and grants, a projected budget compared against actuals, and a dedicated financial report. A single plan, no tiers, giving access to every feature once the subscription is active - with a one-month free trial, just like a business account.",
+      "p4": "A French non-profit association can choose this same account at signup: member management with status tracking, membership dues with automatic receipt generation, meeting organisation with sign-ups and attendance tracking, donations and grants, a projected budget compared against actuals, and a dedicated financial report. Just like a business account, two plans are offered: Free (limited features) and Starter (unlimited access to everything, with a one-month free trial).",
       "p5": "Several people can manage the same association account, each with a role that matches their responsibilities - president, treasurer, communications or secretary - so everyone only sees what concerns them. Announcements are emailed to every active member, and important documents (bylaws, internal rules, meeting minutes, activity reports) are kept in a dedicated archive, sorted by category.",
       "sousTitreRoadmap": "Always moving forward",
       "p6": "UniGest already generates invoices in the Factur-X format (PDF/A-3 with embedded CII XML), one of the e-invoicing formats recognised by the French tax authority. Transmission through a Partner Dematerialisation Platform (PDP), required for the full business-to-business e-invoicing reform, is part of our roadmap."
@@ -163,10 +163,12 @@
       "parMois": "/ month",
       "choisir": "Choose {plan}",
       "changementLibre": "You can change plans at any time from your account.",
-      "metaDescription": "Discover UniGest's pricing: a free unlimited personal space, three plans for businesses, and a single unlimited plan for associations, with a one-month free trial.",
+      "metaDescription": "Discover UniGest's pricing: two plans, Free and Starter, available for a business, an association or personal use (always free and unlimited), with a one-month free trial on Starter.",
       "essaiGratuitBadge": "1 month free",
       "toujoursGratuitBadge": "Always free",
-      "planLabelAssociation": "Association"
+      "noteUniversNotePart1": "Both plans apply to a business and an association alike. For personal use, UniGest is always free and unlimited — ",
+      "noteUniversNoteLien": "create my personal space",
+      "noteUniversNotePart2": "."
     },
     "legal": {
       "misAJourLabel": "Last updated:",
@@ -218,7 +220,7 @@
       "s5Corps": "In the event of a failed card payment or non-validation of a cash payment, access to features for creating new documents may be suspended; existing data remains accessible. Full access is restored as soon as payment is settled.",
       "s6Titre": "6. Invoicing",
       "s6Corps": "Invoices for a card-paid subscription are accessible from the Stripe billing portal, available from the Subscription page of the user workspace.",
-      "s2CorpsAssociation": "For an association account, a single plan is offered (no tiers): once the subscription is active, it gives access to every feature, with a one-month free trial before the first payment."
+      "s2CorpsAssociation": "For an association account, two plans are offered just like for a business account: Free (limited features) and Starter (unlimited access to every feature, with a one-month free trial before the first payment)."
     },
     "legalConfidentialite": {
       "titre": "Privacy Policy",
@@ -393,9 +395,6 @@
       "comparerPlans": "Compare plans",
       "modifiablePlus": "changeable at any time from your account.",
       "essaiGratuit": "1 month free trial before the first charge, no commitment.",
-      "planAssociationTitre": "Single plan, full access",
-      "planAssociationDescription": "A single plan for associations, no tiers, no limits: unlimited members, dues, meetings and expenses once the subscription is active.",
-      "planAssociationBadge": "1-month free trial",
       "parMois": "/month",
       "typeCompte": "Account type",
       "typeCompteEntreprise": "Company",
@@ -468,47 +467,19 @@
     "gratuit": {
       "label": "Free",
       "fonctionnalites": [
-        "4 documents per month (quotes, invoices, etc.)",
-        "4 clients",
-        "4 PDF generations per month"
+        "Business: 4 documents and 4 clients per month (quotes, invoices, etc.)",
+        "Association: up to 10 members",
+        "4 PDF generations per month",
+        "Personal: always free and unlimited, included"
       ]
     },
     "starter": {
       "label": "Starter",
       "fonctionnalites": [
-        "50 documents per month",
-        "100 clients",
-        "Full document chain (quote to credit note)",
-        "Unlimited simplified accounting",
-        "Full report (accounting + activity)"
-      ]
-    },
-    "pro": {
-      "label": "Pro",
-      "fonctionnalites": [
-        "Unlimited documents",
-        "Unlimited clients",
-        "Full document chain (quote to credit note)",
-        "Unlimited simplified accounting",
-        "Full report (accounting + activity)"
-      ]
-    },
-    "association": {
-      "label": "Association",
-      "fonctionnalites": [
-        "Unlimited members and dues",
-        "Meetings, attendance and minutes",
-        "Donations, budget and financial report",
-        "Multi-role team and communication"
-      ]
-    },
-    "particulier": {
-      "label": "Personal",
-      "fonctionnalites": [
-        "Every module, unlimited",
-        "Organization, finances, family, health...",
-        "Stronger encryption for sensitive data",
-        "Always free, no credit card"
+        "Business: unlimited documents and clients, full document chain",
+        "Association: unlimited members, dues and meetings",
+        "Unlimited simplified accounting and full report",
+        "Personal: always free and unlimited, included"
       ]
     }
   },
@@ -1937,10 +1908,7 @@
       "parMois": "/ month",
       "repasserGratuit": "Switch back to free",
       "payerCarte": "Pay by card",
-      "payerEspeces": "Pay by cash / bank transfer",
-      "planAssociationTitre": "Single association plan",
-      "planAssociationDescription": "Unlimited access to every module (members, dues, meetings, expenses) with no tiers, once the subscription is active.",
-      "planAssociationBadge": "1-month free trial"
+      "payerEspeces": "Pay by cash / bank transfer"
     },
     "admin": {
       "titre": "Platform administration",
