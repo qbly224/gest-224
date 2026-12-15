@@ -91,7 +91,7 @@ export async function updateLigneBudget(
   });
 
   revalidatePath("/budget");
-  return { success: true };
+  redirect(withToast(`/budget?annee=${data.annee}`, "Ligne de budget modifiée."));
 }
 
 const MODELE_LIGNES: { categorie: string; type: "recette" | "depense" }[] = [

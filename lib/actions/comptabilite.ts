@@ -155,8 +155,10 @@ export async function supprimerDepense(depenseId: string): Promise<void> {
 /**
  * Pièce jointe (facture, reçu...) ajoutée à une dépense comme preuve et
  * pour le suivi - cf. lib/depense-pieces-jointes.ts pour les types/taille
- * autorisés. Ne redirige pas : reste sur la page de modification pour que
- * l'utilisateur puisse enchaîner plusieurs pièces jointes.
+ * autorisés. Redirige vers cette même page de modification (toast de
+ * passage) plutôt que de rester en place sans retour visuel : l'utilisateur
+ * peut toujours enchaîner plusieurs pièces jointes, juste avec une
+ * confirmation à chaque fois.
  */
 export async function ajouterPieceJointeDepense(
   depenseId: string,
@@ -205,7 +207,7 @@ export async function ajouterPieceJointeDepense(
   });
 
   revalidatePath(`/depenses/${depenseId}/modifier`);
-  return { success: true };
+  redirect(withToast(`/depenses/${depenseId}/modifier`, "Pièce jointe ajoutée."));
 }
 
 export async function supprimerPieceJointeDepense(pieceId: string): Promise<void> {

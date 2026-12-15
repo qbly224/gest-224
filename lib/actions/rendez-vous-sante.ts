@@ -76,7 +76,7 @@ export async function updateRendezVousSante(
 
   revalidatePath("/sante");
   revalidatePath(`/sante/${rdvId}`);
-  return { success: true };
+  redirect(withToast("/sante", "Rendez-vous modifié."));
 }
 
 export async function supprimerRendezVousSante(rdvId: string): Promise<void> {

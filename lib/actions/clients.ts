@@ -136,7 +136,7 @@ export async function updateClient(
 
   revalidatePath("/clients");
   revalidatePath(`/clients/${clientId}`);
-  return { success: true };
+  redirect(withToast(`/clients/${clientId}`, "Client modifié."));
 }
 
 export async function toggleClientActif(clientId: string): Promise<void> {

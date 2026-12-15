@@ -76,7 +76,7 @@ export async function updateVetement(
 
   revalidatePath("/garde-robe");
   revalidatePath(`/garde-robe/${vetementId}`);
-  return { success: true };
+  redirect(withToast("/garde-robe", "Vêtement modifié."));
 }
 
 export async function supprimerVetement(vetementId: string): Promise<void> {

@@ -73,7 +73,7 @@ export async function updateActifPatrimonial(
 
   revalidatePath("/patrimoine");
   revalidatePath(`/patrimoine/${actifId}`);
-  return { success: true };
+  redirect(withToast(`/patrimoine/${actifId}`, "Actif modifié."));
 }
 
 export async function supprimerActifPatrimonial(actifId: string): Promise<void> {
@@ -119,7 +119,7 @@ export async function ajouterValeurHistorique(
   });
 
   revalidatePath(`/patrimoine/${actifId}`);
-  return { success: true };
+  redirect(withToast(`/patrimoine/${actifId}`, "Valeur ajoutée."));
 }
 
 export async function supprimerValeurHistorique(

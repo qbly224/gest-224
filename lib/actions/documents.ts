@@ -256,7 +256,7 @@ async function updateDocument(
 
   revalidatePath(BASE_PATH[type]);
   revalidatePath(`${BASE_PATH[type]}/${documentId}`);
-  return { success: true };
+  redirect(withToast(`${BASE_PATH[type]}/${documentId}`, `${TITRES_DOCUMENT[type]} modifié.`));
 }
 
 export async function updateDevis(documentId: string, prevState: ActionState, formData: FormData) {
@@ -352,7 +352,7 @@ export async function updateAvoir(
 
   revalidatePath("/avoirs");
   revalidatePath(`/avoirs/${documentId}`);
-  return { success: true };
+  redirect(withToast(`/avoirs/${documentId}`, "Avoir modifié."));
 }
 
 // --- Transitions de statut -------------------------------------------------

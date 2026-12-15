@@ -82,7 +82,7 @@ export async function updatePlante(
 
   revalidatePath("/jardinage");
   revalidatePath(`/jardinage/${planteId}`);
-  return { success: true };
+  redirect(withToast("/jardinage", "Plante modifiée."));
 }
 
 export async function supprimerPlante(planteId: string): Promise<void> {

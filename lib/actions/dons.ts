@@ -101,7 +101,7 @@ export async function updateDon(
 
   revalidatePath("/dons");
   revalidatePath(`/dons/${donId}`);
-  return { success: true };
+  redirect(withToast("/dons", "Don modifié."));
 }
 
 export async function supprimerDon(donId: string): Promise<void> {

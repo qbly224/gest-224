@@ -14,11 +14,6 @@ export function EspacePersonnelForm({ nomEspace }: { nomEspace: string }) {
 
   return (
     <form action={formAction} className="mt-6 space-y-4">
-      {state.success && (
-        <p className="rounded-sm bg-encre/10 px-3 py-2 font-sans text-sm text-encre">
-          {t("enregistreEspace")}
-        </p>
-      )}
       {state.error && (
         <p className="rounded-sm bg-red-50 px-3 py-2 font-sans text-sm text-red-700">
           {state.error}

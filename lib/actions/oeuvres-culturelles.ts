@@ -82,7 +82,7 @@ export async function updateOeuvreCulturelle(
 
   revalidatePath("/culture");
   revalidatePath(`/culture/${oeuvreId}`);
-  return { success: true };
+  redirect(withToast("/culture", "Œuvre modifiée."));
 }
 
 export async function supprimerOeuvreCulturelle(oeuvreId: string): Promise<void> {

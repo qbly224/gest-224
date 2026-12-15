@@ -79,7 +79,7 @@ export async function updateObjetPersonnel(
 
   revalidatePath("/achats");
   revalidatePath(`/achats/${objetId}`);
-  return { success: true };
+  redirect(withToast("/achats", "Objet modifié."));
 }
 
 export async function supprimerObjetPersonnel(objetId: string): Promise<void> {

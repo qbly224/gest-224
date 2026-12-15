@@ -93,7 +93,7 @@ export async function updateReunion(
 
   revalidatePath("/reunions");
   revalidatePath(`/reunions/${reunionId}`);
-  return { success: true };
+  redirect(withToast(`/reunions/${reunionId}`, "Réunion modifiée."));
 }
 
 export async function supprimerReunion(reunionId: string): Promise<void> {

@@ -76,7 +76,7 @@ export async function updateObjectifPersonnel(
 
   revalidatePath("/objectifs");
   revalidatePath(`/objectifs/${objectifId}`);
-  return { success: true };
+  redirect(withToast("/objectifs", "Objectif modifié."));
 }
 
 const MODELE_OBJECTIFS = [

@@ -1,9 +1,11 @@
 "use server";
 
 import QRCode from "qrcode";
+import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireSession, verifyPassword, hashPassword } from "@/lib/auth";
 import { enregistrerAudit } from "@/lib/audit";
+import { withToast } from "@/lib/toast";
 import {
   genererSecretTotp,
   verifierCodeTotp,
@@ -115,7 +117,7 @@ export async function desactiver2fa(
     entiteId: user.id,
   });
 
-  return { success: true };
+  redirect(withToast("/entreprise", "Authentification à deux facteurs désactivée."));
 }
 
 export async function regenererCodesSecours(

@@ -73,7 +73,7 @@ export async function updateBienSuccession(
 
   revalidatePath("/succession");
   revalidatePath(`/succession/${bienId}`);
-  return { success: true };
+  redirect(withToast("/succession", "Bien modifié."));
 }
 
 export async function supprimerBienSuccession(bienId: string): Promise<void> {
@@ -157,7 +157,7 @@ export async function updatePersonneConfiance(
 
   revalidatePath("/succession");
   revalidatePath(`/succession/personnes/${personneId}`);
-  return { success: true };
+  redirect(withToast("/succession", "Personne de confiance modifiée."));
 }
 
 export async function supprimerPersonneConfiance(personneId: string): Promise<void> {

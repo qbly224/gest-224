@@ -120,7 +120,7 @@ export async function updateSuiviCycle(
 
   revalidatePath("/sante/feminine");
   revalidatePath(`/sante/feminine/${suiviId}`);
-  return { success: true };
+  redirect(withToast("/sante/feminine", "Suivi modifié."));
 }
 
 export async function supprimerSuiviCycle(suiviId: string): Promise<void> {

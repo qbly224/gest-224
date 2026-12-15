@@ -82,7 +82,7 @@ export async function updateContactPersonnel(
 
   revalidatePath("/contacts");
   revalidatePath(`/contacts/${contactId}`);
-  return { success: true };
+  redirect(withToast("/contacts", "Contact modifié."));
 }
 
 export async function supprimerContactPersonnel(contactId: string): Promise<void> {

@@ -76,7 +76,7 @@ export async function updateEvenementPersonnel(
 
   revalidatePath("/calendrier");
   revalidatePath(`/calendrier/${evenementId}`);
-  return { success: true };
+  redirect(withToast("/calendrier", "Événement modifié."));
 }
 
 export async function supprimerEvenementPersonnel(evenementId: string): Promise<void> {

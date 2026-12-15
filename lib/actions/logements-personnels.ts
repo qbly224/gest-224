@@ -73,7 +73,7 @@ export async function updateLogementPersonnel(
 
   revalidatePath("/logements");
   revalidatePath(`/logements/${logementId}`);
-  return { success: true };
+  redirect(withToast("/logements", "Logement modifié."));
 }
 
 export async function supprimerLogementPersonnel(logementId: string): Promise<void> {

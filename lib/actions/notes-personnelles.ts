@@ -70,7 +70,7 @@ export async function updateNotePersonnelle(
 
   revalidatePath("/notes");
   revalidatePath(`/notes/${noteId}`);
-  return { success: true };
+  redirect(withToast("/notes", "Note modifiée."));
 }
 
 export async function supprimerNotePersonnelle(noteId: string): Promise<void> {

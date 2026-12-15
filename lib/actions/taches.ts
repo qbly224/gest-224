@@ -76,7 +76,7 @@ export async function updateTache(
 
   revalidatePath("/taches");
   revalidatePath(`/taches/${tacheId}`);
-  return { success: true };
+  redirect(withToast("/taches", "Tâche modifiée."));
 }
 
 export async function supprimerTache(tacheId: string): Promise<void> {

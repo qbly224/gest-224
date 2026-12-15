@@ -86,7 +86,7 @@ export async function updateVehiculePersonnel(
 
   revalidatePath("/vehicules");
   revalidatePath(`/vehicules/${vehiculeId}`);
-  return { success: true };
+  redirect(withToast("/vehicules", "Véhicule modifié."));
 }
 
 export async function supprimerVehiculePersonnel(vehiculeId: string): Promise<void> {

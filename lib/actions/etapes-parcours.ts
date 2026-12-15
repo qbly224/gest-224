@@ -79,7 +79,7 @@ export async function updateEtapeParcours(
 
   revalidatePath("/carriere");
   revalidatePath(`/carriere/${etapeId}`);
-  return { success: true };
+  redirect(withToast("/carriere", "Étape modifiée."));
 }
 
 export async function supprimerEtapeParcours(etapeId: string): Promise<void> {

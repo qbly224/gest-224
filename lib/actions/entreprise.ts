@@ -126,7 +126,7 @@ export async function updateEntreprise(
   });
 
   revalidatePath("/entreprise");
-  return { success: true };
+  redirect(withToast("/entreprise", "Entreprise modifiée."));
 }
 
 /**
@@ -164,7 +164,7 @@ export async function renommerEspacePersonnel(
   });
 
   revalidatePath("/entreprise");
-  return { success: true };
+  redirect(withToast("/entreprise", "Espace renommé."));
 }
 
 export async function basculerRelancesActivees(): Promise<void> {

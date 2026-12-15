@@ -123,7 +123,7 @@ export async function updateCotisation(
 
   revalidatePath("/cotisations");
   revalidatePath(`/membres/${data.membreId}`);
-  return { success: true };
+  redirect(withToast("/cotisations", "Cotisation modifiée."));
 }
 
 export async function marquerCotisationPayee(cotisationId: string): Promise<void> {

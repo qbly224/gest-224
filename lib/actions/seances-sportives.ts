@@ -73,7 +73,7 @@ export async function updateSeanceSportive(
 
   revalidatePath("/sport");
   revalidatePath(`/sport/${seanceId}`);
-  return { success: true };
+  redirect(withToast("/sport", "Séance modifiée."));
 }
 
 export async function supprimerSeanceSportive(seanceId: string): Promise<void> {

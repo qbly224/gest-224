@@ -99,7 +99,7 @@ export async function updateArticle(
 
   revalidatePath("/catalogue");
   revalidatePath(`/catalogue/${articleId}`);
-  return { success: true };
+  redirect(withToast(`/catalogue/${articleId}`, "Article modifié."));
 }
 
 export async function toggleArticleActif(articleId: string): Promise<void> {

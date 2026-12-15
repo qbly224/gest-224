@@ -130,7 +130,7 @@ export async function updateMembre(
 
   revalidatePath("/membres");
   revalidatePath(`/membres/${membreId}`);
-  return { success: true };
+  redirect(withToast(`/membres/${membreId}`, "Membre modifié."));
 }
 
 export async function toggleMembreActif(membreId: string): Promise<void> {

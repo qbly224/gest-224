@@ -70,7 +70,7 @@ export async function updateAutomatisation(
 
   revalidatePath("/automatisations");
   revalidatePath(`/automatisations/${automatisationId}`);
-  return { success: true };
+  redirect(withToast("/automatisations", "Automatisation modifiée."));
 }
 
 export async function supprimerAutomatisation(automatisationId: string): Promise<void> {
