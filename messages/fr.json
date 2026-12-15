@@ -496,7 +496,15 @@
       "etapeIban": "Renseigner l'IBAN de l'entreprise",
       "etapeClient": "Ajouter un client",
       "etapeArticle": "Ajouter un article au catalogue",
-      "etapeDevis": "Créer votre premier devis"
+      "etapeDevis": "Créer votre premier devis",
+      "etapeMembre": "Ajouter un membre",
+      "etapeCotisation": "Enregistrer une cotisation",
+      "etapeReunion": "Planifier une réunion",
+      "etapeAnnonce": "Publier une annonce",
+      "etapeTache": "Créer une tâche",
+      "etapeDepense": "Suivre une dépense",
+      "etapeArbre": "Créer votre arbre généalogique",
+      "etapeObjectif": "Définir un objectif"
     },
     "dashboard": {
       "titre": "Tableau de bord",
@@ -542,6 +550,19 @@
       "objectifsEnCours": "Objectifs en cours",
       "aucunObjectif": "Aucun objectif en cours.",
       "creerObjectif": "Définir un objectif"
+    },
+    "notifications": {
+      "titre": "Notifications",
+      "aucune": "Rien à signaler pour l'instant.",
+      "facturesEnRetard": "{count, plural, one {# facture en retard de paiement} other {# factures en retard de paiement}}",
+      "facturesAcompteEnRetard": "{count, plural, one {# facture d'acompte en retard} other {# factures d'acompte en retard}}",
+      "chantiersEnRetard": "{count, plural, one {# chantier en retard} other {# chantiers en retard}}",
+      "cotisationsImpayees": "{count, plural, one {# cotisation impayée} other {# cotisations impayées}}",
+      "reunionsProches": "{count, plural, one {# réunion dans les 7 prochains jours} other {# réunions dans les 7 prochains jours}}",
+      "tachesEnRetard": "{count, plural, one {# tâche en retard} other {# tâches en retard}}",
+      "vehiculesEcheance": "{count, plural, one {# véhicule à vérifier (assurance/contrôle technique)} other {# véhicules à vérifier (assurance/contrôle technique)}}",
+      "rdvProches": "{count, plural, one {# rendez-vous santé dans les 7 prochains jours} other {# rendez-vous santé dans les 7 prochains jours}}",
+      "anniversairesProches": "{count, plural, one {# anniversaire dans les 7 prochains jours} other {# anniversaires dans les 7 prochains jours}}"
     },
     "calendrier": {
       "titre": "Calendrier",

@@ -496,7 +496,15 @@
       "etapeIban": "Add your company's IBAN",
       "etapeClient": "Add a client",
       "etapeArticle": "Add an item to the catalog",
-      "etapeDevis": "Create your first quote"
+      "etapeDevis": "Create your first quote",
+      "etapeMembre": "Add a member",
+      "etapeCotisation": "Record a membership due",
+      "etapeReunion": "Schedule a meeting",
+      "etapeAnnonce": "Publish an announcement",
+      "etapeTache": "Create a task",
+      "etapeDepense": "Track an expense",
+      "etapeArbre": "Create your family tree",
+      "etapeObjectif": "Set a goal"
     },
     "dashboard": {
       "titre": "Dashboard",
@@ -542,6 +550,19 @@
       "objectifsEnCours": "Goals in progress",
       "aucunObjectif": "No goals in progress.",
       "creerObjectif": "Set a goal"
+    },
+    "notifications": {
+      "titre": "Notifications",
+      "aucune": "Nothing to report for now.",
+      "facturesEnRetard": "{count, plural, one {# overdue invoice} other {# overdue invoices}}",
+      "facturesAcompteEnRetard": "{count, plural, one {# overdue deposit invoice} other {# overdue deposit invoices}}",
+      "chantiersEnRetard": "{count, plural, one {# overdue job} other {# overdue jobs}}",
+      "cotisationsImpayees": "{count, plural, one {# unpaid membership due} other {# unpaid membership dues}}",
+      "reunionsProches": "{count, plural, one {# meeting in the next 7 days} other {# meetings in the next 7 days}}",
+      "tachesEnRetard": "{count, plural, one {# overdue task} other {# overdue tasks}}",
+      "vehiculesEcheance": "{count, plural, one {# vehicle to check (insurance/inspection)} other {# vehicles to check (insurance/inspection)}}",
+      "rdvProches": "{count, plural, one {# health appointment in the next 7 days} other {# health appointments in the next 7 days}}",
+      "anniversairesProches": "{count, plural, one {# birthday in the next 7 days} other {# birthdays in the next 7 days}}"
     },
     "calendrier": {
       "titre": "Calendar",

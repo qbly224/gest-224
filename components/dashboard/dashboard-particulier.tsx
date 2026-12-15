@@ -6,6 +6,7 @@ import { obtenirLocale } from "@/i18n/request";
 import { calculerAgregatsFinancesPersonnelles } from "@/lib/comptabilite/agregats-personnels";
 import { MiniBarres, MiniDonut, BarreProgression } from "@/components/dashboard/mini-charts";
 import { ModuleLauncherPersonnel } from "@/components/dashboard/module-launcher-personnel";
+import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
 import type { SessionPayload } from "@/lib/session";
 
 const COULEUR_TACHES = "#187B6D";
@@ -15,6 +16,7 @@ const COULEURS_OBJECTIFS = ["#3446A5", "#187B6D", "#A65B18", "#8B5CF6"];
 export async function DashboardParticulier({ session }: { session: SessionPayload }) {
   const locale = await obtenirLocale();
   const t = await getTranslations("app.dashboard");
+  const tOnboarding = await getTranslations("app.onboarding");
 
   const [
     tenant,
@@ -24,6 +26,9 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
     prochainsEvenements,
     agregatsFinances,
     objectifsEnCours,
+    nbDepenses,
+    nbObjectifsTotal,
+    nbRacineArbre,
   ] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
     prisma.tache.count({
@@ -50,6 +55,9 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
       orderBy: { createdAt: "desc" },
       take: 4,
     }),
+    prisma.depense.count({ where: { tenantId: session.tenantId } }),
+    prisma.objectifPersonnel.count({ where: { tenantId: session.tenantId } }),
+    prisma.personneArbre.count({ where: { tenantId: session.tenantId, estMoi: true } }),
   ]);
 
   const tachesTerminees = tachesTotal - tachesAFaire;
@@ -60,6 +68,25 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
         <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
         <p className="mt-1 font-sans text-sm text-encre/70">{tenant.raisonSociale}</p>
       </div>
+
+      {!tenant.onboardingMasque && (
+        <OnboardingChecklist
+          etapes={[
+            { label: tOnboarding("etapeTache"), fait: tachesTotal > 0, href: "/taches/nouveau" },
+            { label: tOnboarding("etapeDepense"), fait: nbDepenses > 0, href: "/depenses" },
+            {
+              label: tOnboarding("etapeArbre"),
+              fait: nbRacineArbre > 0,
+              href: "/arbre-genealogique",
+            },
+            {
+              label: tOnboarding("etapeObjectif"),
+              fait: nbObjectifsTotal > 0,
+              href: "/objectifs/nouveau",
+            },
+          ]}
+        />
+      )}
 
       <ModuleLauncherPersonnel />
 

@@ -1,0 +1,184 @@
+import { getTranslations } from "next-intl/server";
+import { prisma } from "@/lib/prisma";
+import type { SessionPayload } from "@/lib/session";
+import type { TypeCompte } from "@prisma/client";
+
+export type NotificationItem = {
+  id: string;
+  label: string;
+  href: string;
+  urgente: boolean;
+};
+
+const JOURS_ALERTE_VEHICULE = 30;
+const JOURS_FENETRE = 7;
+
+function dansNJours(date: Date, maintenant: Date, jours: number): boolean {
+  const diffMs = date.getTime() - maintenant.getTime();
+  return diffMs >= 0 && diffMs <= jours * 24 * 60 * 60 * 1000;
+}
+
+function joursAvantAnniversaire(dateAnniversaire: Date, maintenant: Date): number {
+  const prochain = new Date(
+    maintenant.getFullYear(),
+    dateAnniversaire.getMonth(),
+    dateAnniversaire.getDate()
+  );
+  if (prochain < maintenant) prochain.setFullYear(maintenant.getFullYear() + 1);
+  return Math.floor((prochain.getTime() - maintenant.getTime()) / (1000 * 60 * 60 * 24));
+}
+
+// Centralise, pour la cloche de l'en-tête, des signaux déjà calculés
+// isolément ailleurs dans l'app (badges d'échéance véhicules, bannière de
+// factures en retard du tableau de bord Entreprise...) - mêmes seuils et
+// mêmes conditions Prisma, réutilisés tels quels plutôt que redéfinis.
+export async function obtenirNotifications(
+  session: SessionPayload,
+  typeCompte: TypeCompte
+): Promise<NotificationItem[]> {
+  const t = await getTranslations("app.notifications");
+  const maintenant = new Date();
+  const notifications: NotificationItem[] = [];
+
+  if (typeCompte === "entreprise") {
+    const [facturesEnRetard, facturesAcompteEnRetard, chantiersEnRetard] = await Promise.all([
+      prisma.document.count({
+        where: { tenantId: session.tenantId, type: "facture", statut: "envoye", dateEcheance: { lt: maintenant } },
+      }),
+      prisma.document.count({
+        where: {
+          tenantId: session.tenantId,
+          type: "facture_acompte",
+          statut: "envoye",
+          dateEcheance: { lt: maintenant },
+        },
+      }),
+      prisma.chantier.count({
+        where: {
+          tenantId: session.tenantId,
+          statut: { notIn: ["fait", "annule"] },
+          dateEcheance: { lt: maintenant },
+        },
+      }),
+    ]);
+    if (facturesEnRetard > 0) {
+      notifications.push({
+        id: "factures-retard",
+        label: t("facturesEnRetard", { count: facturesEnRetard }),
+        href: "/factures?enRetard=1",
+        urgente: true,
+      });
+    }
+    if (facturesAcompteEnRetard > 0) {
+      notifications.push({
+        id: "factures-acompte-retard",
+        label: t("facturesAcompteEnRetard", { count: facturesAcompteEnRetard }),
+        href: "/factures-acompte?enRetard=1",
+        urgente: true,
+      });
+    }
+    if (chantiersEnRetard > 0) {
+      notifications.push({
+        id: "chantiers-retard",
+        label: t("chantiersEnRetard", { count: chantiersEnRetard }),
+        href: "/chantiers",
+        urgente: false,
+      });
+    }
+    return notifications;
+  }
+
+  if (typeCompte === "association") {
+    const [cotisationsImpayees, reunionsAVenir] = await Promise.all([
+      prisma.cotisation.count({ where: { tenantId: session.tenantId, datePaiement: null } }),
+      prisma.reunion.findMany({
+        where: { tenantId: session.tenantId, date: { gte: maintenant } },
+        select: { date: true },
+      }),
+    ]);
+    const reunionsProches = reunionsAVenir.filter((r) => dansNJours(r.date, maintenant, JOURS_FENETRE)).length;
+    if (cotisationsImpayees > 0) {
+      notifications.push({
+        id: "cotisations-impayees",
+        label: t("cotisationsImpayees", { count: cotisationsImpayees }),
+        href: "/cotisations?statut=impayees",
+        urgente: false,
+      });
+    }
+    if (reunionsProches > 0) {
+      notifications.push({
+        id: "reunions-proches",
+        label: t("reunionsProches", { count: reunionsProches }),
+        href: "/reunions",
+        urgente: false,
+      });
+    }
+    return notifications;
+  }
+
+  // particulier
+  const [tachesEnRetard, vehicules, rendezVous, contacts] = await Promise.all([
+    prisma.tache.count({
+      where: { tenantId: session.tenantId, statut: { not: "terminee" }, echeance: { lt: maintenant } },
+    }),
+    prisma.vehiculePersonnel.findMany({
+      where: { tenantId: session.tenantId },
+      select: { dateAssurance: true, dateControleTechnique: true },
+    }),
+    prisma.rendezVousSante.findMany({
+      where: { tenantId: session.tenantId, date: { gte: maintenant } },
+      select: { date: true },
+    }),
+    prisma.contactPersonnel.findMany({
+      where: { tenantId: session.tenantId, dateAnniversaire: { not: null } },
+      select: { dateAnniversaire: true },
+    }),
+  ]);
+
+  if (tachesEnRetard > 0) {
+    notifications.push({
+      id: "taches-retard",
+      label: t("tachesEnRetard", { count: tachesEnRetard }),
+      href: "/taches",
+      urgente: true,
+    });
+  }
+
+  const vehiculesAlerte = vehicules.filter((v) =>
+    [v.dateAssurance, v.dateControleTechnique].some(
+      (d) => d && d.getTime() - maintenant.getTime() <= JOURS_ALERTE_VEHICULE * 24 * 60 * 60 * 1000
+    )
+  ).length;
+  if (vehiculesAlerte > 0) {
+    notifications.push({
+      id: "vehicules-echeance",
+      label: t("vehiculesEcheance", { count: vehiculesAlerte }),
+      href: "/vehicules",
+      urgente: false,
+    });
+  }
+
+  const rdvProches = rendezVous.filter((r) => dansNJours(r.date, maintenant, JOURS_FENETRE)).length;
+  if (rdvProches > 0) {
+    notifications.push({
+      id: "rdv-proches",
+      label: t("rdvProches", { count: rdvProches }),
+      href: "/sante",
+      urgente: false,
+    });
+  }
+
+  const anniversairesProches = contacts.filter(
+    (c) => c.dateAnniversaire && joursAvantAnniversaire(c.dateAnniversaire, maintenant) <= JOURS_FENETRE
+  ).length;
+  if (anniversairesProches > 0) {
+    notifications.push({
+      id: "anniversaires-proches",
+      label: t("anniversairesProches", { count: anniversairesProches }),
+      href: "/contacts",
+      urgente: false,
+    });
+  }
+
+  return notifications;
+}

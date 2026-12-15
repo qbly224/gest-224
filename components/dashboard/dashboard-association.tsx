@@ -4,27 +4,40 @@ import { prisma } from "@/lib/prisma";
 import { formatEuros, formatDate } from "@/lib/format";
 import { obtenirLocale } from "@/i18n/request";
 import { limitesEffectives } from "@/lib/plans";
+import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
 import type { SessionPayload } from "@/lib/session";
 
 export async function DashboardAssociation({ session }: { session: SessionPayload }) {
   const locale = await obtenirLocale();
   const t = await getTranslations("app.dashboard");
+  const tOnboarding = await getTranslations("app.onboarding");
 
-  const [tenant, nbMembresActifs, nbMembresTotal, cotisationsImpayees, prochainesReunions] =
-    await Promise.all([
-      prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
-      prisma.membre.count({ where: { tenantId: session.tenantId, actif: true } }),
-      prisma.membre.count({ where: { tenantId: session.tenantId } }),
-      prisma.cotisation.findMany({
-        where: { tenantId: session.tenantId, datePaiement: null },
-        select: { montant: true },
-      }),
-      prisma.reunion.findMany({
-        where: { tenantId: session.tenantId, date: { gte: new Date() } },
-        orderBy: { date: "asc" },
-        take: 5,
-      }),
-    ]);
+  const [
+    tenant,
+    nbMembresActifs,
+    nbMembresTotal,
+    cotisationsImpayees,
+    prochainesReunions,
+    nbCotisationsTotal,
+    nbReunionsTotal,
+    nbAnnonces,
+  ] = await Promise.all([
+    prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
+    prisma.membre.count({ where: { tenantId: session.tenantId, actif: true } }),
+    prisma.membre.count({ where: { tenantId: session.tenantId } }),
+    prisma.cotisation.findMany({
+      where: { tenantId: session.tenantId, datePaiement: null },
+      select: { montant: true },
+    }),
+    prisma.reunion.findMany({
+      where: { tenantId: session.tenantId, date: { gte: new Date() } },
+      orderBy: { date: "asc" },
+      take: 5,
+    }),
+    prisma.cotisation.count({ where: { tenantId: session.tenantId } }),
+    prisma.reunion.count({ where: { tenantId: session.tenantId } }),
+    prisma.annonce.count({ where: { tenantId: session.tenantId } }),
+  ]);
 
   const plan = limitesEffectives(tenant);
   const montantImpaye = cotisationsImpayees.reduce((total, c) => total + Number(c.montant), 0);
@@ -35,6 +48,29 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
         <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
         <p className="mt-1 font-sans text-sm text-encre/70">{tenant.raisonSociale}</p>
       </div>
+
+      {!tenant.onboardingMasque && (
+        <OnboardingChecklist
+          etapes={[
+            { label: tOnboarding("etapeMembre"), fait: nbMembresTotal > 0, href: "/membres/nouveau" },
+            {
+              label: tOnboarding("etapeCotisation"),
+              fait: nbCotisationsTotal > 0,
+              href: "/cotisations/nouveau",
+            },
+            {
+              label: tOnboarding("etapeReunion"),
+              fait: nbReunionsTotal > 0,
+              href: "/reunions/nouveau",
+            },
+            {
+              label: tOnboarding("etapeAnnonce"),
+              fait: nbAnnonces > 0,
+              href: "/annonces/nouveau",
+            },
+          ]}
+        />
+      )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-sm border border-encre/15 bg-surface shadow-sm p-5">

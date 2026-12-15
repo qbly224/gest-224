@@ -6,7 +6,9 @@ import { Menu, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SidebarNav } from "@/components/app/sidebar-nav";
 import { Toast } from "@/components/app/toast";
+import { NotificationBell } from "@/components/app/notification-bell";
 import type { EspaceLie } from "@/lib/univers-accent";
+import type { NotificationItem } from "@/lib/notifications";
 import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 
 export function AppShell({
@@ -16,6 +18,7 @@ export function AppShell({
   estAdminPlateforme,
   espaceActuelUserId,
   espaces,
+  notifications,
   children,
 }: {
   raisonSociale: string;
@@ -24,6 +27,7 @@ export function AppShell({
   estAdminPlateforme: boolean;
   espaceActuelUserId: string;
   espaces: EspaceLie[];
+  notifications: NotificationItem[];
   children: React.ReactNode;
 }) {
   const t = useTranslations("shell");
@@ -82,23 +86,26 @@ export function AppShell({
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-encre/15 bg-ivoire px-4 py-3 lg:hidden">
+        <header className="flex items-center gap-3 border-b border-encre/15 bg-ivoire px-4 py-3">
           <button
             type="button"
             onClick={() => setOuvert(true)}
             aria-label={t("ouvrirMenu")}
-            className="rounded-sm p-1.5 text-encre hover:bg-encre/10"
+            className="rounded-sm p-1.5 text-encre hover:bg-encre/10 lg:hidden"
           >
             <Menu size={22} />
           </button>
-          <span className="flex-1 font-titre text-base text-encre">UniGest</span>
-          <Link
-            href="/recherche"
-            aria-label={t("rechercherAria")}
-            className="rounded-sm p-1.5 text-encre hover:bg-encre/10"
-          >
-            <Search size={20} />
-          </Link>
+          <span className="flex-1 font-titre text-base text-encre lg:hidden">UniGest</span>
+          <div className="flex flex-1 items-center justify-end gap-1 lg:flex-none">
+            <NotificationBell notifications={notifications} />
+            <Link
+              href="/recherche"
+              aria-label={t("rechercherAria")}
+              className="rounded-sm p-1.5 text-encre hover:bg-encre/10"
+            >
+              <Search size={20} />
+            </Link>
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">{children}</main>

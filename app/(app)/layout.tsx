@@ -1,6 +1,7 @@
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app/app-shell";
+import { obtenirNotifications } from "@/lib/notifications";
 
 export default async function AppLayout({
   children,
@@ -34,6 +35,8 @@ export default async function AppLayout({
     orderBy: { createdAt: "asc" },
   });
 
+  const notifications = await obtenirNotifications(session, tenant.typeCompte);
+
   return (
     <AppShell
       raisonSociale={tenant.raisonSociale}
@@ -47,6 +50,7 @@ export default async function AppLayout({
         raisonSociale: u.tenant.raisonSociale,
         typeCompte: u.tenant.typeCompte,
       }))}
+      notifications={notifications}
     >
       {children}
     </AppShell>
