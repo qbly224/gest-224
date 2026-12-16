@@ -362,6 +362,9 @@ ordre (ils écrivent dans `tutoriel/captures/`), et relancez
 
 ## 5. Calendrier des 4 premières semaines
 
+> 📅 **Calendrier détaillé, 1 post tous les 3 jours** (dates, médias, descriptions prêtes) :
+> voir [`calendrier-publication.md`](calendrier-publication.md).
+
 | Semaine | Facebook (2-3 posts/sem.) | TikTok (3-4 vidéos/sem.) |
 |---|---|---|
 | 1 | Post 1 présentation (épinglé), Post 2 Gest-224, Post 3 Werdhe | Vidéo 1 Gest-224, vidéo Werdhe, 1 coulisses |
