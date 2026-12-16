@@ -129,11 +129,17 @@ Objectif : ne pas concevoir UniGest uniquement à partir de l'imagination de
 l'équipe, mais à partir des meilleures pratiques du marché et des besoins
 réels des utilisateurs.
 
-Fiches déjà rédigées : voir `docs/benchmarks/` (Sport, Finances
-personnelles, Tâches, Nutrition, Objectifs, Véhicules, Clients/Devis,
-Chantiers, Catalogue, Membres/Cotisations, Réunions/Événements,
-Trésorerie et comptabilité, Dons à ce jour - à compléter module par
-module).
+Fiches déjà rédigées : voir `docs/benchmarks/`. Tous les modules du
+cahier des charges initial sont désormais couverts pour les univers
+Personnel (Sport, Finances, Tâches, Nutrition, Objectifs, Véhicules,
+Calendrier, Notes, Mes documents, Logements, Voyages, Achats, Carrière,
+Culture, Santé, Contacts, Automatisations, Patrimoine, Succession,
+Garde-robe, Jardinage, Arbre généalogique) et Association (Membres/
+Cotisations, Réunions/Événements, Trésorerie et comptabilité, Dons,
+Annonces, Documents). Côté Entreprise : Clients/Devis, Chantiers,
+Catalogue - restent Rapport, Équipe et Abonnement (pages de gestion
+plutôt que modules métier comparables au marché, à évaluer au cas par
+cas).
 
 ## 6. Conséquence sur le cahier des charges
 
