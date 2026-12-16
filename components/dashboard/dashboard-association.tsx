@@ -8,6 +8,7 @@ import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
 import { SuggestionBanner } from "@/components/app/suggestion-banner";
 import { calculerSuggestionsAssociation } from "@/lib/suggestions-association";
 import { calculerSuggestionsDons } from "@/lib/suggestions-dons";
+import { envoyerRelanceMembre } from "@/lib/actions/relances-suggestions";
 import type { SessionPayload } from "@/lib/session";
 
 export async function DashboardAssociation({ session }: { session: SessionPayload }) {
@@ -103,6 +104,24 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
                 ? t("ecartCotisationsHausse", { pourcentage: suggestions.ecartCotisationsPourcentage })
                 : t("ecartCotisationsBaisse", { pourcentage: Math.abs(suggestions.ecartCotisationsPourcentage) })}
             </>
+          )}
+          {suggestions.membresActionnables.length > 0 && (
+            <ul className="mt-2 space-y-1.5">
+              {suggestions.membresActionnables.map((m) => (
+                <li key={m.id} className="flex items-center justify-between gap-3">
+                  <span className="truncate">{m.nom}</span>
+                  {m.email ? (
+                    <form action={envoyerRelanceMembre.bind(null, m.id)}>
+                      <button type="submit" className="shrink-0 font-sans text-xs underline hover:no-underline">
+                        {t("envoyerRelance")}
+                      </button>
+                    </form>
+                  ) : (
+                    <span className="shrink-0 font-sans text-xs opacity-70">{t("emailManquant")}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
           )}
         </SuggestionBanner>
       )}

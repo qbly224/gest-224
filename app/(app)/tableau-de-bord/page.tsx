@@ -10,6 +10,7 @@ import {
 } from "@/lib/documents/usage";
 import { calculerSuggestionsEntreprise } from "@/lib/suggestions-entreprise";
 import { calculerSuggestionsCatalogue } from "@/lib/suggestions-catalogue";
+import { envoyerRelanceDevis, envoyerRelanceClient } from "@/lib/actions/relances-suggestions";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
 import { SuggestionBanner } from "@/components/app/suggestion-banner";
 import { GraphiqueMensuel } from "@/components/dashboard/graphique-mensuel";
@@ -169,6 +170,38 @@ async function TableauDeBordEntreprise({
                 {t("voir")}
               </Link>
             </>
+          )}
+          {(suggestions.devisActionnables.length > 0 || suggestions.clientsActionnables.length > 0) && (
+            <ul className="mt-2 space-y-1.5">
+              {suggestions.devisActionnables.map((d) => (
+                <li key={d.id} className="flex items-center justify-between gap-3">
+                  <span className="truncate">{t("devisLigne", { numero: d.numero, client: d.clientNom })}</span>
+                  {d.clientEmail ? (
+                    <form action={envoyerRelanceDevis.bind(null, d.id)}>
+                      <button type="submit" className="shrink-0 font-sans text-xs underline hover:no-underline">
+                        {t("envoyerRelance")}
+                      </button>
+                    </form>
+                  ) : (
+                    <span className="shrink-0 font-sans text-xs opacity-70">{t("emailManquant")}</span>
+                  )}
+                </li>
+              ))}
+              {suggestions.clientsActionnables.map((c) => (
+                <li key={c.id} className="flex items-center justify-between gap-3">
+                  <span className="truncate">{c.nom}</span>
+                  {c.email ? (
+                    <form action={envoyerRelanceClient.bind(null, c.id)}>
+                      <button type="submit" className="shrink-0 font-sans text-xs underline hover:no-underline">
+                        {t("envoyerRelance")}
+                      </button>
+                    </form>
+                  ) : (
+                    <span className="shrink-0 font-sans text-xs opacity-70">{t("emailManquant")}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
           )}
         </SuggestionBanner>
       )}
