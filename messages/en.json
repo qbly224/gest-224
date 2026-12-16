@@ -111,11 +111,11 @@
         }
       },
       "essaiGratuitBadge": "1 month free",
-      "associationNotePart1": "Running an association? The same Free and Starter plans apply, with a 1-month free trial on Starter — ",
-      "associationNoteLien": "see the details",
+      "associationNotePart1": "Running an association? The same Free and Starter plans apply, with a 1-month free trial on Starter. ",
+      "associationNoteLien": "See the details",
       "associationNotePart2": ".",
-      "personnelNotePart1": "For personal use, UniGest is always free and unlimited — ",
-      "personnelNoteLien": "create my personal space",
+      "personnelNotePart1": "For personal use, UniGest is always free and unlimited. ",
+      "personnelNoteLien": "Create my personal space",
       "personnelNotePart2": ".",
       "faqTitre": "Frequently asked questions",
       "faq": {
@@ -166,8 +166,8 @@
       "metaDescription": "Discover UniGest's pricing: two plans, Free and Starter, available for a business, an association or personal use (always free and unlimited), with a one-month free trial on Starter.",
       "essaiGratuitBadge": "1 month free",
       "toujoursGratuitBadge": "Always free",
-      "noteUniversNotePart1": "Both plans apply to a business and an association alike. For personal use, UniGest is always free and unlimited — ",
-      "noteUniversNoteLien": "create my personal space",
+      "noteUniversNotePart1": "Both plans apply to a business and an association alike. For personal use, UniGest is always free and unlimited. ",
+      "noteUniversNoteLien": "Create my personal space",
       "noteUniversNotePart2": "."
     },
     "legal": {

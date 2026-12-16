@@ -1,21 +1,21 @@
 /**
- * Provisionne Stripe pour UniGest : les deux plans payants (produits +
- * prix récurrents mensuels) et le webhook applicatif, pour éviter de le
+ * Provisionne Stripe pour UniGest : l'unique plan payant (Starter - produit
+ * + prix récurrent mensuel) et le webhook applicatif, pour éviter de le
  * faire à la main dans le dashboard.
  *
  * Idempotent : un produit/prix/webhook déjà présent (recherché par nom ou
  * URL) est réutilisé plutôt que dupliqué. Important après un renommage de
- * marque : les produits Stripe déjà créés sous l'ancien nom ("Gest-224
- * Starter"/"Gest-224 Pro") doivent être renommés en place (dashboard ou
- * `stripe.products.update`), pas recréés - relancer ce script tel quel ne
- * les retrouverait plus (recherche par nom exact) et créerait des doublons.
+ * marque : un produit Stripe déjà créé sous l'ancien nom ("Gest-224
+ * Starter") doit être renommé en place (dashboard ou
+ * `stripe.products.update`), pas recréé - relancer ce script tel quel ne
+ * le retrouverait plus (recherche par nom exact) et créerait un doublon.
  *
  * Usage :
  *   STRIPE_SECRET_KEY=sk_test_... npx tsx scripts/stripe-setup.ts
  *
- * Affiche à la fin les 4 variables à poser sur Render (Settings >
+ * Affiche à la fin les 3 variables à poser sur Render (Settings >
  * Environment) : STRIPE_SECRET_KEY (déjà en main), STRIPE_WEBHOOK_SECRET,
- * STRIPE_PRICE_STARTER, STRIPE_PRICE_PRO.
+ * STRIPE_PRICE_STARTER.
  *
  * Le secret du webhook n'est renvoyé par Stripe qu'à sa création : si un
  * webhook pour cette URL existe déjà, il faut régénérer son secret depuis
@@ -86,7 +86,7 @@ async function main() {
   const stripe = new Stripe(secretKey);
 
   const resultats: Record<string, string> = {};
-  for (const plan of [PLANS.starter, PLANS.pro]) {
+  for (const plan of [PLANS.starter]) {
     const produit = await trouverOuCreerProduit(stripe, `UniGest ${plan.label}`);
     const prix = await trouverOuCreerPrix(stripe, produit, plan.prixMensuel * 100);
     resultats[plan.id] = prix.id;
@@ -105,7 +105,6 @@ async function main() {
 
   console.log("\nVariables à poser sur Render (Settings > Environment) :");
   console.log(`STRIPE_PRICE_STARTER=${resultats.starter}`);
-  console.log(`STRIPE_PRICE_PRO=${resultats.pro}`);
   if (webhook.secret) console.log(`STRIPE_WEBHOOK_SECRET=${webhook.secret}`);
 }
 

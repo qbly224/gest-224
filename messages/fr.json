@@ -111,11 +111,11 @@
         }
       },
       "essaiGratuitBadge": "1 mois gratuit",
-      "associationNotePart1": "Vous gérez une association ? Les mêmes plans Gratuit et Starter s'appliquent, avec 1 mois d'essai gratuit sur Starter — ",
-      "associationNoteLien": "voir le détail",
+      "associationNotePart1": "Vous gérez une association ? Les mêmes plans Gratuit et Starter s'appliquent, avec 1 mois d'essai gratuit sur Starter. ",
+      "associationNoteLien": "Voir le détail",
       "associationNotePart2": ".",
-      "personnelNotePart1": "Pour un usage personnel, UniGest est toujours gratuit et illimité — ",
-      "personnelNoteLien": "créer mon espace personnel",
+      "personnelNotePart1": "Pour un usage personnel, UniGest est toujours gratuit et illimité. ",
+      "personnelNoteLien": "Créer mon espace personnel",
       "personnelNotePart2": ".",
       "faqTitre": "Questions fréquentes",
       "faq": {
@@ -166,8 +166,8 @@
       "metaDescription": "Découvrez les tarifs de UniGest : deux plans, Gratuit et Starter, valables pour une entreprise, une association ou un usage personnel (toujours gratuit et illimité), avec un mois d'essai gratuit sur Starter.",
       "essaiGratuitBadge": "1 mois gratuit",
       "toujoursGratuitBadge": "Toujours gratuit",
-      "noteUniversNotePart1": "Ces deux plans s'appliquent aussi bien à une entreprise qu'à une association. Pour un usage personnel, UniGest reste toujours gratuit et illimité — ",
-      "noteUniversNoteLien": "créer mon espace personnel",
+      "noteUniversNotePart1": "Ces deux plans s'appliquent aussi bien à une entreprise qu'à une association. Pour un usage personnel, UniGest reste toujours gratuit et illimité. ",
+      "noteUniversNoteLien": "Créer mon espace personnel",
       "noteUniversNotePart2": "."
     },
     "legal": {

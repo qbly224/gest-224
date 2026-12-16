@@ -189,7 +189,7 @@ export default async function AccueilPage() {
         <div className="mx-auto max-w-4xl px-6 text-center">
           <h2 className="font-titre text-2xl text-encre">{t("tarifsTitre")}</h2>
           <p className="mt-2 font-sans text-sm text-encre/70">{t("tarifsDescription")}</p>
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div className="mx-auto mt-10 grid max-w-xl grid-cols-1 gap-6 sm:grid-cols-2">
             {LISTE_PLANS.map((plan) => (
               <div
                 key={plan.id}

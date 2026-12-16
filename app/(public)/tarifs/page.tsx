@@ -28,7 +28,7 @@ export default async function TarifsPage() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-xl grid-cols-1 gap-6 sm:grid-cols-2">
           {LISTE_PLANS.map((plan) => (
             <div
               key={plan.id}
