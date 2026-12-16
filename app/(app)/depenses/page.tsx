@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/auth";
 import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { supprimerDepense } from "@/lib/actions/comptabilite";
+import { validerBudgetCategorie } from "@/lib/actions/budget-personnel";
 import { calculerAgregatsFinancesPersonnelles } from "@/lib/comptabilite/agregats-personnels";
 import { GraphiqueDepensesPersonnelles } from "@/components/dashboard/graphique-depenses-personnelles";
 import { BarreProgression } from "@/components/dashboard/mini-charts";
@@ -137,9 +138,22 @@ export default async function DepensesPage() {
                     couleur={s.fraction >= 1 ? "#DC2626" : s.fraction >= 0.9 ? "#A65B18" : "#187B6D"}
                   />
                 </div>
-                {s.fraction >= 1 && (
-                  <p className="mt-0.5 font-sans text-[11px] text-red-700">{t("suggestionBudgetDepasse")}</p>
-                )}
+                <div className="mt-0.5 flex items-center justify-between">
+                  {s.fraction >= 1 ? (
+                    <p className="font-sans text-[11px] text-red-700">{t("suggestionBudgetDepasse")}</p>
+                  ) : (
+                    <span />
+                  )}
+                  {s.valide ? (
+                    <span className="font-sans text-[11px] text-accentPersonnel">{t("budgetValide")}</span>
+                  ) : (
+                    <form action={validerBudgetCategorie.bind(null, s.categorie, s.budgetSuggere)}>
+                      <button type="submit" className="font-sans text-[11px] underline hover:no-underline">
+                        {t("validerBudget")}
+                      </button>
+                    </form>
+                  )}
+                </div>
               </li>
             ))}
           </ul>

@@ -10,6 +10,10 @@ export type SuggestionBudget = {
   budgetSuggere: number;
   depenseMoisCourant: number;
   fraction: number; // depenseMoisCourant / budgetSuggere, peut dépasser 1
+  // true si l'utilisateur a déjà validé ce montant comme budget du mois
+  // (bouton "Valider ce budget" - cf. lib/actions/budget-personnel.ts) ;
+  // false si c'est encore une simple moyenne calculée, pas confirmée.
+  valide: boolean;
 };
 
 export type AgregatsFinancesPersonnelles = {
@@ -45,10 +49,17 @@ export async function calculerAgregatsFinancesPersonnelles(
   debut.setHours(0, 0, 0, 0);
   debut.setMonth(debut.getMonth() - (nbMois - 1));
 
-  const depenses = await prisma.depense.findMany({
-    where: { tenantId, date: { gte: debut } },
-    select: { montant: true, date: true, categorie: true },
-  });
+  const [depenses, budgetsValides] = await Promise.all([
+    prisma.depense.findMany({
+      where: { tenantId, date: { gte: debut } },
+      select: { montant: true, date: true, categorie: true },
+    }),
+    prisma.budgetPersonnelLigne.findMany({
+      where: { tenantId },
+      select: { categorie: true, montant: true },
+    }),
+  ]);
+  const budgetsValidesMap = new Map(budgetsValides.map((b) => [b.categorie, Number(b.montant)]));
 
   const parMoisMap = new Map<string, number>();
   const moisListe: MoisDepense[] = [];
@@ -90,8 +101,24 @@ export async function calculerAgregatsFinancesPersonnelles(
   const parCategorieMoisCourant = parMoisCategorieMap.get(cleMoisCourant) ?? new Map<string, number>();
 
   const suggestionsBudget: SuggestionBudget[] = [];
+  const categoriesAvecBudgetValide = new Set<string>();
+
+  // Catégories déjà validées par l'utilisateur : toujours affichées, avec
+  // le montant qu'il a choisi plutôt que la moyenne calculée.
+  for (const [categorie, budgetValide] of budgetsValidesMap) {
+    const depenseMoisCourant = parCategorieMoisCourant.get(categorie) ?? 0;
+    suggestionsBudget.push({
+      categorie,
+      budgetSuggere: budgetValide,
+      depenseMoisCourant,
+      fraction: depenseMoisCourant / budgetValide,
+      valide: true,
+    });
+    categoriesAvecBudgetValide.add(categorie);
+  }
+
   if (moisPrecedentsComplets.length >= 2) {
-    const categories = [...parCategorieMap.keys()];
+    const categories = [...parCategorieMap.keys()].filter((c) => !categoriesAvecBudgetValide.has(c));
     for (const categorie of categories) {
       const total = moisPrecedentsComplets.reduce(
         (somme, m) => somme + (parMoisCategorieMap.get(m.mois)?.get(categorie) ?? 0),
@@ -105,10 +132,11 @@ export async function calculerAgregatsFinancesPersonnelles(
         budgetSuggere,
         depenseMoisCourant,
         fraction: depenseMoisCourant / budgetSuggere,
+        valide: false,
       });
     }
-    suggestionsBudget.sort((a, b) => b.fraction - a.fraction);
   }
+  suggestionsBudget.sort((a, b) => b.fraction - a.fraction);
 
   return {
     mois: moisListe,

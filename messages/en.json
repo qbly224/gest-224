@@ -571,7 +571,10 @@
       "vehiculesActionRequise": "vehicle has an insurance or inspection document to renew.",
       "vehiculesActionRequisePluriel": "vehicles have an insurance or inspection document to renew.",
       "vehiculesFicheAMettreAJour": "vehicle record has not been updated in over 6 months.",
-      "vehiculesFicheAMettreAJourPluriel": "vehicle records have not been updated in over 6 months."
+      "vehiculesFicheAMettreAJourPluriel": "vehicle records have not been updated in over 6 months.",
+      "tachesARepLanifier": "task is overdue or seems forgotten.",
+      "tachesARepLanifierPluriel": "tasks are overdue or seem forgotten.",
+      "replanifierDemain": "Reschedule to tomorrow"
     },
     "notifications": {
       "titre": "Notifications",
@@ -1701,6 +1704,8 @@
       "parCategorie": "By category",
       "suggestionsBudgetTitre": "Suggested budget by category (based on your average)",
       "suggestionBudgetDepasse": "Budget already exceeded this month.",
+      "validerBudget": "Confirm this budget",
+      "budgetValide": "Budget confirmed",
       "confirmSuppression": "Delete the expense \"{libelle}\"? This action is permanent.",
       "nouveauTitre": "New expense",
       "modifierTitre": "Edit expense",

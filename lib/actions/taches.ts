@@ -132,3 +132,24 @@ export async function changerStatutTache(
 
   revalidatePath("/taches");
 }
+
+// Action du bouton "Replanifier à demain" sur la suggestion de tâches en
+// retard/sans échéance du tableau de bord (cf. lib/suggestions-taches.ts) -
+// un geste explicite par tâche, jamais un déplacement automatique en masse.
+export async function replanifierTacheADemain(tacheId: string): Promise<void> {
+  const session = await requireSession();
+  const existing = await prisma.tache.findFirst({
+    where: { id: tacheId, tenantId: session.tenantId },
+  });
+  if (!existing) return;
+
+  const demain = new Date();
+  demain.setDate(demain.getDate() + 1);
+  demain.setHours(0, 0, 0, 0);
+
+  await prisma.tache.update({ where: { id: tacheId }, data: { echeance: demain } });
+
+  revalidatePath("/tableau-de-bord");
+  revalidatePath("/taches");
+  redirect(withToast("/tableau-de-bord", "Tâche replanifiée à demain."));
+}

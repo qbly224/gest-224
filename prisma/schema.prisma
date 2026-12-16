@@ -242,6 +242,7 @@ model Tenant {
   numberingSequences           NumberingSequence[]
   recettes                     Recette[]
   depenses                     Depense[]
+  budgetPersonnelLignes        BudgetPersonnelLigne[]
   facturesRecurrentes          FactureRecurrente[]
   chantiers                    Chantier[]
   auditLogs                    AuditLog[]
@@ -584,6 +585,28 @@ model Depense {
 
   @@index([tenantId])
   @@map("depenses")
+}
+
+// Budget mensuel validé par l'utilisateur pour une catégorie de dépense
+// personnelle (bouton "Valider ce budget" sur la suggestion déjà calculée
+// par lib/comptabilite/agregats-personnels.ts). Un seul montant par
+// catégorie (pas d'historique mois par mois) : remplacer la valeur
+// validée se fait simplement en validant à nouveau avec un nouveau
+// montant.
+model BudgetPersonnelLigne {
+  id String @id @default(uuid())
+
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  categorie String
+  montant   Decimal @db.Decimal(10, 2)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([tenantId, categorie])
+  @@map("budget_personnel_lignes")
 }
 
 // Justificatifs (factures, reçus) attachés à une dépense, comme preuve et

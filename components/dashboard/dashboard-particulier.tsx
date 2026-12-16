@@ -6,6 +6,8 @@ import { obtenirLocale } from "@/i18n/request";
 import { calculerAgregatsFinancesPersonnelles } from "@/lib/comptabilite/agregats-personnels";
 import { calculerSuggestionsObjectifs } from "@/lib/suggestions-objectifs";
 import { calculerSuggestionsVehicules } from "@/lib/suggestions-vehicules";
+import { calculerSuggestionsTaches } from "@/lib/suggestions-taches";
+import { replanifierTacheADemain } from "@/lib/actions/taches";
 import { MiniBarres, MiniDonut, BarreProgression } from "@/components/dashboard/mini-charts";
 import { ModuleLauncherPersonnel } from "@/components/dashboard/module-launcher-personnel";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
@@ -34,6 +36,7 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
     nbRacineArbre,
     suggestionsObjectifs,
     suggestionsVehicules,
+    suggestionsTaches,
   ] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
     prisma.tache.count({
@@ -65,6 +68,7 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
     prisma.personneArbre.count({ where: { tenantId: session.tenantId, estMoi: true } }),
     calculerSuggestionsObjectifs(session.tenantId),
     calculerSuggestionsVehicules(session.tenantId),
+    calculerSuggestionsTaches(session.tenantId),
   ]);
 
   const tachesTerminees = tachesTotal - tachesAFaire;
@@ -156,6 +160,32 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
               </Link>
             </>
           )}
+        </SuggestionBanner>
+      )}
+
+      {suggestionsTaches.nbTachesARepLanifier > 0 && (
+        <SuggestionBanner
+          cle="particulier-taches"
+          masquees={tenant.suggestionsMasquees}
+          className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation"
+        >
+          {suggestionsTaches.nbTachesARepLanifier}{" "}
+          {suggestionsTaches.nbTachesARepLanifier > 1 ? t("tachesARepLanifierPluriel") : t("tachesARepLanifier")}{" "}
+          <Link href="/taches" className="underline">
+            {t("voir")}
+          </Link>
+          <ul className="mt-2 space-y-1.5">
+            {suggestionsTaches.tachesActionnables.map((tache) => (
+              <li key={tache.id} className="flex items-center justify-between gap-3">
+                <span className="truncate">{tache.titre}</span>
+                <form action={replanifierTacheADemain.bind(null, tache.id)}>
+                  <button type="submit" className="shrink-0 font-sans text-xs underline hover:no-underline">
+                    {t("replanifierDemain")}
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
         </SuggestionBanner>
       )}
 

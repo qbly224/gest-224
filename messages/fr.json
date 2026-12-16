@@ -571,7 +571,10 @@
       "vehiculesActionRequise": "véhicule a un document d'assurance ou de contrôle technique à renouveler.",
       "vehiculesActionRequisePluriel": "véhicules ont un document d'assurance ou de contrôle technique à renouveler.",
       "vehiculesFicheAMettreAJour": "fiche véhicule n'a pas été mise à jour depuis plus de 6 mois.",
-      "vehiculesFicheAMettreAJourPluriel": "fiches véhicule n'ont pas été mises à jour depuis plus de 6 mois."
+      "vehiculesFicheAMettreAJourPluriel": "fiches véhicule n'ont pas été mises à jour depuis plus de 6 mois.",
+      "tachesARepLanifier": "tâche est en retard ou semble oubliée.",
+      "tachesARepLanifierPluriel": "tâches sont en retard ou semblent oubliées.",
+      "replanifierDemain": "Replanifier à demain"
     },
     "notifications": {
       "titre": "Notifications",
@@ -1701,6 +1704,8 @@
       "parCategorie": "Par catégorie",
       "suggestionsBudgetTitre": "Budget suggéré par catégorie (basé sur votre moyenne)",
       "suggestionBudgetDepasse": "Budget déjà dépassé ce mois-ci.",
+      "validerBudget": "Valider ce budget",
+      "budgetValide": "Budget validé",
       "confirmSuppression": "Supprimer la dépense « {libelle} » ? Cette action est définitive.",
       "nouveauTitre": "Nouvelle dépense",
       "modifierTitre": "Modifier la dépense",
