@@ -17,6 +17,10 @@ Fiches disponibles :
 - [Réunions/Événements (Association)](./reunions-association.md)
 - [Trésorerie et comptabilité (Association)](./tresorerie-association.md)
 - [Nutrition (Personnel)](./nutrition-personnel.md)
+- [Objectifs (Personnel)](./objectifs-personnel.md)
+- [Véhicules (Personnel)](./vehicules-personnel.md)
+- [Dons (Association)](./dons-association.md)
+- [Catalogue (Entreprise)](./catalogue-entreprise.md)
 
 À compléter au fil de l'eau pour les autres modules.
 

@@ -130,9 +130,10 @@ l'équipe, mais à partir des meilleures pratiques du marché et des besoins
 réels des utilisateurs.
 
 Fiches déjà rédigées : voir `docs/benchmarks/` (Sport, Finances
-personnelles, Tâches, Nutrition, Clients/Devis, Chantiers,
-Membres/Cotisations, Réunions/Événements, Trésorerie et comptabilité à ce
-jour - à compléter module par module).
+personnelles, Tâches, Nutrition, Objectifs, Véhicules, Clients/Devis,
+Chantiers, Catalogue, Membres/Cotisations, Réunions/Événements,
+Trésorerie et comptabilité, Dons à ce jour - à compléter module par
+module).
 
 ## 6. Conséquence sur le cahier des charges
 
