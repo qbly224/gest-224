@@ -129,6 +129,10 @@ Objectif : ne pas concevoir UniGest uniquement à partir de l'imagination de
 l'équipe, mais à partir des meilleures pratiques du marché et des besoins
 réels des utilisateurs.
 
+Fiches déjà rédigées : voir `docs/benchmarks/` (Sport, Finances
+personnelles, Clients/Devis, Membres/Cotisations à ce jour - à compléter
+module par module).
+
 ## 6. Conséquence sur le cahier des charges
 
 Le cahier des charges ne doit plus seulement décrire ce que UniGest permet
