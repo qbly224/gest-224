@@ -15,6 +15,8 @@ Fiches disponibles :
 - [Chantiers - Projets et réalisations (Entreprise)](./chantiers-entreprise.md)
 - [Membres/Cotisations (Association)](./membres-association.md)
 - [Réunions/Événements (Association)](./reunions-association.md)
+- [Trésorerie et comptabilité (Association)](./tresorerie-association.md)
+- [Nutrition (Personnel)](./nutrition-personnel.md)
 
 À compléter au fil de l'eau pour les autres modules.
 
