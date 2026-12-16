@@ -5,6 +5,7 @@ import { formatEuros, formatDate } from "@/lib/format";
 import { obtenirLocale } from "@/i18n/request";
 import { limitesEffectives } from "@/lib/plans";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
+import { calculerSuggestionsAssociation } from "@/lib/suggestions-association";
 import type { SessionPayload } from "@/lib/session";
 
 export async function DashboardAssociation({ session }: { session: SessionPayload }) {
@@ -21,6 +22,7 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
     nbCotisationsTotal,
     nbReunionsTotal,
     nbAnnonces,
+    suggestions,
   ] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
     prisma.membre.count({ where: { tenantId: session.tenantId, actif: true } }),
@@ -37,6 +39,7 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
     prisma.cotisation.count({ where: { tenantId: session.tenantId } }),
     prisma.reunion.count({ where: { tenantId: session.tenantId } }),
     prisma.annonce.count({ where: { tenantId: session.tenantId } }),
+    calculerSuggestionsAssociation(session.tenantId),
   ]);
 
   const plan = limitesEffectives(tenant);
@@ -70,6 +73,30 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
             },
           ]}
         />
+      )}
+
+      {(suggestions.nbMembresNonRenouveles > 0 || suggestions.ecartCotisationsPourcentage !== null) && (
+        <p className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation">
+          {suggestions.nbMembresNonRenouveles > 0 && (
+            <>
+              {suggestions.nbMembresNonRenouveles}{" "}
+              {suggestions.nbMembresNonRenouveles > 1
+                ? t("membresNonRenouvelesPluriel")
+                : t("membresNonRenouveles")}{" "}
+              <Link href="/membres" className="underline">
+                {t("voir")}
+              </Link>
+              {suggestions.ecartCotisationsPourcentage !== null && " · "}
+            </>
+          )}
+          {suggestions.ecartCotisationsPourcentage !== null && (
+            <>
+              {suggestions.ecartCotisationsPourcentage >= 0
+                ? t("ecartCotisationsHausse", { pourcentage: suggestions.ecartCotisationsPourcentage })
+                : t("ecartCotisationsBaisse", { pourcentage: Math.abs(suggestions.ecartCotisationsPourcentage) })}
+            </>
+          )}
+        </p>
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

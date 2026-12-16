@@ -5,18 +5,35 @@ import type { Locale } from "@/i18n/config";
 
 export type MoisDepense = { mois: string; label: string; montant: number };
 
+export type SuggestionBudget = {
+  categorie: string;
+  budgetSuggere: number;
+  depenseMoisCourant: number;
+  fraction: number; // depenseMoisCourant / budgetSuggere, peut dépasser 1
+};
+
 export type AgregatsFinancesPersonnelles = {
   mois: MoisDepense[];
   totalMoisCourant: number;
   totalMoisPrecedent: number;
   parCategorie: { categorie: string; montant: number }[];
+  suggestionsBudget: SuggestionBudget[];
 };
+
+function cleMois(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+}
 
 /**
  * Équivalent de calculerSoldeEtVueMensuelle (cf. lib/comptabilite/agregats.ts)
  * mais pour un espace Particulier : pas de notion de "recettes" (aucun
  * document commercial, donc aucune ligne Recette) - uniquement les dépenses
  * personnelles, par mois et par catégorie.
+ *
+ * `suggestionsBudget` : un budget mensuel "suggéré" par catégorie, calculé
+ * comme la moyenne des mois précédents complets de la fenêtre (règle simple,
+ * pas de modèle prédictif) - comparé à la dépense déjà enregistrée ce mois-ci
+ * pour prévenir avant un dépassement plutôt qu'après.
  */
 export async function calculerAgregatsFinancesPersonnelles(
   tenantId: string,
@@ -38,18 +55,24 @@ export async function calculerAgregatsFinancesPersonnelles(
   for (let i = 0; i < nbMois; i++) {
     const d = new Date(debut);
     d.setMonth(d.getMonth() + i);
-    const cle = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const cle = cleMois(d);
     parMoisMap.set(cle, 0);
     moisListe.push({ mois: cle, label: formatMoisAnnee(d, locale), montant: 0 });
   }
 
   const parCategorieMap = new Map<string, number>();
+  // mois -> catégorie -> montant, pour dériver une moyenne mensuelle par
+  // catégorie sans refaire une requête séparée.
+  const parMoisCategorieMap = new Map<string, Map<string, number>>();
   for (const d of depenses) {
-    const cle = `${d.date.getFullYear()}-${String(d.date.getMonth() + 1).padStart(2, "0")}`;
+    const cle = cleMois(d.date);
+    const categorie = d.categorie || "Non catégorisé";
     if (parMoisMap.has(cle)) {
       parMoisMap.set(cle, (parMoisMap.get(cle) ?? 0) + Number(d.montant));
+      const parCategorieDuMois = parMoisCategorieMap.get(cle) ?? new Map<string, number>();
+      parCategorieDuMois.set(categorie, (parCategorieDuMois.get(categorie) ?? 0) + Number(d.montant));
+      parMoisCategorieMap.set(cle, parCategorieDuMois);
     }
-    const categorie = d.categorie || "Non catégorisé";
     parCategorieMap.set(categorie, (parCategorieMap.get(categorie) ?? 0) + Number(d.montant));
   }
 
@@ -58,10 +81,34 @@ export async function calculerAgregatsFinancesPersonnelles(
   }
 
   const maintenant = new Date();
-  const cleMoisCourant = `${maintenant.getFullYear()}-${String(maintenant.getMonth() + 1).padStart(2, "0")}`;
+  const cleMoisCourant = cleMois(maintenant);
   const moisPrecedentDate = new Date(maintenant);
   moisPrecedentDate.setMonth(moisPrecedentDate.getMonth() - 1);
-  const cleMoisPrecedent = `${moisPrecedentDate.getFullYear()}-${String(moisPrecedentDate.getMonth() + 1).padStart(2, "0")}`;
+  const cleMoisPrecedent = cleMois(moisPrecedentDate);
+
+  const moisPrecedentsComplets = moisListe.filter((m) => m.mois !== cleMoisCourant);
+  const parCategorieMoisCourant = parMoisCategorieMap.get(cleMoisCourant) ?? new Map<string, number>();
+
+  const suggestionsBudget: SuggestionBudget[] = [];
+  if (moisPrecedentsComplets.length >= 2) {
+    const categories = [...parCategorieMap.keys()];
+    for (const categorie of categories) {
+      const total = moisPrecedentsComplets.reduce(
+        (somme, m) => somme + (parMoisCategorieMap.get(m.mois)?.get(categorie) ?? 0),
+        0
+      );
+      const budgetSuggere = total / moisPrecedentsComplets.length;
+      if (budgetSuggere <= 0) continue;
+      const depenseMoisCourant = parCategorieMoisCourant.get(categorie) ?? 0;
+      suggestionsBudget.push({
+        categorie,
+        budgetSuggere,
+        depenseMoisCourant,
+        fraction: depenseMoisCourant / budgetSuggere,
+      });
+    }
+    suggestionsBudget.sort((a, b) => b.fraction - a.fraction);
+  }
 
   return {
     mois: moisListe,
@@ -71,5 +118,6 @@ export async function calculerAgregatsFinancesPersonnelles(
       .map(([categorie, montant]) => ({ categorie, montant }))
       .sort((a, b) => b.montant - a.montant)
       .slice(0, 6),
+    suggestionsBudget: suggestionsBudget.slice(0, 4),
   };
 }

@@ -114,6 +114,33 @@ export default async function DepensesPage() {
         </div>
       )}
 
+      {agregats && agregats.suggestionsBudget.length > 0 && (
+        <div className="mt-4 rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
+          <p className="font-sans text-sm text-encre/75">{t("suggestionsBudgetTitre")}</p>
+          <ul className="mt-3 space-y-3">
+            {agregats.suggestionsBudget.map((s) => (
+              <li key={s.categorie}>
+                <div className="flex items-center justify-between font-sans text-xs text-encre/80">
+                  <span>{s.categorie}</span>
+                  <span className="font-mono">
+                    {formatEuros(s.depenseMoisCourant, locale)} / {formatEuros(s.budgetSuggere, locale)}
+                  </span>
+                </div>
+                <div className="mt-1">
+                  <BarreProgression
+                    fraction={s.fraction}
+                    couleur={s.fraction >= 1 ? "#DC2626" : s.fraction >= 0.9 ? "#A65B18" : "#187B6D"}
+                  />
+                </div>
+                {s.fraction >= 1 && (
+                  <p className="mt-0.5 font-sans text-[11px] text-red-700">{t("suggestionBudgetDepasse")}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {depenses.length === 0 ? (
         <EmptyState icon={Wallet} titre={t("emptyDefault")} description={t("emptyConseil")} />
       ) : (

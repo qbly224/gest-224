@@ -81,6 +81,11 @@ export type SoldeEtVueMensuelle = {
   totalDepenses: number;
   solde: number;
   mois: MoisAgregat[];
+  // Moyenne du solde des 3 derniers mois complets (le mois en cours, encore
+  // partiel, est exclu) - règle simple plutôt qu'un modèle prédictif, pour
+  // donner une idée de la trajectoire sans sur-promettre une précision
+  // qu'elle n'a pas. `null` s'il n'y a pas assez d'historique (<2 mois).
+  projectionSoldeProchainMois: number | null;
 };
 
 /** Solde global (toutes dates) + agrégation par mois sur les `nbMois` derniers mois. */
@@ -132,5 +137,18 @@ export async function calculerSoldeEtVueMensuelle(
     m.solde = m.recettes - m.depenses;
   }
 
-  return { totalRecettes, totalDepenses, solde: totalRecettes - totalDepenses, mois };
+  const moisComplets = mois.slice(0, -1);
+  const fenetreProjection = moisComplets.slice(-3);
+  const projectionSoldeProchainMois =
+    fenetreProjection.length >= 2
+      ? fenetreProjection.reduce((somme, m) => somme + m.solde, 0) / fenetreProjection.length
+      : null;
+
+  return {
+    totalRecettes,
+    totalDepenses,
+    solde: totalRecettes - totalDepenses,
+    mois,
+    projectionSoldeProchainMois,
+  };
 }

@@ -6,6 +6,7 @@ import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { seanceSportiveSchema } from "@/lib/validation/seance-sportive";
 import { withToast } from "@/lib/toast";
+import { trouverProgramme } from "@/lib/coaching/programmes-sportifs";
 import type { ActionState } from "@/lib/actions/types";
 
 function parseSeanceForm(formData: FormData) {
@@ -74,6 +75,44 @@ export async function updateSeanceSportive(
   revalidatePath("/sport");
   revalidatePath(`/sport/${seanceId}`);
   redirect(withToast("/sport", "Séance modifiée."));
+}
+
+export async function genererProgrammeSportif(
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const session = await requireSession();
+
+  const programmeId = formData.get("programmeId");
+  const dateDebutBrute = formData.get("dateDebut");
+  if (typeof programmeId !== "string" || typeof dateDebutBrute !== "string" || !dateDebutBrute) {
+    return { error: "Choisissez un programme et une date de début." };
+  }
+  const programme = trouverProgramme(programmeId);
+  if (!programme) {
+    return { error: "Programme introuvable." };
+  }
+  const dateDebut = new Date(dateDebutBrute);
+  if (Number.isNaN(dateDebut.getTime())) {
+    return { fieldErrors: { dateDebut: ["Date invalide."] } };
+  }
+
+  await prisma.seanceSportive.createMany({
+    data: programme.seances.map((s) => {
+      const date = new Date(dateDebut);
+      date.setDate(date.getDate() + s.semaine * 7 + s.jourSemaine);
+      return {
+        tenantId: session.tenantId,
+        activite: s.activite,
+        date,
+        dureeMinutes: s.dureeMinutes,
+        notes: s.notes,
+      };
+    }),
+  });
+
+  revalidatePath("/sport");
+  redirect(withToast("/sport", `Programme "${programme.label}" généré.`));
 }
 
 export async function supprimerSeanceSportive(seanceId: string): Promise<void> {

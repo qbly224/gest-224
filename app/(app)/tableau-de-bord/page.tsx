@@ -8,6 +8,7 @@ import {
   documentsParMoisRecents,
   croissanceClientsRecente,
 } from "@/lib/documents/usage";
+import { calculerSuggestionsEntreprise } from "@/lib/suggestions-entreprise";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
 import { GraphiqueMensuel } from "@/components/dashboard/graphique-mensuel";
 import { MiniBarres, MiniLigne, MiniDonut, BarreProgression } from "@/components/dashboard/mini-charts";
@@ -70,6 +71,7 @@ async function TableauDeBordEntreprise({
     croissanceClients,
     nbFacturesEnRetard,
     nbFacturesAcompteEnRetard,
+    suggestions,
   ] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
     prisma.client.count({ where: { tenantId: session.tenantId, actif: true } }),
@@ -97,6 +99,7 @@ async function TableauDeBordEntreprise({
         dateEcheance: { lt: new Date() },
       },
     }),
+    calculerSuggestionsEntreprise(session.tenantId),
   ]);
   const plan = PLANS[tenant.plan];
   const soldeMensuel = compta.mois.map((m) => m.solde);
@@ -131,6 +134,30 @@ async function TableauDeBordEntreprise({
                 ? t("facturesAcompteEnRetard")
                 : t("factureAcompteEnRetard")}{" "}
               <Link href="/factures-acompte?enRetard=1" className="underline">
+                {t("voir")}
+              </Link>
+            </>
+          )}
+        </p>
+      )}
+
+      {(suggestions.nbDevisSansReponse > 0 || suggestions.nbClientsInactifs > 0) && (
+        <p className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation">
+          {suggestions.nbDevisSansReponse > 0 && (
+            <>
+              {suggestions.nbDevisSansReponse}{" "}
+              {suggestions.nbDevisSansReponse > 1 ? t("devisSansReponsePluriel") : t("devisSansReponse")}{" "}
+              <Link href="/devis" className="underline">
+                {t("voir")}
+              </Link>
+              {suggestions.nbClientsInactifs > 0 && " · "}
+            </>
+          )}
+          {suggestions.nbClientsInactifs > 0 && (
+            <>
+              {suggestions.nbClientsInactifs}{" "}
+              {suggestions.nbClientsInactifs > 1 ? t("clientsInactifsPluriel") : t("clientsInactifs")}{" "}
+              <Link href="/clients" className="underline">
                 {t("voir")}
               </Link>
             </>
@@ -262,6 +289,14 @@ async function TableauDeBordEntreprise({
         <div className="mt-4 overflow-x-auto rounded-sm border border-encre/15 bg-surface shadow-sm p-4 sm:p-6">
           <GraphiqueMensuel mois={compta.mois} />
         </div>
+
+        {compta.projectionSoldeProchainMois !== null && (
+          <p className="mt-3 font-sans text-sm text-encre/75">
+            {t("projectionMoisProchain", {
+              montant: formatEuros(compta.projectionSoldeProchainMois, locale),
+            })}
+          </p>
+        )}
 
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[480px] border-collapse font-sans text-sm">
