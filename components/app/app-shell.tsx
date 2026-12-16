@@ -96,7 +96,7 @@ export function AppShell({
             <Menu size={22} />
           </button>
           <span className="flex-1 font-titre text-base text-encre lg:hidden">UniGest</span>
-          <div className="flex flex-1 items-center justify-end gap-1 lg:flex-none">
+          <div className="flex flex-1 items-center justify-end gap-1 lg:flex-none lg:ml-auto">
             <NotificationBell notifications={notifications} />
             <Link
               href="/recherche"
