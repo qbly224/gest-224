@@ -219,6 +219,12 @@ model Tenant {
   // Masque le guide de démarrage sur le tableau de bord une fois que
   // l'entreprise n'en a plus besoin (indépendamment de son avancement réel).
   onboardingMasque     Boolean        @default(false) @map("onboarding_masque")
+  // Clés des cartes de suggestions intelligentes que l'utilisateur a
+  // choisi de masquer (ex. "sport", "association-dons") - respecte la
+  // règle « l'utilisateur doit pouvoir ignorer ou désactiver une
+  // suggestion » du référentiel d'excellence fonctionnelle (cf.
+  // docs/referentiel-excellence-fonctionnelle.md).
+  suggestionsMasquees  String[]       @default([]) @map("suggestions_masquees")
   // Active ou non le module santé féminine (compte "particulier") -
   // toujours faux par défaut, jamais activé automatiquement : données de
   // santé particulièrement sensibles, chiffrées en plus (cf.

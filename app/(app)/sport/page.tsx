@@ -6,6 +6,7 @@ import { Dumbbell, Flame } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import { MiniBarres } from "@/components/dashboard/mini-charts";
 import { EmptyState } from "@/components/ui/empty-state";
+import { SuggestionBanner } from "@/components/app/suggestion-banner";
 import {
   calculerFenetreSportive,
   calculerStreakSemaines,
@@ -26,7 +27,11 @@ export default async function SportPage() {
   debutFenetre.setHours(0, 0, 0, 0);
   debutFenetre.setDate(debutFenetre.getDate() - debutFenetre.getDay() - 7 * (NB_SEMAINES - 1) + 1);
 
-  const [seances, nbSeances, dureeTotale, seancesRecentes] = await Promise.all([
+  const [tenant, seances, nbSeances, dureeTotale, seancesRecentes] = await Promise.all([
+    prisma.tenant.findUniqueOrThrow({
+      where: { id: session.tenantId },
+      select: { suggestionsMasquees: true },
+    }),
     prisma.seanceSportive.findMany({
       where: { tenantId: session.tenantId },
       orderBy: { date: "desc" },
@@ -75,7 +80,11 @@ export default async function SportPage() {
       </div>
 
       {nbSeances > 0 && (
-        <div className="mt-6 rounded-sm border border-encre/15 bg-accentPersonnel-soft p-4">
+        <SuggestionBanner
+          cle="sport"
+          masquees={tenant.suggestionsMasquees}
+          className="mt-6 rounded-sm border border-encre/15 bg-accentPersonnel-soft p-4"
+        >
           <p className="font-sans text-sm text-encre">
             {seancesCetteSemaine > 0
               ? t("suggestionTendance", {
@@ -90,7 +99,7 @@ export default async function SportPage() {
               {t("suggestionStreak", { count: streak })}
             </p>
           )}
-        </div>
+        </SuggestionBanner>
       )}
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">

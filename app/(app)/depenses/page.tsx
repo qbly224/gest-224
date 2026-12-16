@@ -10,6 +10,7 @@ import { GraphiqueDepensesPersonnelles } from "@/components/dashboard/graphique-
 import { BarreProgression } from "@/components/dashboard/mini-charts";
 import { BoutonSupprimer } from "@/components/forms/bouton-supprimer";
 import { EmptyState } from "@/components/ui/empty-state";
+import { SuggestionBanner } from "@/components/app/suggestion-banner";
 import { formatEuros, formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 
@@ -24,7 +25,7 @@ export default async function DepensesPage() {
   const [tenant, depenses] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({
       where: { id: session.tenantId },
-      select: { typeCompte: true },
+      select: { typeCompte: true, suggestionsMasquees: true },
     }),
     prisma.depense.findMany({
       where: { tenantId: session.tenantId },
@@ -115,7 +116,11 @@ export default async function DepensesPage() {
       )}
 
       {agregats && agregats.suggestionsBudget.length > 0 && (
-        <div className="mt-4 rounded-sm border border-encre/15 bg-surface shadow-sm p-5">
+        <SuggestionBanner
+          cle="finances-budget"
+          masquees={tenant.suggestionsMasquees}
+          className="mt-4 rounded-sm border border-encre/15 bg-surface shadow-sm p-5"
+        >
           <p className="font-sans text-sm text-encre/75">{t("suggestionsBudgetTitre")}</p>
           <ul className="mt-3 space-y-3">
             {agregats.suggestionsBudget.map((s) => (
@@ -138,7 +143,7 @@ export default async function DepensesPage() {
               </li>
             ))}
           </ul>
-        </div>
+        </SuggestionBanner>
       )}
 
       {depenses.length === 0 ? (

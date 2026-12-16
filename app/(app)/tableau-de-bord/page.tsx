@@ -11,6 +11,7 @@ import {
 import { calculerSuggestionsEntreprise } from "@/lib/suggestions-entreprise";
 import { calculerSuggestionsCatalogue } from "@/lib/suggestions-catalogue";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
+import { SuggestionBanner } from "@/components/app/suggestion-banner";
 import { GraphiqueMensuel } from "@/components/dashboard/graphique-mensuel";
 import { MiniBarres, MiniLigne, MiniDonut, BarreProgression } from "@/components/dashboard/mini-charts";
 import { PLANS } from "@/lib/plans";
@@ -145,7 +146,11 @@ async function TableauDeBordEntreprise({
       )}
 
       {(suggestions.nbDevisSansReponse > 0 || suggestions.nbClientsInactifs > 0) && (
-        <p className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation">
+        <SuggestionBanner
+          cle="entreprise-relances"
+          masquees={tenant.suggestionsMasquees}
+          className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation"
+        >
           {suggestions.nbDevisSansReponse > 0 && (
             <>
               {suggestions.nbDevisSansReponse}{" "}
@@ -165,11 +170,15 @@ async function TableauDeBordEntreprise({
               </Link>
             </>
           )}
-        </p>
+        </SuggestionBanner>
       )}
 
       {(suggestionsCatalogue.nbArticlesJamaisVendus > 0 || suggestionsCatalogue.meilleurArticle) && (
-        <p className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation">
+        <SuggestionBanner
+          cle="entreprise-catalogue"
+          masquees={tenant.suggestionsMasquees}
+          className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation"
+        >
           {suggestionsCatalogue.meilleurArticle && (
             <>
               {t("meilleurArticle", {
@@ -190,7 +199,7 @@ async function TableauDeBordEntreprise({
               </Link>
             </>
           )}
-        </p>
+        </SuggestionBanner>
       )}
 
       {erreurPaiement === "1" && (

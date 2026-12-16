@@ -9,6 +9,7 @@ import { calculerSuggestionsVehicules } from "@/lib/suggestions-vehicules";
 import { MiniBarres, MiniDonut, BarreProgression } from "@/components/dashboard/mini-charts";
 import { ModuleLauncherPersonnel } from "@/components/dashboard/module-launcher-personnel";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
+import { SuggestionBanner } from "@/components/app/suggestion-banner";
 import type { SessionPayload } from "@/lib/session";
 
 const COULEUR_TACHES = "#187B6D";
@@ -98,7 +99,11 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
         suggestionsObjectifs.nbObjectifsRythmeFaible > 0 ||
         suggestionsVehicules.nbVehiculesActionRequise > 0 ||
         suggestionsVehicules.nbVehiculesFicheAMettreAJour > 0) && (
-        <p className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation">
+        <SuggestionBanner
+          cle="particulier-objectifs-vehicules"
+          masquees={tenant.suggestionsMasquees}
+          className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation"
+        >
           {suggestionsObjectifs.nbObjectifsEcheanceDepassee > 0 && (
             <>
               {suggestionsObjectifs.nbObjectifsEcheanceDepassee}{" "}
@@ -151,7 +156,7 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
               </Link>
             </>
           )}
-        </p>
+        </SuggestionBanner>
       )}
 
       <ModuleLauncherPersonnel />

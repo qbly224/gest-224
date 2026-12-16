@@ -5,6 +5,7 @@ import { formatEuros, formatDate } from "@/lib/format";
 import { obtenirLocale } from "@/i18n/request";
 import { limitesEffectives } from "@/lib/plans";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
+import { SuggestionBanner } from "@/components/app/suggestion-banner";
 import { calculerSuggestionsAssociation } from "@/lib/suggestions-association";
 import { calculerSuggestionsDons } from "@/lib/suggestions-dons";
 import type { SessionPayload } from "@/lib/session";
@@ -79,7 +80,11 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
       )}
 
       {(suggestions.nbMembresNonRenouveles > 0 || suggestions.ecartCotisationsPourcentage !== null) && (
-        <p className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation">
+        <SuggestionBanner
+          cle="association-cotisations"
+          masquees={tenant.suggestionsMasquees}
+          className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation"
+        >
           {suggestions.nbMembresNonRenouveles > 0 && (
             <>
               {suggestions.nbMembresNonRenouveles}{" "}
@@ -99,11 +104,15 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
                 : t("ecartCotisationsBaisse", { pourcentage: Math.abs(suggestions.ecartCotisationsPourcentage) })}
             </>
           )}
-        </p>
+        </SuggestionBanner>
       )}
 
       {(suggestionsDons.nbDonateursARelancer > 0 || suggestionsDons.ecartDonsPourcentage !== null) && (
-        <p className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation">
+        <SuggestionBanner
+          cle="association-dons"
+          masquees={tenant.suggestionsMasquees}
+          className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation"
+        >
           {suggestionsDons.nbDonateursARelancer > 0 && (
             <>
               {suggestionsDons.nbDonateursARelancer}{" "}
@@ -123,7 +132,7 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
                 : t("ecartDonsBaisse", { pourcentage: Math.abs(suggestionsDons.ecartDonsPourcentage) })}
             </>
           )}
-        </p>
+        </SuggestionBanner>
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

@@ -1,7 +1,8 @@
 {
   "commun": {
     "enregistrement": "Saving…",
-    "exporterCsv": "Export CSV"
+    "exporterCsv": "Export CSV",
+    "masquerSuggestion": "Stop showing this suggestion"
   },
   "public": {
     "header": {
