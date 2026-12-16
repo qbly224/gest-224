@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { formatDate, formatEuros } from "@/lib/format";
 import { obtenirLocale } from "@/i18n/request";
 import { calculerAgregatsFinancesPersonnelles } from "@/lib/comptabilite/agregats-personnels";
+import { calculerSuggestionsObjectifs } from "@/lib/suggestions-objectifs";
+import { calculerSuggestionsVehicules } from "@/lib/suggestions-vehicules";
 import { MiniBarres, MiniDonut, BarreProgression } from "@/components/dashboard/mini-charts";
 import { ModuleLauncherPersonnel } from "@/components/dashboard/module-launcher-personnel";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
@@ -29,6 +31,8 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
     nbDepenses,
     nbObjectifsTotal,
     nbRacineArbre,
+    suggestionsObjectifs,
+    suggestionsVehicules,
   ] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
     prisma.tache.count({
@@ -58,6 +62,8 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
     prisma.depense.count({ where: { tenantId: session.tenantId } }),
     prisma.objectifPersonnel.count({ where: { tenantId: session.tenantId } }),
     prisma.personneArbre.count({ where: { tenantId: session.tenantId, estMoi: true } }),
+    calculerSuggestionsObjectifs(session.tenantId),
+    calculerSuggestionsVehicules(session.tenantId),
   ]);
 
   const tachesTerminees = tachesTotal - tachesAFaire;
@@ -86,6 +92,66 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
             },
           ]}
         />
+      )}
+
+      {(suggestionsObjectifs.nbObjectifsEcheanceDepassee > 0 ||
+        suggestionsObjectifs.nbObjectifsRythmeFaible > 0 ||
+        suggestionsVehicules.nbVehiculesActionRequise > 0 ||
+        suggestionsVehicules.nbVehiculesFicheAMettreAJour > 0) && (
+        <p className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation">
+          {suggestionsObjectifs.nbObjectifsEcheanceDepassee > 0 && (
+            <>
+              {suggestionsObjectifs.nbObjectifsEcheanceDepassee}{" "}
+              {suggestionsObjectifs.nbObjectifsEcheanceDepassee > 1
+                ? t("objectifsEcheanceDepasseePluriel")
+                : t("objectifsEcheanceDepassee")}{" "}
+              <Link href="/objectifs" className="underline">
+                {t("voir")}
+              </Link>
+              {(suggestionsObjectifs.nbObjectifsRythmeFaible > 0 ||
+                suggestionsVehicules.nbVehiculesActionRequise > 0 ||
+                suggestionsVehicules.nbVehiculesFicheAMettreAJour > 0) &&
+                " · "}
+            </>
+          )}
+          {suggestionsObjectifs.nbObjectifsRythmeFaible > 0 && (
+            <>
+              {suggestionsObjectifs.nbObjectifsRythmeFaible}{" "}
+              {suggestionsObjectifs.nbObjectifsRythmeFaible > 1
+                ? t("objectifsRythmeFaiblePluriel")
+                : t("objectifsRythmeFaible")}{" "}
+              <Link href="/objectifs" className="underline">
+                {t("voir")}
+              </Link>
+              {(suggestionsVehicules.nbVehiculesActionRequise > 0 ||
+                suggestionsVehicules.nbVehiculesFicheAMettreAJour > 0) &&
+                " · "}
+            </>
+          )}
+          {suggestionsVehicules.nbVehiculesActionRequise > 0 && (
+            <>
+              {suggestionsVehicules.nbVehiculesActionRequise}{" "}
+              {suggestionsVehicules.nbVehiculesActionRequise > 1
+                ? t("vehiculesActionRequisePluriel")
+                : t("vehiculesActionRequise")}{" "}
+              <Link href="/vehicules" className="underline">
+                {t("voir")}
+              </Link>
+              {suggestionsVehicules.nbVehiculesFicheAMettreAJour > 0 && " · "}
+            </>
+          )}
+          {suggestionsVehicules.nbVehiculesFicheAMettreAJour > 0 && (
+            <>
+              {suggestionsVehicules.nbVehiculesFicheAMettreAJour}{" "}
+              {suggestionsVehicules.nbVehiculesFicheAMettreAJour > 1
+                ? t("vehiculesFicheAMettreAJourPluriel")
+                : t("vehiculesFicheAMettreAJour")}{" "}
+              <Link href="/vehicules" className="underline">
+                {t("voir")}
+              </Link>
+            </>
+          )}
+        </p>
       )}
 
       <ModuleLauncherPersonnel />

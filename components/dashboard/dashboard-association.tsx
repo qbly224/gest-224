@@ -6,6 +6,7 @@ import { obtenirLocale } from "@/i18n/request";
 import { limitesEffectives } from "@/lib/plans";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
 import { calculerSuggestionsAssociation } from "@/lib/suggestions-association";
+import { calculerSuggestionsDons } from "@/lib/suggestions-dons";
 import type { SessionPayload } from "@/lib/session";
 
 export async function DashboardAssociation({ session }: { session: SessionPayload }) {
@@ -23,6 +24,7 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
     nbReunionsTotal,
     nbAnnonces,
     suggestions,
+    suggestionsDons,
   ] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
     prisma.membre.count({ where: { tenantId: session.tenantId, actif: true } }),
@@ -40,6 +42,7 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
     prisma.reunion.count({ where: { tenantId: session.tenantId } }),
     prisma.annonce.count({ where: { tenantId: session.tenantId } }),
     calculerSuggestionsAssociation(session.tenantId),
+    calculerSuggestionsDons(session.tenantId),
   ]);
 
   const plan = limitesEffectives(tenant);
@@ -94,6 +97,30 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
               {suggestions.ecartCotisationsPourcentage >= 0
                 ? t("ecartCotisationsHausse", { pourcentage: suggestions.ecartCotisationsPourcentage })
                 : t("ecartCotisationsBaisse", { pourcentage: Math.abs(suggestions.ecartCotisationsPourcentage) })}
+            </>
+          )}
+        </p>
+      )}
+
+      {(suggestionsDons.nbDonateursARelancer > 0 || suggestionsDons.ecartDonsPourcentage !== null) && (
+        <p className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation">
+          {suggestionsDons.nbDonateursARelancer > 0 && (
+            <>
+              {suggestionsDons.nbDonateursARelancer}{" "}
+              {suggestionsDons.nbDonateursARelancer > 1
+                ? t("donateursARelancerPluriel")
+                : t("donateursARelancer")}{" "}
+              <Link href="/dons" className="underline">
+                {t("voir")}
+              </Link>
+              {suggestionsDons.ecartDonsPourcentage !== null && " · "}
+            </>
+          )}
+          {suggestionsDons.ecartDonsPourcentage !== null && (
+            <>
+              {suggestionsDons.ecartDonsPourcentage >= 0
+                ? t("ecartDonsHausse", { pourcentage: suggestionsDons.ecartDonsPourcentage })
+                : t("ecartDonsBaisse", { pourcentage: Math.abs(suggestionsDons.ecartDonsPourcentage) })}
             </>
           )}
         </p>

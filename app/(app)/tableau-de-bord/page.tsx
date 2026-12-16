@@ -9,6 +9,7 @@ import {
   croissanceClientsRecente,
 } from "@/lib/documents/usage";
 import { calculerSuggestionsEntreprise } from "@/lib/suggestions-entreprise";
+import { calculerSuggestionsCatalogue } from "@/lib/suggestions-catalogue";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
 import { GraphiqueMensuel } from "@/components/dashboard/graphique-mensuel";
 import { MiniBarres, MiniLigne, MiniDonut, BarreProgression } from "@/components/dashboard/mini-charts";
@@ -72,6 +73,7 @@ async function TableauDeBordEntreprise({
     nbFacturesEnRetard,
     nbFacturesAcompteEnRetard,
     suggestions,
+    suggestionsCatalogue,
   ] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
     prisma.client.count({ where: { tenantId: session.tenantId, actif: true } }),
@@ -100,6 +102,7 @@ async function TableauDeBordEntreprise({
       },
     }),
     calculerSuggestionsEntreprise(session.tenantId),
+    calculerSuggestionsCatalogue(session.tenantId),
   ]);
   const plan = PLANS[tenant.plan];
   const soldeMensuel = compta.mois.map((m) => m.solde);
@@ -158,6 +161,31 @@ async function TableauDeBordEntreprise({
               {suggestions.nbClientsInactifs}{" "}
               {suggestions.nbClientsInactifs > 1 ? t("clientsInactifsPluriel") : t("clientsInactifs")}{" "}
               <Link href="/clients" className="underline">
+                {t("voir")}
+              </Link>
+            </>
+          )}
+        </p>
+      )}
+
+      {(suggestionsCatalogue.nbArticlesJamaisVendus > 0 || suggestionsCatalogue.meilleurArticle) && (
+        <p className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation">
+          {suggestionsCatalogue.meilleurArticle && (
+            <>
+              {t("meilleurArticle", {
+                designation: suggestionsCatalogue.meilleurArticle.designation,
+                montant: formatEuros(suggestionsCatalogue.meilleurArticle.totalHt, locale),
+              })}
+              {suggestionsCatalogue.nbArticlesJamaisVendus > 0 && " · "}
+            </>
+          )}
+          {suggestionsCatalogue.nbArticlesJamaisVendus > 0 && (
+            <>
+              {suggestionsCatalogue.nbArticlesJamaisVendus}{" "}
+              {suggestionsCatalogue.nbArticlesJamaisVendus > 1
+                ? t("articlesJamaisVendusPluriel")
+                : t("articlesJamaisVendus")}{" "}
+              <Link href="/catalogue" className="underline">
                 {t("voir")}
               </Link>
             </>
