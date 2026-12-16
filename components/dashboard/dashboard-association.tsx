@@ -8,6 +8,7 @@ import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
 import { SuggestionBanner } from "@/components/app/suggestion-banner";
 import { calculerSuggestionsAssociation } from "@/lib/suggestions-association";
 import { calculerSuggestionsDons } from "@/lib/suggestions-dons";
+import { calculerSuggestionsTresorerieAssociation } from "@/lib/suggestions-tresorerie";
 import { envoyerRelanceMembre } from "@/lib/actions/relances-suggestions";
 import type { SessionPayload } from "@/lib/session";
 
@@ -27,6 +28,7 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
     nbAnnonces,
     suggestions,
     suggestionsDons,
+    suggestionsTresorerie,
   ] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
     prisma.membre.count({ where: { tenantId: session.tenantId, actif: true } }),
@@ -45,6 +47,7 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
     prisma.annonce.count({ where: { tenantId: session.tenantId } }),
     calculerSuggestionsAssociation(session.tenantId),
     calculerSuggestionsDons(session.tenantId),
+    calculerSuggestionsTresorerieAssociation(session.tenantId),
   ]);
 
   const plan = limitesEffectives(tenant);
@@ -151,6 +154,30 @@ export async function DashboardAssociation({ session }: { session: SessionPayloa
                 : t("ecartDonsBaisse", { pourcentage: Math.abs(suggestionsDons.ecartDonsPourcentage) })}
             </>
           )}
+        </SuggestionBanner>
+      )}
+
+      {suggestionsTresorerie.ecartsBudget.length > 0 && (
+        <SuggestionBanner
+          cle="association-tresorerie"
+          masquees={tenant.suggestionsMasquees}
+          className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation"
+        >
+          <ul className="space-y-1">
+            {suggestionsTresorerie.ecartsBudget.map((e) => (
+              <li key={`${e.type}-${e.categorie}`}>
+                {e.type === "depense"
+                  ? t("ecartBudgetDepassement", { categorie: e.categorie, pourcentage: Math.round(e.fraction * 100) })
+                  : t("ecartBudgetRetardRecette", {
+                      categorie: e.categorie,
+                      pourcentage: Math.round(e.fraction * 100),
+                    })}
+              </li>
+            ))}
+          </ul>
+          <Link href="/budget" className="mt-1 inline-block underline">
+            {t("voir")}
+          </Link>
         </SuggestionBanner>
       )}
 

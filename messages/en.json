@@ -541,6 +541,8 @@
       "donateursARelancerPluriel": "donors gave last year but not yet this year.",
       "ecartDonsHausse": "Donations and grants collected this year: +{pourcentage}% compared to last year.",
       "ecartDonsBaisse": "Donations and grants collected this year: -{pourcentage}% compared to last year.",
+      "ecartBudgetDepassement": "{categorie}: spending is already at {pourcentage}% of the amount budgeted for the year.",
+      "ecartBudgetRetardRecette": "{categorie}: revenue is only at {pourcentage}% of the budgeted amount, with most of the year already gone.",
       "colMois": "Month",
       "colRecettes": "Income",
       "colDepenses": "Expenses",

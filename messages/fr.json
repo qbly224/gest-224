@@ -541,6 +541,8 @@
       "donateursARelancerPluriel": "donateurs ont contribué l'an dernier mais pas encore cette année.",
       "ecartDonsHausse": "Dons et subventions collectés cette année : +{pourcentage}% par rapport à l'an dernier.",
       "ecartDonsBaisse": "Dons et subventions collectés cette année : -{pourcentage}% par rapport à l'an dernier.",
+      "ecartBudgetDepassement": "{categorie} : dépenses déjà à {pourcentage}% du budget prévu pour l'année.",
+      "ecartBudgetRetardRecette": "{categorie} : recette à seulement {pourcentage}% du montant prévu, alors que l'année est bien avancée.",
       "colMois": "Mois",
       "colRecettes": "Recettes",
       "colDepenses": "Dépenses",
