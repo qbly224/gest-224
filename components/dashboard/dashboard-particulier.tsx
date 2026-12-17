@@ -7,7 +7,11 @@ import { calculerAgregatsFinancesPersonnelles } from "@/lib/comptabilite/agregat
 import { calculerSuggestionsObjectifs } from "@/lib/suggestions-objectifs";
 import { calculerSuggestionsVehicules } from "@/lib/suggestions-vehicules";
 import { calculerSuggestionsTaches } from "@/lib/suggestions-taches";
+import { calculerSuggestionsAchats } from "@/lib/suggestions-achats";
+import { calculerSuggestionsContacts } from "@/lib/suggestions-contacts";
+import { calculerSuggestionsJardinage } from "@/lib/suggestions-jardinage";
 import { replanifierTacheADemain } from "@/lib/actions/taches";
+import { arroserPlanteAujourdhui } from "@/lib/actions/plantes";
 import { MiniBarres, MiniDonut, BarreProgression } from "@/components/dashboard/mini-charts";
 import { ModuleLauncherPersonnel } from "@/components/dashboard/module-launcher-personnel";
 import { OnboardingChecklist } from "@/components/app/onboarding-checklist";
@@ -37,6 +41,9 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
     suggestionsObjectifs,
     suggestionsVehicules,
     suggestionsTaches,
+    suggestionsAchats,
+    suggestionsContacts,
+    suggestionsJardinage,
   ] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
     prisma.tache.count({
@@ -69,6 +76,9 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
     calculerSuggestionsObjectifs(session.tenantId),
     calculerSuggestionsVehicules(session.tenantId),
     calculerSuggestionsTaches(session.tenantId),
+    calculerSuggestionsAchats(session.tenantId),
+    calculerSuggestionsContacts(session.tenantId),
+    calculerSuggestionsJardinage(session.tenantId),
   ]);
 
   const tachesTerminees = tachesTotal - tachesAFaire;
@@ -181,6 +191,65 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
                 <form action={replanifierTacheADemain.bind(null, tache.id)}>
                   <button type="submit" className="shrink-0 font-sans text-xs underline hover:no-underline">
                     {t("replanifierDemain")}
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </SuggestionBanner>
+      )}
+
+      {(suggestionsAchats.nbGarantiesBientotExpirees > 0 ||
+        suggestionsContacts.nbAnniversairesProches > 0) && (
+        <SuggestionBanner
+          cle="particulier-achats-contacts"
+          masquees={tenant.suggestionsMasquees}
+          className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation"
+        >
+          {suggestionsAchats.nbGarantiesBientotExpirees > 0 && (
+            <>
+              {suggestionsAchats.nbGarantiesBientotExpirees}{" "}
+              {suggestionsAchats.nbGarantiesBientotExpirees > 1
+                ? t("garantiesBientotExpireesPluriel")
+                : t("garantiesBientotExpirees")}{" "}
+              <Link href="/achats" className="underline">
+                {t("voir")}
+              </Link>
+              {suggestionsContacts.nbAnniversairesProches > 0 && " · "}
+            </>
+          )}
+          {suggestionsContacts.nbAnniversairesProches > 0 && (
+            <>
+              {suggestionsContacts.nbAnniversairesProches}{" "}
+              {suggestionsContacts.nbAnniversairesProches > 1
+                ? t("anniversairesProchesPluriel")
+                : t("anniversairesProches")}{" "}
+              <Link href="/contacts" className="underline">
+                {t("voir")}
+              </Link>
+            </>
+          )}
+        </SuggestionBanner>
+      )}
+
+      {suggestionsJardinage.nbPlantesAArroser > 0 && (
+        <SuggestionBanner
+          cle="particulier-jardinage"
+          masquees={tenant.suggestionsMasquees}
+          className="rounded-sm bg-accentAssociation-soft px-3 py-2 font-sans text-sm text-accentAssociation"
+        >
+          {suggestionsJardinage.nbPlantesAArroser}{" "}
+          {suggestionsJardinage.nbPlantesAArroser > 1 ? t("plantesAArroserPluriel") : t("plantesAArroser")}{" "}
+          <Link href="/jardinage" className="underline">
+            {t("voir")}
+          </Link>
+          <ul className="mt-2 space-y-1.5">
+            {suggestionsJardinage.plantesActionnables.map((plante) => (
+              <li key={plante.id} className="flex items-center justify-between gap-3">
+                <span className="truncate">{plante.nom}</span>
+                <form action={arroserPlanteAujourdhui.bind(null, plante.id)}>
+                  <button type="submit" className="shrink-0 font-sans text-xs underline hover:no-underline">
+                    {t("marquerArrose")}
                   </button>
                 </form>
               </li>

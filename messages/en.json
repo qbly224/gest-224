@@ -576,7 +576,14 @@
       "vehiculesFicheAMettreAJourPluriel": "vehicle records have not been updated in over 6 months.",
       "tachesARepLanifier": "task is overdue or seems forgotten.",
       "tachesARepLanifierPluriel": "tasks are overdue or seem forgotten.",
-      "replanifierDemain": "Reschedule to tomorrow"
+      "replanifierDemain": "Reschedule to tomorrow",
+      "garantiesBientotExpirees": "warranty is expiring soon (or has already expired).",
+      "garantiesBientotExpireesPluriel": "warranties are expiring soon (or have already expired).",
+      "anniversairesProches": "birthday is coming up in the next 7 days.",
+      "anniversairesProchesPluriel": "birthdays are coming up in the next 7 days.",
+      "plantesAArroser": "plant needs watering.",
+      "plantesAArroserPluriel": "plants need watering.",
+      "marquerArrose": "Mark as watered"
     },
     "notifications": {
       "titre": "Notifications",
@@ -589,7 +596,9 @@
       "tachesEnRetard": "{count, plural, one {# overdue task} other {# overdue tasks}}",
       "vehiculesEcheance": "{count, plural, one {# vehicle to check (insurance/inspection)} other {# vehicles to check (insurance/inspection)}}",
       "rdvProches": "{count, plural, one {# health appointment in the next 7 days} other {# health appointments in the next 7 days}}",
-      "anniversairesProches": "{count, plural, one {# birthday in the next 7 days} other {# birthdays in the next 7 days}}"
+      "anniversairesProches": "{count, plural, one {# birthday in the next 7 days} other {# birthdays in the next 7 days}}",
+      "garantiesExpirent": "{count, plural, one {# warranty expiring soon} other {# warranties expiring soon}}",
+      "plantesAArroser": "{count, plural, one {# plant needing water} other {# plants needing water}}"
     },
     "calendrier": {
       "titre": "Calendar",

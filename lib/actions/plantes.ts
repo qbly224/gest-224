@@ -85,6 +85,31 @@ export async function updatePlante(
   redirect(withToast("/jardinage", "Plante modifiée."));
 }
 
+/**
+ * Transforme en geste explicite la suggestion "plante à arroser" du
+ * tableau de bord (cf. lib/suggestions-jardinage.ts) : un clic met à jour
+ * la date du dernier arrosage à aujourd'hui, sans changer les autres
+ * champs de la plante.
+ */
+export async function arroserPlanteAujourdhui(planteId: string): Promise<void> {
+  const session = await requireSession();
+  const existing = await prisma.plantePersonnelle.findFirst({
+    where: { id: planteId, tenantId: session.tenantId },
+  });
+  if (!existing) {
+    redirect(withToast("/tableau-de-bord", "Plante introuvable."));
+  }
+
+  await prisma.plantePersonnelle.update({
+    where: { id: planteId },
+    data: { dernierArrosage: new Date() },
+  });
+
+  revalidatePath("/tableau-de-bord");
+  revalidatePath("/jardinage");
+  redirect(withToast("/tableau-de-bord", "Plante marquée comme arrosée."));
+}
+
 export async function supprimerPlante(planteId: string): Promise<void> {
   const session = await requireSession();
   const existing = await prisma.plantePersonnelle.findFirst({

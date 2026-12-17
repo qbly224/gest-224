@@ -11,6 +11,7 @@ export type NotificationItem = {
 };
 
 const JOURS_ALERTE_VEHICULE = 30;
+const JOURS_ALERTE_GARANTIE = 30;
 const JOURS_FENETRE = 7;
 
 function dansNJours(date: Date, maintenant: Date, jours: number): boolean {
@@ -117,7 +118,10 @@ export async function obtenirNotifications(
   }
 
   // particulier
-  const [tachesEnRetard, vehicules, rendezVous, contacts] = await Promise.all([
+  const seuilGarantie = new Date(maintenant);
+  seuilGarantie.setDate(seuilGarantie.getDate() + JOURS_ALERTE_GARANTIE);
+
+  const [tachesEnRetard, vehicules, rendezVous, contacts, garantiesBientotExpirees, plantes] = await Promise.all([
     prisma.tache.count({
       where: { tenantId: session.tenantId, statut: { not: "terminee" }, echeance: { lt: maintenant } },
     }),
@@ -132,6 +136,13 @@ export async function obtenirNotifications(
     prisma.contactPersonnel.findMany({
       where: { tenantId: session.tenantId, dateAnniversaire: { not: null } },
       select: { dateAnniversaire: true },
+    }),
+    prisma.objetPersonnel.count({
+      where: { tenantId: session.tenantId, finGarantie: { lt: seuilGarantie } },
+    }),
+    prisma.plantePersonnelle.findMany({
+      where: { tenantId: session.tenantId, frequenceArrosageJours: { not: null }, dernierArrosage: { not: null } },
+      select: { frequenceArrosageJours: true, dernierArrosage: true },
     }),
   ]);
 
@@ -176,6 +187,30 @@ export async function obtenirNotifications(
       id: "anniversaires-proches",
       label: t("anniversairesProches", { count: anniversairesProches }),
       href: "/contacts",
+      urgente: false,
+    });
+  }
+
+  if (garantiesBientotExpirees > 0) {
+    notifications.push({
+      id: "garanties-expirent",
+      label: t("garantiesExpirent", { count: garantiesBientotExpirees }),
+      href: "/achats",
+      urgente: false,
+    });
+  }
+
+  const plantesAArroser = plantes.filter((p) => {
+    const joursDepuis = Math.floor(
+      (maintenant.getTime() - p.dernierArrosage!.getTime()) / (1000 * 60 * 60 * 24)
+    );
+    return p.frequenceArrosageJours! - joursDepuis <= 1;
+  }).length;
+  if (plantesAArroser > 0) {
+    notifications.push({
+      id: "plantes-a-arroser",
+      label: t("plantesAArroser", { count: plantesAArroser }),
+      href: "/jardinage",
       urgente: false,
     });
   }
