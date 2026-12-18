@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { CookieLink } from "@/components/public/cookie-link";
+import { NewsletterForm } from "@/components/public/newsletter-form";
 
 export async function PublicFooter() {
   const t = await getTranslations("public.footer");
@@ -51,6 +52,10 @@ export async function PublicFooter() {
           <div>
             <p className="font-titre text-lg text-white">UniGest</p>
             <p className="mt-2 font-sans text-sm text-white/80">{t("tagline")}</p>
+            <p className="mt-6 font-sans text-xs font-medium uppercase tracking-wide text-white/70">
+              {t("newsletterTitre")}
+            </p>
+            <NewsletterForm />
           </div>
           {colonnes.map((colonne) => (
             <div key={colonne.titre}>

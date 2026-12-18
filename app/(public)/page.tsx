@@ -2,11 +2,30 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import {
+  ListChecks,
+  Wallet,
+  Home,
+  HeartPulse,
+  FileText,
+  Link2,
+  BarChart3,
+  Landmark,
+  Send,
+  Building2,
+  Users,
+  CalendarDays,
+  HandCoins,
+  UserCog,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { getSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { LISTE_PLANS } from "@/lib/plans";
 import { TrustBadges } from "@/components/public/trust-badges";
 import { CompteurAnime } from "@/components/public/compteur-anime";
+import { SectionBadge } from "@/components/public/section-badge";
+import { FeatureIcon } from "@/components/public/feature-icon";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("public.accueil");
@@ -31,6 +50,29 @@ const CLES_FONCTIONNALITES_PERSONNEL = ["organisation", "finances", "famille", "
 
 const CLES_FAQ = ["gratuit", "plusieursEspaces", "donnees", "export", "resiliation"] as const;
 
+const ICONES_PERSONNEL: Record<(typeof CLES_FONCTIONNALITES_PERSONNEL)[number], LucideIcon> = {
+  organisation: ListChecks,
+  finances: Wallet,
+  famille: Home,
+  sante: HeartPulse,
+};
+
+const ICONES_ENTREPRISE: Record<(typeof CLES_FONCTIONNALITES)[number], LucideIcon> = {
+  devisFactures: FileText,
+  chaine: Link2,
+  comptabilite: BarChart3,
+  franchise: Landmark,
+  envoi: Send,
+  multiEntreprise: Building2,
+};
+
+const ICONES_ASSOCIATION: Record<(typeof CLES_FONCTIONNALITES_ASSOCIATION)[number], LucideIcon> = {
+  membres: Users,
+  reunions: CalendarDays,
+  finances: HandCoins,
+  equipe: UserCog,
+};
+
 export default async function AccueilPage() {
   const session = await getSession();
   if (session) {
@@ -39,7 +81,10 @@ export default async function AccueilPage() {
 
   const t = await getTranslations("public.accueil");
   const tPlans = await getTranslations("plans");
-  const nbDocuments = await prisma.document.count();
+  const [nbDocuments, nbEspaces] = await Promise.all([
+    prisma.document.count(),
+    prisma.tenant.count(),
+  ]);
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -103,7 +148,11 @@ export default async function AccueilPage() {
       <section className="border-t border-encre/10 py-16">
         <div className="mx-auto max-w-5xl px-6">
           <div className="text-center">
-            <h2 className="font-titre text-2xl text-encre">{t("personnelTitre")}</h2>
+            <SectionBadge accent="personnel">{t("badgePersonnel")}</SectionBadge>
+            <h2 className="mt-3 font-titre text-2xl text-encre">
+              {t("personnelTitreAvant")}{" "}
+              <span className="text-accentPersonnel">{t("personnelTitreAccent")}</span>
+            </h2>
             <p className="mx-auto mt-2 max-w-2xl font-sans text-sm text-encre/70">
               {t("personnelDescription")}
             </p>
@@ -114,7 +163,8 @@ export default async function AccueilPage() {
                 key={cle}
                 className="h-full rounded-sm p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-surface hover:shadow-xl hover:shadow-encre/10"
               >
-                <h3 className="font-titre text-lg text-encre">
+                <FeatureIcon icon={ICONES_PERSONNEL[cle]} accent="personnel" />
+                <h3 className="mt-3 font-titre text-lg text-encre">
                   {t(`personnelFonctionnalites.${cle}.titre`)}
                 </h3>
                 <p className="mt-2 font-sans text-sm text-encre/70">
@@ -130,7 +180,11 @@ export default async function AccueilPage() {
       <section className="border-t border-encre/10 bg-surface/60 py-16">
         <div className="mx-auto max-w-5xl px-6">
           <div className="text-center">
-            <h2 className="font-titre text-2xl text-encre">{t("fonctionnalitesTitre")}</h2>
+            <SectionBadge accent="entreprise">{t("badgeEntreprise")}</SectionBadge>
+            <h2 className="mt-3 font-titre text-2xl text-encre">
+              {t("fonctionnalitesTitreAvant")}{" "}
+              <span className="text-accentEntreprise">{t("fonctionnalitesTitreAccent")}</span>
+            </h2>
           </div>
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {CLES_FONCTIONNALITES.map((cle) => (
@@ -138,7 +192,8 @@ export default async function AccueilPage() {
                 key={cle}
                 className="h-full rounded-sm p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-surface hover:shadow-xl hover:shadow-encre/10"
               >
-                <h3 className="font-titre text-lg text-encre">
+                <FeatureIcon icon={ICONES_ENTREPRISE[cle]} accent="entreprise" />
+                <h3 className="mt-3 font-titre text-lg text-encre">
                   {t(`fonctionnalites.${cle}.titre`)}
                 </h3>
                 <p className="mt-2 font-sans text-sm text-encre/70">
@@ -153,7 +208,11 @@ export default async function AccueilPage() {
       <section className="border-t border-encre/10 bg-surface/60 py-16">
         <div className="mx-auto max-w-5xl px-6">
           <div className="text-center">
-            <h2 className="font-titre text-2xl text-encre">{t("associationTitre")}</h2>
+            <SectionBadge accent="association">{t("badgeAssociation")}</SectionBadge>
+            <h2 className="mt-3 font-titre text-2xl text-encre">
+              {t("associationTitreAvant")}{" "}
+              <span className="text-accentAssociation">{t("associationTitreAccent")}</span>
+            </h2>
             <p className="mx-auto mt-2 max-w-2xl font-sans text-sm text-encre/70">
               {t("associationDescription")}
             </p>
@@ -164,7 +223,8 @@ export default async function AccueilPage() {
                 key={cle}
                 className="h-full rounded-sm p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-surface hover:shadow-xl hover:shadow-encre/10"
               >
-                <h3 className="font-titre text-lg text-encre">
+                <FeatureIcon icon={ICONES_ASSOCIATION[cle]} accent="association" />
+                <h3 className="mt-3 font-titre text-lg text-encre">
                   {t(`associationFonctionnalites.${cle}.titre`)}
                 </h3>
                 <p className="mt-2 font-sans text-sm text-encre/70">
@@ -176,41 +236,72 @@ export default async function AccueilPage() {
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="mx-auto max-w-2xl px-6 text-center">
-          <p className="font-mono text-4xl text-encre">
-            <CompteurAnime valeur={nbDocuments} suffixe="+" />
-          </p>
-          <p className="mt-2 font-sans text-sm text-encre/75">{t("statDocuments")}</p>
+      <section className="bg-encre py-16">
+        <div className="mx-auto max-w-3xl px-6 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-ivoire/10 px-3 py-1 font-sans text-xs font-medium text-ivoire/90">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
+            {t("badgeConfiance")}
+          </span>
+          <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
+            <div>
+              <p className="font-mono text-4xl text-ivoire">
+                <CompteurAnime valeur={nbDocuments} suffixe="+" />
+              </p>
+              <p className="mt-2 font-sans text-sm text-ivoire/70">{t("statDocuments")}</p>
+            </div>
+            <div>
+              <p className="font-mono text-4xl text-ivoire">
+                <CompteurAnime valeur={nbEspaces} suffixe="+" />
+              </p>
+              <p className="mt-2 font-sans text-sm text-ivoire/70">{t("statEspaces")}</p>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="py-16">
         <div className="mx-auto max-w-4xl px-6 text-center">
-          <h2 className="font-titre text-2xl text-encre">{t("tarifsTitre")}</h2>
+          <SectionBadge>{t("badgeTarifs")}</SectionBadge>
+          <h2 className="mt-3 font-titre text-2xl text-encre">{t("tarifsTitre")}</h2>
           <p className="mt-2 font-sans text-sm text-encre/70">{t("tarifsDescription")}</p>
           <div className="mx-auto mt-10 grid max-w-xl grid-cols-1 gap-6 sm:grid-cols-2">
-            {LISTE_PLANS.map((plan) => (
-              <div
-                key={plan.id}
-                className="flex h-full flex-col rounded-sm border border-encre/20 bg-surface/70 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-encre/40 hover:shadow-xl hover:shadow-encre/10"
-              >
-                <h3 className="font-titre text-xl text-encre">{tPlans(`${plan.id}.label`)}</h3>
-                <p className="mt-2 font-mono text-2xl text-encre">
-                  {plan.prixMensuel === 0 ? "0 €" : `${plan.prixMensuel} €`}
-                  <span className="font-sans text-sm text-encre/75"> / mois</span>
-                </p>
-                {plan.id !== "gratuit" && (
-                  <p className="mt-1 font-sans text-xs text-encre/70">{t("essaiGratuitBadge")}</p>
-                )}
-                <Link
-                  href={`/inscription?plan=${plan.id}`}
-                  className="mt-4 rounded-sm border border-encre/30 px-4 py-2 text-center font-sans text-sm text-encre hover:bg-encre/5"
+            {LISTE_PLANS.map((plan) => {
+              const populaire = plan.id === "starter";
+              return (
+                <div
+                  key={plan.id}
+                  className={`relative flex h-full flex-col rounded-sm border p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-encre/10 ${
+                    populaire
+                      ? "border-encre bg-surface hover:border-encre"
+                      : "border-encre/20 bg-surface/70 hover:border-encre/40"
+                  }`}
                 >
-                  {t("choisir", { plan: tPlans(`${plan.id}.label`) })}
-                </Link>
-              </div>
-            ))}
+                  {populaire && (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-encre px-3 py-1 font-sans text-xs font-medium text-ivoire">
+                      {t("populaire")}
+                    </span>
+                  )}
+                  <h3 className="font-titre text-xl text-encre">{tPlans(`${plan.id}.label`)}</h3>
+                  <p className="mt-2 font-mono text-2xl text-encre">
+                    {plan.prixMensuel === 0 ? "0 €" : `${plan.prixMensuel} €`}
+                    <span className="font-sans text-sm text-encre/75"> / mois</span>
+                  </p>
+                  {plan.id !== "gratuit" && (
+                    <p className="mt-1 font-sans text-xs text-encre/70">{t("essaiGratuitBadge")}</p>
+                  )}
+                  <Link
+                    href={`/inscription?plan=${plan.id}`}
+                    className={`mt-4 rounded-sm border px-4 py-2 text-center font-sans text-sm ${
+                      populaire
+                        ? "border-encre bg-encre text-ivoire hover:bg-encre-light"
+                        : "border-encre/30 text-encre hover:bg-encre/5"
+                    }`}
+                  >
+                    {t("choisir", { plan: tPlans(`${plan.id}.label`) })}
+                  </Link>
+                </div>
+              );
+            })}
           </div>
           <Link href="/tarifs" className="mt-6 inline-block font-sans text-sm text-encre underline">
             {t("comparerPlans")}

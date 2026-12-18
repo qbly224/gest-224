@@ -1720,3 +1720,14 @@ model AuditLog {
   @@index([tenantId, createdAt])
   @@map("audit_logs")
 }
+
+// Inscription à la newsletter depuis le site public (pied de page) - pas de
+// tenant associé : un simple visiteur, pas forcément un compte UniGest.
+model AbonneNewsletter {
+  id    String @id @default(uuid())
+  email String @unique
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("abonnes_newsletter")
+}
