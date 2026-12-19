@@ -4,7 +4,7 @@ Six semaines de contenu, du **vendredi 18 décembre 2026** au **mardi 26 janvier
 soit 14 publications. Chaque publication part sur **TikTok et Facebook** le même jour.
 
 - ✅ = le fichier est prêt dans `videos/` ou `visuels/`
-- 🎬 = à filmer ou à produire (4 au total, idées et texte fournis)
+- 🎬 = à filmer ou à produire (3 au total, idées et texte fournis)
 
 Hashtags de base à mettre partout : `#QbelyTech` + `#Gest224` ou `#Werdhe`.
 
@@ -39,7 +39,7 @@ programmez donc par lots de 3 ou 4 publications.
 | 5 | Mer. 30/12 | « En 2027, on arrête Excel » | `videos/gest-224-presentation.mp4` | ✅ |
 | 6 | Sam. 02/01 | Bonne année + nos réalisations | `visuels/post-nos-realisations.png` | ✅ |
 | 7 | Mar. 05/01 | Werdhe : 3 erreurs de propriétaire | `visuels/carrousel-werdhe-1..4.png` | ✅ |
-| 8 | Ven. 08/01 | Astuce : devis → facture en 1 clic | Enregistrement d'écran 15 s | 🎬 |
+| 8 | Ven. 08/01 | Astuce : devis → facture en 1 clic | `videos/gest-224-astuce-devis-facture.mp4` | ✅ |
 | 9 | Lun. 11/01 | Coulisses : pourquoi QbelyTech | Face caméra 30 s | 🎬 |
 | 10 | Jeu. 14/01 | Werdhe côté locataire (Mobile Money) | `visuels/post-realisation-werdhe.png` | ✅ |
 | 11 | Dim. 17/01 | FAQ : « C'est vraiment gratuit ? » | Réponse vidéo à un commentaire | 🎬 |
@@ -119,9 +119,10 @@ une nouvelle vidéo.
 > Propriétaire ? Évite ces 3 erreurs 👇 Laquelle t'est déjà arrivée ?
 > #Werdhe #propriétaire #immobilier #loyer #Afrique #MobileMoney
 
-### 8. Ven. 08/01 : Astuce Gest-224 🎬
-**Média** : enregistrement d'écran du téléphone (15 s) : ouvrir un devis accepté → *Convertir en facture* → la facture apparaît.
-Texte à l'écran : « Ton devis est accepté ? 1 clic et c'est une facture ✅ »
+### 8. Ven. 08/01 : Astuce Gest-224 ✅
+**Média** : `videos/gest-224-astuce-devis-facture.mp4` (16 s, faite avec de vraies captures de l'application).
+Déroulé : « Ton devis est accepté ? ✅ » → appui sur *Convertir en facture* → « Ta facture est prête ✓ Rien à retaper »
+→ Client ✓ Lignes ✓ Totaux ✓ → gest-224.fr. Ajoutez un son entraînant dans TikTok.
 
 > Astuce Gest-224 : ton devis devient une facture en 1 clic, sans rien retaper 🙌
 > 👉 gest-224.fr
