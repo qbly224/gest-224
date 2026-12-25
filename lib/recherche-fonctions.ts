@@ -62,6 +62,7 @@ const ENTREPRISE: Fonction[] = [
   { cle: "entreprise", href: "/entreprise", motsCles: "entreprise logo siret adresse tva paramètres mot de passe sécurité double authentification company settings security" },
   { cle: "abonnement", href: "/abonnement", motsCles: "formule offre prix unigest payer plan subscription billing" },
   { cle: "equipe", href: "/equipe", motsCles: "équipe collaborateur salarié inviter utilisateur accès team invite", proprietaire: true },
+  { cle: "automatisation", href: "/automatisations/nouveau", motsCles: "automatiser règle automatique répéter rappel automation rule", proprietaire: true },
 ];
 
 const ASSOCIATION: Fonction[] = [
@@ -81,6 +82,7 @@ const ASSOCIATION: Fonction[] = [
   { cle: "association", href: "/entreprise", motsCles: "association logo rna adresse paramètres mot de passe sécurité settings security", domaine: "entreprise" },
   { cle: "abonnement", href: "/abonnement", motsCles: "formule offre prix unigest payer plan subscription billing", domaine: "abonnement" },
   { cle: "equipe", href: "/equipe", motsCles: "équipe trésorier secrétaire inviter rôle accès team invite", proprietaire: true },
+  { cle: "automatisation", href: "/automatisations/nouveau", motsCles: "automatiser règle automatique répéter rappel automation rule", proprietaire: true },
 ];
 
 const CATALOGUE: Record<TypeCompte, Fonction[]> = {

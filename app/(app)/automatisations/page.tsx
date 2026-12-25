@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { Zap } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { requireSession } from "@/lib/auth";
+import { exigerProprietaire } from "@/lib/automatisations/acces";
+import { trouverDeclencheur } from "@/lib/automatisations/declencheurs";
+import { ACCENT_PAR_UNIVERS } from "@/lib/univers-accent";
 import { prisma } from "@/lib/prisma";
 import { basculerActifAutomatisation, creerModeleAutomatisations } from "@/lib/actions/automatisations";
 import { EmptyState } from "@/components/ui/empty-state";
 
 export default async function AutomatisationsPage() {
-  const session = await requireSession();
+  const session = await exigerProprietaire();
+  const accent = ACCENT_PAR_UNIVERS[session.typeCompte];
   const t = await getTranslations("app.automatisations");
 
   const automatisations = await prisma.automatisationPersonnelle.findMany({
@@ -27,11 +30,14 @@ export default async function AutomatisationsPage() {
         </Link>
       </div>
 
+      <p className="mt-1 font-sans text-sm text-encre/70">{t("intro")}</p>
+
       {automatisations.length === 0 ? (
         <EmptyState
           icon={Zap}
           titre={t("emptyDefault")}
           description={t("explication")}
+          accentClassName={`${accent.badgeBg} ${accent.badgeText}`}
           secondaryActionForm={creerModeleAutomatisations}
           secondaryActionLabel={t("partirModele")}
         />
@@ -41,14 +47,12 @@ export default async function AutomatisationsPage() {
             <div
               key={automatisation.id}
               className={`flex items-start gap-3 rounded-sm border p-4 shadow-sm ${
-                automatisation.actif
-                  ? "border-accentPersonnel/30 bg-accentPersonnel-soft"
-                  : "border-encre/15 bg-surface"
+                automatisation.actif ? `border-encre/15 ${accent.badgeBg}` : "border-encre/15 bg-surface"
               }`}
             >
               <div
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-sm ${
-                  automatisation.actif ? "bg-accentPersonnel text-ivoire" : "bg-encre/10 text-encre/50"
+                  automatisation.actif ? `${accent.dot} text-ivoire` : "bg-encre/10 text-encre/50"
                 }`}
               >
                 <Zap size={18} strokeWidth={1.75} />
@@ -62,7 +66,15 @@ export default async function AutomatisationsPage() {
                 </Link>
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-encre/60">
                   <span>{t(`declencheurs.${automatisation.declencheur}`)}</span>
-                  <span>{t("joursAvantCourt", { nombre: automatisation.joursAvant })}</span>
+                  <span>
+                    {t(
+                      trouverDeclencheur(session.typeCompte, automatisation.declencheur)?.sens === "apres"
+                        ? "joursApresCourt"
+                        : "joursAvantCourt",
+                      { nombre: automatisation.joursAvant }
+                    )}
+                  </span>
+                  {automatisation.prevenirConcernes && <span>{t("membresPrevenus")}</span>}
                 </div>
               </div>
               <form action={basculerActifAutomatisation.bind(null, automatisation.id)}>
@@ -70,7 +82,7 @@ export default async function AutomatisationsPage() {
                   type="submit"
                   aria-label={t("basculerActif")}
                   className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
-                    automatisation.actif ? "bg-accentPersonnel" : "bg-encre/20"
+                    automatisation.actif ? accent.dot : "bg-encre/20"
                   }`}
                 >
                   <span

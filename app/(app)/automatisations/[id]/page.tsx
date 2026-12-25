@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { requireSession } from "@/lib/auth";
+import { exigerProprietaire } from "@/lib/automatisations/acces";
 import { prisma } from "@/lib/prisma";
 import { updateAutomatisation, supprimerAutomatisation } from "@/lib/actions/automatisations";
 import { AutomatisationForm } from "@/components/automatisations/automatisation-form";
@@ -12,7 +12,7 @@ export default async function ModifierAutomatisationPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const session = await requireSession();
+  const session = await exigerProprietaire();
   const t = await getTranslations("app.automatisations");
 
   const automatisation = await prisma.automatisationPersonnelle.findFirst({
@@ -32,6 +32,7 @@ export default async function ModifierAutomatisationPage({
         </form>
       </div>
       <AutomatisationForm
+        typeCompte={session.typeCompte}
         automatisation={automatisation}
         action={updateAutomatisation.bind(null, automatisation.id)}
       />

@@ -3,6 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { peutAcceder } from "@/lib/permissions-shared";
 import { nomAffichageClientSnapshot, type ClientSnapshot } from "@/lib/documents/snapshot";
 import type { RoleUtilisateur, TypeCompte } from "@prisma/client";
+import { jourDe } from "@/lib/jour";
+
+export { jourDe };
 
 export type ElementAujourdhui = {
   id: string;
@@ -18,13 +21,6 @@ export type ElementAujourdhui = {
 const HORIZON_JOURS = 7;
 // Même seuil que la cloche de notifications pour les véhicules.
 const HORIZON_VEHICULE_JOURS = 30;
-
-const formatJour = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" });
-
-/** Jour calendaire (YYYY-MM-DD) vu depuis la France, comparable en texte. */
-export function jourDe(date: Date): string {
-  return formatJour.format(date);
-}
 
 function dansJours(maintenant: Date, jours: number): Date {
   return new Date(maintenant.getTime() + jours * 24 * 60 * 60 * 1000);

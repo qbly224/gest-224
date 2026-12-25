@@ -1234,12 +1234,16 @@ enum DeclencheurAutomatisation {
   assurance_vehicule
   controle_technique_vehicule
   depart_voyage
+  facture_impayee
+  devis_sans_reponse
+  echeance_chantier
+  reunion_a_venir
+  cotisation_impayee
 }
 
-// Module Automatisations (compte "particulier") : règles SI/ALORS
-// simples, une seule action pour ce lot (email de rappel avant
-// échéance) - cf. lib/automatisations/executer.ts, exécuté
-// quotidiennement par un job planifié (cf. app/api/cron/automatisations).
+// Automatisations "quand ceci, me prévenir" des trois univers (le nom du
+// modèle date du temps où seul l'espace Personnel en avait) - cf.
+// lib/automatisations/, exécuté chaque jour (app/api/cron/automatisations).
 model AutomatisationPersonnelle {
   id String @id @default(uuid())
 
@@ -1250,6 +1254,8 @@ model AutomatisationPersonnelle {
   declencheur       DeclencheurAutomatisation
   joursAvant        Int                       @default(1) @map("jours_avant")
   actif             Boolean                   @default(true)
+  // Écrire aussi aux personnes concernées (membres) : jamais par défaut.
+  prevenirConcernes Boolean                   @default(false) @map("prevenir_concernes")
   // Dernière date (jour civil) où cette règle a déjà envoyé son rappel -
   // évite un doublon si le job tourne plusieurs fois le même jour.
   derniereExecution DateTime?                 @map("derniere_execution")

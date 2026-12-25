@@ -36,11 +36,24 @@ concurrents et la matrice comparative restent à faire.
   tronqué les tables de plus de 1000 lignes), procédure dans
   `docs/restauration.md`.
 
+## Fait (lot 4)
+
+- **Automatisations** (`/automatisations`, propriétaire seulement) pour les
+  trois univers : factures impayées, devis sans réponse, chantiers ;
+  réunions et cotisations ; les cinq règles personnelles existantes. Email au
+  propriétaire, et aux membres seulement si la règle le demande. Jamais
+  d'email automatique aux clients depuis ces règles.
+- **À anticiper** (sur Aujourd'hui) : retard de paiement probable, chantier
+  non commencé, journée chargée, budget en voie d'être dépassé. Règles
+  simples et explicables (`lib/anticipation-regles.ts`), sans IA.
+- Limites : les règles agissent le jour exact du délai (pas de rattrapage) ;
+  un budget annuel d'association n'est plus signalé en toute fin d'année,
+  faute d'écart suffisant.
+
 ## Lots suivants, réalisables sans service externe
 
 | Lot | Leviers | Contenu |
 |---|---|---|
-| 4 | 3, 8 | Automatisations « quand ceci, faire cela » pour les trois univers, anticipation (surcharge, budget, retards probables) |
 | 5 | 5 | Versions de documents, recherche dans le contenu, rappels d'expiration, liens entre documents, partage avec droits |
 | 6 | 9, 10 | Centre d'aide intégré, demandes d'assistance, accès expert-comptable en lecture |
 | 7 | 7 | API documentée et webhooks |

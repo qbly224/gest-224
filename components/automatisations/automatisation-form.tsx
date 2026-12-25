@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
-import type { AutomatisationPersonnelle } from "@prisma/client";
+import type { AutomatisationPersonnelle, TypeCompte } from "@prisma/client";
 import { initialActionState, type ActionState } from "@/lib/actions/types";
+import { DECLENCHEURS } from "@/lib/automatisations/declencheurs";
 import { FieldError } from "@/components/forms/field-error";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { inputClass, labelClass } from "@/lib/ui";
@@ -13,23 +14,21 @@ type AutomatisationFormAction = (
   formData: FormData
 ) => Promise<ActionState>;
 
-const DECLENCHEURS = [
-  "echeance_tache",
-  "echeance_objectif",
-  "assurance_vehicule",
-  "controle_technique_vehicule",
-  "depart_voyage",
-] as const;
-
 export function AutomatisationForm({
+  typeCompte,
   automatisation,
   action,
 }: {
+  typeCompte: TypeCompte;
   automatisation?: AutomatisationPersonnelle;
   action: AutomatisationFormAction;
 }) {
   const t = useTranslations("app.automatisations");
   const [state, formAction] = useActionState(action, initialActionState);
+  const choix = DECLENCHEURS[typeCompte];
+  const [cle, setCle] = useState<string>(automatisation?.declencheur ?? choix[0].cle);
+  const declencheur = choix.find((d) => d.cle === cle) ?? choix[0];
+  const apres = declencheur.sens === "apres";
 
   return (
     <form action={formAction} className="mt-6 space-y-6">
@@ -61,12 +60,13 @@ export function AutomatisationForm({
           <select
             id="declencheur"
             name="declencheur"
-            defaultValue={automatisation?.declencheur ?? "echeance_tache"}
+            value={cle}
+            onChange={(e) => setCle(e.target.value)}
             className={inputClass}
           >
-            {DECLENCHEURS.map((valeur) => (
-              <option key={valeur} value={valeur}>
-                {t(`declencheurs.${valeur}`)}
+            {choix.map((d) => (
+              <option key={d.cle} value={d.cle}>
+                {t(`declencheurs.${d.cle}`)}
               </option>
             ))}
           </select>
@@ -74,23 +74,38 @@ export function AutomatisationForm({
         </div>
         <div>
           <label className={labelClass} htmlFor="joursAvant">
-            {t("joursAvant")}
+            {apres ? t("joursApres") : t("joursAvant")}
           </label>
           <input
             id="joursAvant"
             name="joursAvant"
             type="number"
-            min={0}
+            min={apres ? 1 : 0}
             max={90}
             required
-            defaultValue={automatisation?.joursAvant ?? 1}
+            defaultValue={automatisation?.joursAvant ?? declencheur.joursModele}
             className={inputClass}
           />
           <FieldError messages={state.fieldErrors?.joursAvant} />
         </div>
       </div>
 
-      <p className="font-sans text-xs text-encre/60">{t("explication")}</p>
+      {declencheur.peutPrevenir && (
+        <label className="flex items-start gap-3 font-sans text-sm text-encre">
+          <input
+            type="checkbox"
+            name="prevenirConcernes"
+            defaultChecked={automatisation?.prevenirConcernes ?? false}
+            className="mt-1"
+          />
+          <span>
+            {t(`prevenir.${declencheur.cle}`)}
+            <span className="block text-xs text-encre/70">{t("prevenirAide")}</span>
+          </span>
+        </label>
+      )}
+
+      <p className="font-sans text-xs text-encre/60">{apres ? t("explicationApres") : t("explication")}</p>
 
       <SubmitButton>{t("enregistrer")}</SubmitButton>
     </form>

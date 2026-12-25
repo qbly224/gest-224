@@ -2,38 +2,53 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireSession } from "@/lib/auth";
+import { getTranslations } from "next-intl/server";
+import type { TypeCompte } from "@prisma/client";
+import { exigerProprietaire } from "@/lib/automatisations/acces";
+import { DECLENCHEURS, trouverDeclencheur } from "@/lib/automatisations/declencheurs";
 import { prisma } from "@/lib/prisma";
 import { automatisationSchema } from "@/lib/validation/automatisation";
 import { withToast } from "@/lib/toast";
 import type { ActionState } from "@/lib/actions/types";
 
-function parseAutomatisationForm(formData: FormData) {
-  return automatisationSchema.safeParse({
+function lireFormulaire(typeCompte: TypeCompte, formData: FormData) {
+  const parsed = automatisationSchema.safeParse({
     nom: formData.get("nom"),
-    declencheur: formData.get("declencheur") || "echeance_tache",
-    joursAvant: formData.get("joursAvant") || 1,
+    declencheur: formData.get("declencheur"),
+    joursAvant: formData.get("joursAvant") ?? 1,
+    prevenirConcernes: formData.get("prevenirConcernes") === "on",
   });
+  if (!parsed.success) {
+    return { erreur: { fieldErrors: parsed.error.flatten().fieldErrors } };
+  }
+  const declencheur = trouverDeclencheur(typeCompte, parsed.data.declencheur);
+  if (!declencheur) {
+    return { erreur: { fieldErrors: { declencheur: ["Déclencheur inconnu."] } } };
+  }
+  // "0 jour après" manquerait ce qui est créé après le passage du matin.
+  if (declencheur.sens === "apres" && parsed.data.joursAvant < 1) {
+    return { erreur: { fieldErrors: { joursAvant: ["Indiquez au moins 1 jour."] } } };
+  }
+  return {
+    data: {
+      nom: parsed.data.nom,
+      declencheur: declencheur.cle,
+      joursAvant: parsed.data.joursAvant,
+      prevenirConcernes: Boolean(declencheur.peutPrevenir) && parsed.data.prevenirConcernes,
+    },
+  };
 }
 
 export async function createAutomatisation(
   _prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  const session = await requireSession();
-  const parsed = parseAutomatisationForm(formData);
-  if (!parsed.success) {
-    return { fieldErrors: parsed.error.flatten().fieldErrors };
-  }
-  const data = parsed.data;
+  const session = await exigerProprietaire();
+  const { data, erreur } = lireFormulaire(session.typeCompte, formData);
+  if (!data) return erreur;
 
   await prisma.automatisationPersonnelle.create({
-    data: {
-      tenantId: session.tenantId,
-      nom: data.nom,
-      declencheur: data.declencheur,
-      joursAvant: data.joursAvant,
-    },
+    data: { tenantId: session.tenantId, ...data },
   });
 
   revalidatePath("/automatisations");
@@ -45,12 +60,9 @@ export async function updateAutomatisation(
   _prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  const session = await requireSession();
-  const parsed = parseAutomatisationForm(formData);
-  if (!parsed.success) {
-    return { fieldErrors: parsed.error.flatten().fieldErrors };
-  }
-  const data = parsed.data;
+  const session = await exigerProprietaire();
+  const { data, erreur } = lireFormulaire(session.typeCompte, formData);
+  if (!data) return erreur;
 
   const existing = await prisma.automatisationPersonnelle.findFirst({
     where: { id: automatisationId, tenantId: session.tenantId },
@@ -59,14 +71,7 @@ export async function updateAutomatisation(
     return { error: "Automatisation introuvable." };
   }
 
-  await prisma.automatisationPersonnelle.update({
-    where: { id: automatisationId },
-    data: {
-      nom: data.nom,
-      declencheur: data.declencheur,
-      joursAvant: data.joursAvant,
-    },
-  });
+  await prisma.automatisationPersonnelle.update({ where: { id: automatisationId }, data });
 
   revalidatePath("/automatisations");
   revalidatePath(`/automatisations/${automatisationId}`);
@@ -74,7 +79,7 @@ export async function updateAutomatisation(
 }
 
 export async function supprimerAutomatisation(automatisationId: string): Promise<void> {
-  const session = await requireSession();
+  const session = await exigerProprietaire();
   const existing = await prisma.automatisationPersonnelle.findFirst({
     where: { id: automatisationId, tenantId: session.tenantId },
   });
@@ -86,38 +91,30 @@ export async function supprimerAutomatisation(automatisationId: string): Promise
   redirect(withToast("/automatisations", "Automatisation supprimée."));
 }
 
-const MODELE_AUTOMATISATIONS: {
-  nom: string;
-  declencheur: "echeance_tache" | "echeance_objectif" | "assurance_vehicule" | "controle_technique_vehicule" | "depart_voyage";
-  joursAvant: number;
-}[] = [
-  { nom: "Rappel avant une échéance de tâche", declencheur: "echeance_tache", joursAvant: 1 },
-  { nom: "Rappel avant l'échéance d'un objectif", declencheur: "echeance_objectif", joursAvant: 3 },
-  { nom: "Rappel avant l'échéance de l'assurance véhicule", declencheur: "assurance_vehicule", joursAvant: 15 },
-  { nom: "Rappel avant le contrôle technique", declencheur: "controle_technique_vehicule", joursAvant: 15 },
-  { nom: "Rappel avant un départ en voyage", declencheur: "depart_voyage", joursAvant: 3 },
-];
-
-// Modèle de démarrage (bouton "Partir d'un modèle" sur l'écran vide) :
-// quelques rappels courants, désactivables ou supprimables individuellement.
+// Modèle de démarrage (bouton "Partir d'un modèle" sur l'écran vide) : une
+// règle par déclencheur, qui ne prévient que le propriétaire.
 export async function creerModeleAutomatisations(): Promise<void> {
-  const session = await requireSession();
+  const session = await exigerProprietaire();
+  const t = await getTranslations("app.automatisations");
 
-  await prisma.automatisationPersonnelle.createMany({
-    data: MODELE_AUTOMATISATIONS.map((modele) => ({
-      tenantId: session.tenantId,
-      nom: modele.nom,
-      declencheur: modele.declencheur,
-      joursAvant: modele.joursAvant,
-    })),
-  });
+  const existantes = await prisma.automatisationPersonnelle.count({ where: { tenantId: session.tenantId } });
+  if (existantes === 0) {
+    await prisma.automatisationPersonnelle.createMany({
+      data: DECLENCHEURS[session.typeCompte].map((d) => ({
+        tenantId: session.tenantId,
+        nom: t(`modeles.${d.cle}`),
+        declencheur: d.cle,
+        joursAvant: d.joursModele,
+      })),
+    });
+  }
 
   revalidatePath("/automatisations");
   redirect(withToast("/automatisations", "Automatisations modèles créées."));
 }
 
 export async function basculerActifAutomatisation(automatisationId: string): Promise<void> {
-  const session = await requireSession();
+  const session = await exigerProprietaire();
   const existing = await prisma.automatisationPersonnelle.findFirst({
     where: { id: automatisationId, tenantId: session.tenantId },
   });

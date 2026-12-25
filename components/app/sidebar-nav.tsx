@@ -104,6 +104,7 @@ const APRES_DOCUMENTS = [
   { href: "/clients", cle: "clients", Icon: Users },
   { href: "/depenses", cle: "depenses", Icon: Wallet },
   { href: "/catalogue", cle: "catalogue", Icon: Package },
+  { href: "/automatisations", cle: "automatisations", Icon: Zap },
   { href: "/rapport", cle: "rapport", Icon: BarChart3 },
   { href: "/entreprise", cle: "entreprise", Icon: Building2 },
   { href: "/abonnement", cle: "abonnement", Icon: Star },
@@ -120,6 +121,7 @@ const LIENS_ASSOCIATION: readonly LienNav[] = [
   { href: "/cotisations", cle: "cotisations", Icon: HandCoins, domaine: "cotisations" },
   { href: "/reunions", cle: "reunions", Icon: CalendarDays, domaine: "reunions" },
   { href: "/annonces", cle: "annonces", Icon: Megaphone, domaine: "annonces" },
+  { href: "/automatisations", cle: "automatisations", Icon: Zap },
   { href: "/documents", cle: "documents", Icon: Archive, domaine: "documents" },
   { href: "/depenses", cle: "depenses", Icon: Wallet, domaine: "depenses" },
   { href: "/dons", cle: "dons", Icon: Gift, domaine: "dons" },
@@ -189,7 +191,9 @@ export function SidebarNav({
   const estEntreprise = typeCompte === "entreprise";
   const tousAvant: readonly LienNav[] = estAssociation
     ? LIENS_ASSOCIATION.filter((l) =>
-        l.cle === "equipe" ? role === "owner" : !l.domaine || peutAcceder(role, l.domaine)
+        l.cle === "equipe" || l.cle === "automatisations"
+          ? role === "owner"
+          : !l.domaine || peutAcceder(role, l.domaine)
       )
     : estEntreprise
       ? AVANT_DOCUMENTS
@@ -197,7 +201,7 @@ export function SidebarNav({
   const tousDocuments: readonly LienNav[] = estEntreprise ? DOCUMENT_LINKS : [];
   const tousApres: readonly LienNav[] = estEntreprise
     ? [
-        ...APRES_DOCUMENTS,
+        ...APRES_DOCUMENTS.filter((l) => l.cle !== "automatisations" || role === "owner"),
         ...(role === "owner" ? [{ href: "/equipe", cle: "equipe", Icon: UserCog }] : []),
       ]
     : [];

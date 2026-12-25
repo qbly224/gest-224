@@ -991,16 +991,43 @@
         "echeance_objectif": "Échéance d'un objectif",
         "assurance_vehicule": "Échéance d'assurance véhicule",
         "controle_technique_vehicule": "Échéance de contrôle technique",
-        "depart_voyage": "Départ en voyage"
+        "depart_voyage": "Départ en voyage",
+        "facture_impayee": "Facture impayée après son échéance",
+        "devis_sans_reponse": "Devis envoyé resté sans réponse",
+        "echeance_chantier": "Échéance d'un chantier",
+        "reunion_a_venir": "Réunion à venir",
+        "cotisation_impayee": "Cotisation restée impayée"
       },
       "joursAvant": "Jours avant l'échéance",
       "joursAvantCourt": "{nombre} jour(s) avant",
-      "explication": "Un email de rappel vous sera envoyé dès qu'un élément correspondant arrive à échéance dans ce délai.",
+      "explication": "Vous recevez un email le jour où un élément arrive dans ce délai. Ce qui est déjà plus proche n'est pas repris.",
       "basculerActif": "Activer ou désactiver",
       "enregistrer": "Enregistrer",
       "enregistre": "Automatisation enregistrée.",
       "confirmSuppression": "Supprimer cette automatisation ?",
-      "partirModele": "Partir d'un modèle"
+      "partirModele": "Partir d'un modèle",
+      "intro": "« Quand ceci arrive, prévenez-moi » : chaque matin, UniGest vérifie vos règles et vous envoie un email.",
+      "joursApres": "Jours après",
+      "joursApresCourt": "{nombre} jour(s) après",
+      "membresPrevenus": "membres prévenus",
+      "explicationApres": "Vous recevez un email le jour où le délai est atteint. Ce qui l'a déjà dépassé n'est pas repris.",
+      "prevenir": {
+        "reunion_a_venir": "Envoyer aussi un rappel aux participants (ou à tous les membres actifs si aucun n'est inscrit)",
+        "cotisation_impayee": "Envoyer aussi un rappel au membre concerné"
+      },
+      "prevenirAide": "Les messages partent automatiquement, au nom de votre association, sans vous demander confirmation.",
+      "modeles": {
+        "echeance_tache": "Rappel avant une échéance de tâche",
+        "echeance_objectif": "Rappel avant l'échéance d'un objectif",
+        "assurance_vehicule": "Rappel avant l'échéance de l'assurance véhicule",
+        "controle_technique_vehicule": "Rappel avant le contrôle technique",
+        "depart_voyage": "Rappel avant un départ en voyage",
+        "facture_impayee": "Facture toujours impayée",
+        "devis_sans_reponse": "Devis à relancer",
+        "echeance_chantier": "Chantier à rendre bientôt",
+        "reunion_a_venir": "Réunion qui approche",
+        "cotisation_impayee": "Cotisation à relancer"
+      }
     },
     "patrimoine": {
       "titre": "Patrimoine",
@@ -2147,6 +2174,15 @@
         "chantier": "Chantier",
         "reunion": "Réunion",
         "cotisations": "Cotisations"
+      },
+      "anticipation": {
+        "titre": "À anticiper",
+        "intro": "Des estimations calculées à partir de vos données avec des règles simples, pas des certitudes.",
+        "paiementTardif": "Facture {numero} ({client}), à régler {jour} : ce client a payé ses {factures} dernières factures en moyenne {jours} jours après l'échéance.",
+        "chantierNonCommence": "« {titre} » est à rendre {jour} et n'est pas commencé.",
+        "journeeChargee": "Journée chargée {jour} : {nombre} éléments prévus.",
+        "budgetMois": "{categorie} : au rythme actuel, environ {prevu} d'ici la fin du mois pour un budget de {budget}.",
+        "budgetAnnee": "{categorie} : au rythme actuel, environ {prevu} d'ici la fin de l'année pour un budget de {budget}."
       }
     },
     "fonctions": {
