@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
+import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { EntrepriseForm } from "@/components/entreprise/entreprise-form";
 import { EspacePersonnelForm } from "@/components/entreprise/espace-personnel-form";
@@ -12,6 +13,7 @@ import type { Locale } from "@/i18n/config";
 
 export default async function EntreprisePage() {
   const session = await requireSession();
+  exigerAcces(session.role, "entreprise");
   const t = await getTranslations("app.entreprise");
   const locale = (await getLocale()) as Locale;
   const [tenant, journalAudit, utilisateur] = await Promise.all([
@@ -151,13 +153,15 @@ export default async function EntreprisePage() {
         </div>
       )}
 
-      <div className="mt-8 rounded-sm border border-red-200 bg-red-50/40 p-6">
-        <h2 className="font-titre text-lg text-red-800">{t("zoneDangereuse")}</h2>
-        <p className="mt-1 font-sans text-sm text-red-700">
-          {zoneDangereuseDescription}
-        </p>
-        <SupprimerCompteForm typeCompte={tenant.typeCompte} />
-      </div>
+      {session.role === "owner" && (
+        <div className="mt-8 rounded-sm border border-red-200 bg-red-50/40 p-6">
+          <h2 className="font-titre text-lg text-red-800">{t("zoneDangereuse")}</h2>
+          <p className="mt-1 font-sans text-sm text-red-700">
+            {zoneDangereuseDescription}
+          </p>
+          <SupprimerCompteForm typeCompte={tenant.typeCompte} />
+        </div>
+      )}
     </div>
   );
 }

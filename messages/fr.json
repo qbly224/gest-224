@@ -615,7 +615,9 @@
       "anniversairesProches": "{count, plural, one {# anniversaire dans les 7 prochains jours} other {# anniversaires dans les 7 prochains jours}}",
       "garantiesExpirent": "{count, plural, one {# garantie bientôt expirée} other {# garanties bientôt expirées}}",
       "plantesAArroser": "{count, plural, one {# plante à arroser} other {# plantes à arroser}}",
-      "documentsExpiration": "{count, plural, one {# document expiré ou bientôt expiré} other {# documents expirés ou bientôt expirés}}"
+      "documentsExpiration": "{count, plural, one {# document expiré ou bientôt expiré} other {# documents expirés ou bientôt expirés}}",
+      "assistanceATraiter": "{count, plural, one {# demande d'assistance à traiter} other {# demandes d'assistance à traiter}}",
+      "assistanceReponse": "{count, plural, one {Une réponse de l'assistance vous attend} other {# réponses de l'assistance vous attendent}}"
     },
     "calendrier": {
       "titre": "Calendrier",
@@ -1574,8 +1576,11 @@
         "membre": "Collaborateur",
         "tresorier": "Trésorier",
         "communication": "Communication",
-        "secretaire": "Secrétaire"
-      }
+        "secretaire": "Secrétaire",
+        "comptable": "Comptable (lecture seule)"
+      },
+      "comptableExplication": "Le rôle Comptable donne un accès en lecture seule : ventes, encaissements, dépenses, justificatifs et exports.",
+      "comptableApercu": "Voir ce qu'il verra"
     },
     "catalogue": {
       "titre": "Produits",
@@ -1977,6 +1982,9 @@
         },
         "import": {
           "csv": "Import d'un fichier CSV"
+        },
+        "comptabilite": {
+          "exporte": "Comptabilité exportée"
         }
       },
       "totpTitre": "Double authentification (2FA)",
@@ -2054,7 +2062,8 @@
       "audienceTitre": "Fréquentation du site public",
       "audienceDescription": "Mesure anonyme, sans cookie ni adresse IP : accueil, à propos, tarifs et pages légales.",
       "audience7Jours": "Vues - 7 derniers jours",
-      "audience30Jours": "Vues - 30 derniers jours"
+      "audience30Jours": "Vues - 30 derniers jours",
+      "assistance": "{count, plural, =0 {Demandes d'assistance} one {Demandes d'assistance (# à traiter)} other {Demandes d'assistance (# à traiter)}}"
     },
     "recherche": {
       "titre": "Recherche",
@@ -2079,7 +2088,8 @@
       "inviteAssociation": "Décrivez ce que vous voulez faire, ou cherchez un membre ou une réunion.",
       "groupeMembres": "Membre",
       "groupeReunions": "Réunion",
-      "fichiersTitre": "Fichiers ({count})"
+      "fichiersTitre": "Fichiers ({count})",
+      "chercherAide": "Chercher « {terme} » dans l'aide"
     },
     "facturesRecurrentes": {
       "titre": "Factures récurrentes",
@@ -2250,7 +2260,10 @@
       "association": "Réglages de l'association",
       "profil": "Personnaliser mon menu",
       "importer": "Importer un fichier CSV ou Excel",
-      "fichier": "Ranger un fichier"
+      "fichier": "Ranger un fichier",
+      "aide": "Consulter l'aide",
+      "assistance": "Contacter l'assistance",
+      "comptable": "Donner un accès à mon comptable"
     },
     "profils": {
       "titre": "Personnaliser mon espace",
@@ -2435,6 +2448,100 @@
         "telecharger": "Télécharger",
         "valableJusqua": "Lien valable jusqu'au {date}."
       }
+    },
+    "comptable": {
+      "titre": "Espace comptable",
+      "description": "Comptes de {nom}, en lecture seule.",
+      "du": "Du",
+      "au": "Au",
+      "afficher": "Afficher",
+      "encaisse": "Encaissé",
+      "depense": "Dépensé",
+      "solde": "Solde de la période",
+      "exports": "Exports de la période",
+      "exportJournal": "Journal des entrées et sorties (CSV)",
+      "exportVentes": "Factures et avoirs émis (CSV)",
+      "exportFec": "Fichier FEC",
+      "methode": "Comptabilité de trésorerie : les totaux additionnent les paiements reçus et les dépenses enregistrées, pas les factures en attente. La TVA des dépenses n'est pas suivie.",
+      "ventes": "Factures et avoirs émis",
+      "encaissements": "Encaissements",
+      "depenses": "Dépenses",
+      "vide": "Rien sur cette période.",
+      "date": "Date",
+      "piece": "Pièce",
+      "tiers": "Tiers",
+      "statut": "Statut",
+      "ht": "HT",
+      "tva": "TVA",
+      "ttc": "TTC",
+      "nature": "Nature",
+      "montant": "Montant",
+      "libelle": "Libellé",
+      "categorie": "Catégorie",
+      "justificatifs": "Justificatifs",
+      "sansJustificatif": "Aucun",
+      "natures": {
+        "vente": "Vente",
+        "cotisation": "Cotisation",
+        "don": "Don",
+        "subvention": "Subvention"
+      }
+    },
+    "assistance": {
+      "titre": "Assistance",
+      "description": "Écrivez à l'équipe UniGest. La réponse arrive ici et par email. Vous seul et l'équipe pouvez lire vos échanges.",
+      "voirAide": "La réponse est peut-être déjà dans l'aide.",
+      "mesDemandes": "Mes demandes",
+      "nouvelle": "Nouvelle demande",
+      "nouvelleReponse": "Nouvelle réponse",
+      "sujet": "Sujet",
+      "categorie": "Catégorie",
+      "message": "Message",
+      "conseil": "Précisez l'écran et ce que vous vouliez faire. N'écrivez jamais de mot de passe, de code ou d'information de santé.",
+      "envoyer": "Envoyer la demande",
+      "votreReponse": "Votre réponse",
+      "repondre": "Répondre",
+      "marquerResolue": "Marquer comme résolue",
+      "retour": "Retour aux demandes",
+      "vous": "Vous",
+      "equipe": "Équipe UniGest",
+      "categories": {
+        "question": "Une question",
+        "probleme": "Un problème",
+        "facturation": "Mon abonnement",
+        "idee": "Une idée"
+      },
+      "statuts": {
+        "ouverte": "En attente de réponse",
+        "repondue": "Répondue",
+        "resolue": "Résolue"
+      },
+      "adminTitre": "Demandes d'assistance",
+      "adminDescription": "Votre réponse est envoyée par email à la personne et s'affiche dans son espace.",
+      "adminVide": "Aucune demande pour l'instant.",
+      "retourAdmin": "Retour à l'administration"
+    },
+    "aide": {
+      "titre": "Aide",
+      "placeholder": "Ex. partager un document",
+      "rechercher": "Rechercher",
+      "resultats": "{count, plural, =0 {Aucun article} one {# article} other {# articles}}",
+      "aucunResultat": "Essayez avec d'autres mots, ou écrivez-nous.",
+      "toutVoir": "Voir toute l'aide",
+      "surLEcran": "Sur l'écran que vous regardiez",
+      "ouvrirEcran": "Ouvrir cet écran",
+      "contactTitre": "Vous n'avez pas trouvé ?",
+      "contactTexte": "Décrivez votre problème : l'équipe vous répond ici et par email.",
+      "contactBouton": "Contacter l'assistance",
+      "themes": {
+        "demarrer": "Bien démarrer",
+        "ventes": "Devis et factures",
+        "association": "Vie de l'association",
+        "quotidien": "Au quotidien",
+        "comptabilite": "Comptabilité",
+        "documents": "Documents",
+        "compte": "Compte et sécurité"
+      }
     }
   },
   "shell": {
@@ -2511,8 +2618,12 @@
       "monEspace": "Mon espace",
       "aujourdhui": "Aujourd'hui",
       "personnaliser": "Personnaliser mon menu",
-      "fichiers": "Fichiers"
+      "fichiers": "Fichiers",
+      "comptable": "Espace comptable",
+      "aide": "Aide et assistance",
+      "securite": "Sécurité"
     },
-    "plusDeModules": "Plus de modules"
+    "plusDeModules": "Plus de modules",
+    "aideEcran": "Aide sur cet écran"
   }
 }

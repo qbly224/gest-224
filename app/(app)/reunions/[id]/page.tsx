@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
+import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import {
   updateReunion,
@@ -20,6 +21,7 @@ export default async function ModifierReunionPage({
 }) {
   const { id } = await params;
   const session = await requireSession();
+  exigerAcces(session.role, "reunions");
   const t = await getTranslations("app.reunions");
 
   const [reunion, membres] = await Promise.all([

@@ -1,4 +1,13 @@
-function echapperChamp(valeur: string): string {
+// Un texte saisi par un tiers ("=HYPERLINK(...)") ne doit pas s'exécuter
+// comme une formule à l'ouverture dans un tableur. Les nombres et les numéros
+// de téléphone gardent leur signe.
+function neutraliserFormule(valeur: string): string {
+  if (!/^[=+\-@\t]/.test(valeur) || /^[+-][\d\s.,()]+$/.test(valeur)) return valeur;
+  return `'${valeur}`;
+}
+
+function echapperChamp(brute: string): string {
+  const valeur = neutraliserFormule(brute);
   if (/[",\n;]/.test(valeur)) {
     return `"${valeur.replace(/"/g, '""')}"`;
   }

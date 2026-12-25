@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import type { PlanAbonnement } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/auth";
+import { exigerAcces } from "@/lib/permissions";
 import { getStripe, appUrl } from "@/lib/stripe";
 import { estPlanValide, stripePriceId } from "@/lib/plans";
 
@@ -59,6 +60,7 @@ export async function creerUrlCheckout(
  */
 export async function choisirPlanPaye(formData: FormData): Promise<void> {
   const session = await requireSession();
+  exigerAcces(session.role, "abonnement");
   const plan = formData.get("plan");
   if (typeof plan !== "string" || !estPlanValide(plan) || plan === "gratuit") return;
 
@@ -106,6 +108,7 @@ export async function choisirPlanPaye(formData: FormData): Promise<void> {
  */
 export async function demanderPlanEspeces(formData: FormData): Promise<void> {
   const session = await requireSession();
+  exigerAcces(session.role, "abonnement");
   const plan = formData.get("plan");
   if (typeof plan !== "string" || !estPlanValide(plan) || plan === "gratuit") return;
 
@@ -121,6 +124,7 @@ export async function demanderPlanEspeces(formData: FormData): Promise<void> {
 /** Repasse au plan gratuit en résiliant l'abonnement Stripe actif, s'il y en a un. */
 export async function annulerAbonnement(): Promise<void> {
   const session = await requireSession();
+  exigerAcces(session.role, "abonnement");
   const tenant = await prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } });
 
   if (tenant.stripeSubscriptionId) {
@@ -146,6 +150,7 @@ export async function annulerAbonnement(): Promise<void> {
 /** Portail Stripe hébergé : moyen de paiement, factures, annulation en libre-service. */
 export async function ouvrirPortailFacturation(): Promise<void> {
   const session = await requireSession();
+  exigerAcces(session.role, "abonnement");
   const tenant = await prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } });
   if (!tenant.stripeCustomerId) {
     redirect("/abonnement");

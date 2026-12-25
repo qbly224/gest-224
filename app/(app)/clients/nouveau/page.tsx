@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/actions/clients";
 import { ClientForm } from "@/components/clients/client-form";
 
 export default async function NouveauClientPage() {
+  await requireSession();
   const t = await getTranslations("app.clients");
   return (
     <div>

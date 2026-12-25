@@ -11,15 +11,17 @@ import type { ActionState } from "@/lib/actions/types";
  * Suppression du compte par son propriétaire : supprime le tenant entier
  * (toutes ses données cascadent via les contraintes onDelete: Cascade du
  * schéma - clients, articles, documents, comptabilité, etc.), pas
- * seulement l'utilisateur. Tous les comptes créés à ce jour sont "owner"
- * de leur propre tenant (pas de flux d'invitation de collaborateur), donc
- * les deux se confondent en pratique.
+ * seulement l'utilisateur. Réservée au propriétaire : un membre invité ne
+ * doit jamais pouvoir effacer l'espace d'un autre.
  */
 export async function supprimerCompte(
   _prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
   const session = await requireSession();
+  if (session.role !== "owner") {
+    return { error: "Seul le propriétaire peut supprimer cet espace." };
+  }
   const motDePasse = formData.get("motDePasse");
 
   if (typeof motDePasse !== "string" || motDePasse.length === 0) {

@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import { requireSession } from "@/lib/auth";
 import { createActifPatrimonial } from "@/lib/actions/patrimoine";
 import { ActifForm } from "@/components/patrimoine/actif-form";
 
 export default async function NouvelActifPage() {
+  await requireSession();
   const t = await getTranslations("app.patrimoine");
   return (
     <div>

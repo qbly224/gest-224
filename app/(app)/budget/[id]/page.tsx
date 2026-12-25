@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
+import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { updateLigneBudget, supprimerLigneBudget } from "@/lib/actions/budget";
 import { LigneBudgetForm } from "@/components/budget/ligne-budget-form";
@@ -13,6 +14,7 @@ export default async function ModifierLigneBudgetPage({
 }) {
   const { id } = await params;
   const session = await requireSession();
+  exigerAcces(session.role, "budget");
   const t = await getTranslations("app.budget");
 
   const ligne = await prisma.ligneBudget.findFirst({

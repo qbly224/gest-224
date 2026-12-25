@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requirePlatformAdmin } from "@/lib/auth-admin";
 import { prisma } from "@/lib/prisma";
@@ -23,11 +24,12 @@ export default async function AdminPage() {
     },
   });
 
-  const [nbTenantsActifs, nbUsersTotal, nbDocumentsTotal, audience] = await Promise.all([
+  const [nbTenantsActifs, nbUsersTotal, nbDocumentsTotal, audience, demandesOuvertes] = await Promise.all([
     prisma.tenant.count({ where: { actif: true } }),
     prisma.user.count(),
     prisma.document.count(),
     calculerStatistiquesAudience(),
+    prisma.demandeAssistance.count({ where: { statut: "ouverte" } }),
   ]);
 
   return (
@@ -35,6 +37,9 @@ export default async function AdminPage() {
       <div>
         <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
         <p className="mt-1 font-sans text-sm text-encre/70">{t("description")}</p>
+        <Link href="/admin/assistance" className="mt-3 inline-block font-sans text-sm text-encre underline">
+          {t("assistance", { count: demandesOuvertes })}
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

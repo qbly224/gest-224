@@ -40,6 +40,8 @@ const PARTICULIER: Fonction[] = [
   { cle: "jardinage", href: "/jardinage", motsCles: "plante jardin arroser potager plant garden water" },
   { cle: "arbre", href: "/arbre-genealogique", motsCles: "famille généalogie ancêtres parents arbre family tree" },
   { cle: "monEspace", href: "/entreprise", motsCles: "profil compte paramètres mot de passe sécurité double authentification export supprimer settings security password" },
+  { cle: "aide", href: "/aide", motsCles: "aide comprendre mode d'emploi tutoriel documentation help guide" },
+  { cle: "assistance", href: "/assistance", motsCles: "assistance contacter support problème bug écrire question équipe unigest contact" },
 ];
 
 const ENTREPRISE: Fonction[] = [
@@ -64,6 +66,9 @@ const ENTREPRISE: Fonction[] = [
   { cle: "abonnement", href: "/abonnement", motsCles: "formule offre prix unigest payer plan subscription billing" },
   { cle: "equipe", href: "/equipe", motsCles: "équipe collaborateur salarié inviter utilisateur accès team invite", proprietaire: true },
   { cle: "automatisation", href: "/automatisations/nouveau", motsCles: "automatiser règle automatique répéter rappel automation rule", proprietaire: true },
+  { cle: "comptable", href: "/equipe", motsCles: "inviter expert-comptable comptable accès lecture seule accountant", proprietaire: true },
+  { cle: "aide", href: "/aide", motsCles: "aide comprendre mode d'emploi tutoriel documentation help guide" },
+  { cle: "assistance", href: "/assistance", motsCles: "assistance contacter support problème bug écrire question équipe unigest contact" },
 ];
 
 const ASSOCIATION: Fonction[] = [
@@ -84,6 +89,9 @@ const ASSOCIATION: Fonction[] = [
   { cle: "abonnement", href: "/abonnement", motsCles: "formule offre prix unigest payer plan subscription billing", domaine: "abonnement" },
   { cle: "equipe", href: "/equipe", motsCles: "équipe trésorier secrétaire inviter rôle accès team invite", proprietaire: true },
   { cle: "automatisation", href: "/automatisations/nouveau", motsCles: "automatiser règle automatique répéter rappel automation rule", proprietaire: true },
+  { cle: "comptable", href: "/equipe", motsCles: "inviter expert-comptable comptable accès lecture seule accountant", proprietaire: true },
+  { cle: "aide", href: "/aide", motsCles: "aide comprendre mode d'emploi tutoriel documentation help guide" },
+  { cle: "assistance", href: "/assistance", motsCles: "assistance contacter support problème bug écrire question équipe unigest contact" },
 ];
 
 const CATALOGUE: Record<TypeCompte, Fonction[]> = {
@@ -112,7 +120,7 @@ export function normaliser(texte: string): string[] {
     .filter((mot) => mot.length > 1 && !MOTS_VIDES.has(mot));
 }
 
-function ressemble(a: string, b: string): boolean {
+export function ressemble(a: string, b: string): boolean {
   if (a === b || a === `${b}s` || b === `${a}s`) return true;
   if (a.length < 4 || b.length < 4) return false;
   // Même radical : "relancer"/"relance", "facturer"/"facture".

@@ -16,7 +16,7 @@ import type { ActionState } from "@/lib/actions/types";
  * authentification non encore passée redemande le code.
  */
 async function basculerVers(userId: string, destination: string): Promise<never> {
-  const session = await requireSession();
+  const session = await requireSession({ comptable: true });
   if (userId === session.userId) {
     redirect(destination);
   }
@@ -63,7 +63,7 @@ export async function creerEspaceRapide(
   _prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  const session = await requireSession();
+  const session = await requireSession({ comptable: true });
 
   const parsed = creationEspaceSchema.safeParse({
     typeCompte: formData.get("typeCompte"),

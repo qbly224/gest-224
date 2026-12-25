@@ -3,9 +3,10 @@
 import { randomBytes, createHash } from "crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { RoleUtilisateur, type TypeCompte } from "@prisma/client";
+import type { RoleUtilisateur } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/auth";
+import { ROLES_INVITABLES } from "@/lib/permissions-shared";
 import { hashPassword } from "@/lib/auth";
 import { envoyerEmail } from "@/lib/email";
 import { enregistrerAudit } from "@/lib/audit";
@@ -18,15 +19,6 @@ const DUREE_TOKEN_INVITATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 jours
 function hasherToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
-
-const ROLES_INVITABLES: Record<TypeCompte, RoleUtilisateur[]> = {
-  entreprise: [RoleUtilisateur.membre],
-  association: [RoleUtilisateur.tresorier, RoleUtilisateur.communication, RoleUtilisateur.secretaire],
-  // Pas d'invitation d'équipe pour un espace personnel pour l'instant (cf.
-  // components/app/sidebar-nav.tsx : aucun lien /equipe n'est affiché pour
-  // ce type de compte).
-  particulier: [],
-};
 
 async function exigerOwner() {
   const session = await requireSession();
@@ -117,7 +109,11 @@ export async function inviterMembreEquipe(
       data.email,
       `Invitation à rejoindre ${tenant.raisonSociale} sur UniGest`,
       `Vous avez été invité·e à rejoindre ${tenant.raisonSociale} sur UniGest.\n\n` +
+        (data.role === "comptable"
+          ? `Cet accès est en lecture seule : ventes, encaissements, dépenses, justificatifs et exports.\n\n`
+          : "") +
         `Définissez votre mot de passe pour activer votre compte (lien valable 7 jours) :\n${lien}\n\n` +
+        `Si vous utilisez déjà UniGest avec cette adresse, ce mot de passe s'appliquera à tous vos espaces.\n\n` +
         `Si vous ne vous attendiez pas à cette invitation, ignorez cet email.`
     );
   } catch (err) {

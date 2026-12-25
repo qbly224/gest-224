@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/session";
+import { obtenirSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { renderDocumentHtml } from "@/lib/pdf/template";
 import { genererPdf } from "@/lib/pdf/generate";
@@ -14,7 +14,7 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
+  const session = await obtenirSession();
   if (!session) {
     return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
   }

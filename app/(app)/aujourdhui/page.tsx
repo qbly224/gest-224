@@ -14,7 +14,8 @@ export default async function AujourdhuiPage() {
   const locale = await obtenirLocale();
   const t = await getTranslations("app.aujourdhui");
 
-  const espaces = await espacesDeLIdentite(session.userId);
+  // Un comptable n'a accès à ses dossiers clients que par /comptable.
+  const espaces = (await espacesDeLIdentite(session.userId)).filter((e) => e.role !== "comptable");
   const ouverts = espaces.filter((e) => !e.exigeCode);
   const proteges = espaces.filter((e) => e.exigeCode);
 

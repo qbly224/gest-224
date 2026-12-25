@@ -5,7 +5,16 @@
 import { Prisma } from "@prisma/client";
 
 // Données techniques ou propres à la plateforme, pas à l'espace.
-export const MODELES_EXCLUS = new Set(["ResetMotDePasse", "PageView", "AbonneNewsletter", "JobEmail"]);
+export const MODELES_EXCLUS = new Set([
+  "ResetMotDePasse",
+  "PageView",
+  "AbonneNewsletter",
+  "JobEmail",
+  // Échanges personnels entre un membre et l'équipe UniGest : le propriétaire
+  // de l'espace n'a pas à lire ceux des autres.
+  "DemandeAssistance",
+  "MessageAssistance",
+]);
 
 export const CHAMPS_EXCLUS: Record<string, string[]> = {
   User: ["passwordHash", "totpSecret", "totpBackupCodes"],

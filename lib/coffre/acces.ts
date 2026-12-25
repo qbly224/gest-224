@@ -1,6 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/session";
+import { obtenirSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { peutAcceder } from "@/lib/permissions-shared";
 import { coffreDe, type Coffre } from "@/lib/coffre/commun";
@@ -10,7 +10,7 @@ import { coffreDe, type Coffre } from "@/lib/coffre/commun";
  * (dans une association : propriétaire et secrétaire seulement).
  */
 export async function obtenirCoffre() {
-  const session = await getSession();
+  const session = await obtenirSession();
   if (!session) return null;
   const tenant = await prisma.tenant.findUnique({
     where: { id: session.tenantId },

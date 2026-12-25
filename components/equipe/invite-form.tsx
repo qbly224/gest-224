@@ -4,20 +4,11 @@ import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import type { TypeCompte } from "@prisma/client";
 import { initialActionState, type ActionState } from "@/lib/actions/types";
+import { ROLES_INVITABLES } from "@/lib/permissions-shared";
 import { inviterMembreEquipe } from "@/lib/actions/equipe";
 import { FieldError } from "@/components/forms/field-error";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { inputClass, labelClass, selectClass } from "@/lib/ui";
-
-const ROLES_PAR_TYPE: Record<TypeCompte, { value: string; cle: string }[]> = {
-  entreprise: [{ value: "membre", cle: "membre" }],
-  association: [
-    { value: "tresorier", cle: "tresorier" },
-    { value: "communication", cle: "communication" },
-    { value: "secretaire", cle: "secretaire" },
-  ],
-  particulier: [],
-};
 
 export function InviteForm({ typeCompte }: { typeCompte: TypeCompte }) {
   const t = useTranslations("app.equipe");
@@ -25,7 +16,7 @@ export function InviteForm({ typeCompte }: { typeCompte: TypeCompte }) {
     inviterMembreEquipe,
     initialActionState
   );
-  const roles = ROLES_PAR_TYPE[typeCompte];
+  const roles = ROLES_INVITABLES[typeCompte];
 
   return (
     <form action={formAction} className="space-y-4 rounded-sm border border-encre/15 bg-white/50 p-4">
@@ -69,8 +60,8 @@ export function InviteForm({ typeCompte }: { typeCompte: TypeCompte }) {
             {t("choisirRole")}
           </option>
           {roles.map((r) => (
-            <option key={r.value} value={r.value}>
-              {t(`roles.${r.cle}`)}
+            <option key={r} value={r}>
+              {t(`roles.${r}`)}
             </option>
           ))}
         </select>

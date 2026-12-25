@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/session";
+import { obtenirSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { PIECES_DE_VENTE } from "@/lib/comptabilite/journal";
 import { renderDocumentHtml } from "@/lib/pdf/template";
 import { genererPdf } from "@/lib/pdf/generate";
 import { autoriserGenerationPdf, MESSAGE_LIMITE_PDF } from "@/lib/pdf/limite";
@@ -9,7 +10,7 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
+  const session = await obtenirSession({ comptable: true });
   if (!session) {
     return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
   }
@@ -18,7 +19,11 @@ export async function GET(
   const telecharger = new URL(request.url).searchParams.get("telecharger") === "1";
 
   const document = await prisma.document.findFirst({
-    where: { id, tenantId: session.tenantId },
+    where: {
+      id,
+      tenantId: session.tenantId,
+      ...(session.role === "comptable" ? PIECES_DE_VENTE : {}),
+    },
     include: {
       lignes: { orderBy: { ordre: "asc" } },
       refDocument: { select: { numero: true, type: true } },

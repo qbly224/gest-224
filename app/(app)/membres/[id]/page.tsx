@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
+import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { updateMembre } from "@/lib/actions/membres";
 import { MembreForm } from "@/components/membres/membre-form";
@@ -15,6 +16,7 @@ export default async function ModifierMembrePage({
 }) {
   const { id } = await params;
   const session = await requireSession();
+  exigerAcces(session.role, "membres");
   const t = await getTranslations("app.membres");
   const locale = (await getLocale()) as Locale;
 

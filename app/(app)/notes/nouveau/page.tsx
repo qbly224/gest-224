@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import { requireSession } from "@/lib/auth";
 import { createNotePersonnelle } from "@/lib/actions/notes-personnelles";
 import { NoteForm } from "@/components/notes/note-form";
 
 export default async function NouvelleNotePage() {
+  await requireSession();
   const t = await getTranslations("app.notes");
   return (
     <div>

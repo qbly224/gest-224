@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
+import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { updateDon, supprimerDon } from "@/lib/actions/dons";
 import { DonForm } from "@/components/dons/don-form";
@@ -13,6 +14,7 @@ export default async function ModifierDonPage({
 }) {
   const { id } = await params;
   const session = await requireSession();
+  exigerAcces(session.role, "dons");
   const t = await getTranslations("app.dons");
 
   const don = await prisma.don.findFirst({

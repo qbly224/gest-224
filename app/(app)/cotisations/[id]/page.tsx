@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
+import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { updateCotisation, supprimerCotisation } from "@/lib/actions/cotisations";
 import { CotisationForm } from "@/components/cotisations/cotisation-form";
@@ -13,6 +14,7 @@ export default async function ModifierCotisationPage({
 }) {
   const { id } = await params;
   const session = await requireSession();
+  exigerAcces(session.role, "cotisations");
   const t = await getTranslations("app.cotisations");
 
   const [cotisation, membres] = await Promise.all([

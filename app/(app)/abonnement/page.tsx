@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
+import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { compterDocumentsMoisCourant } from "@/lib/documents/usage";
 import { compterDepensesMoisCourant } from "@/lib/comptabilite/agregats";
@@ -21,6 +22,7 @@ export default async function AbonnementPage({
   searchParams: Promise<{ paiement?: string }>;
 }) {
   const session = await requireSession();
+  exigerAcces(session.role, "abonnement");
   const t = await getTranslations("app.abonnement");
   const locale = (await getLocale()) as Locale;
   const { paiement } = await searchParams;

@@ -1,10 +1,10 @@
-import { getSession } from "@/lib/session";
+import { obtenirSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { genererFec, nomFichierFec } from "@/lib/fec/generer";
 import { enregistrerAudit } from "@/lib/audit";
 
 export async function GET(request: Request) {
-  const session = await getSession();
+  const session = await obtenirSession({ comptable: true, domaine: "rapport" });
   if (!session) {
     return new Response("Non authentifié.", { status: 401 });
   }

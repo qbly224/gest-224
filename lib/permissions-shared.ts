@@ -1,4 +1,4 @@
-import type { RoleUtilisateur } from "@prisma/client";
+import type { RoleUtilisateur, TypeCompte } from "@prisma/client";
 
 export type DomaineAcces =
   | "membres"
@@ -23,6 +23,16 @@ const ACCES_PAR_ROLE: Record<RoleUtilisateur, DomaineAcces[] | "tout"> = {
   tresorier: ["cotisations", "dons", "budget", "depenses", "rapport"],
   secretaire: ["membres", "reunions", "documents"],
   communication: ["reunions", "annonces"],
+  // Lecture seule, par l'écran /comptable uniquement : cf. requireSession().
+  comptable: [],
+};
+
+/** Rôles qu'un propriétaire peut donner, selon le type d'espace. */
+export const ROLES_INVITABLES: Record<TypeCompte, RoleUtilisateur[]> = {
+  entreprise: ["membre", "comptable"],
+  association: ["tresorier", "communication", "secretaire", "comptable"],
+  // Pas d'équipe dans un espace personnel.
+  particulier: [],
 };
 
 export function peutAcceder(role: RoleUtilisateur, domaine: DomaineAcces): boolean {

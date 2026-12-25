@@ -27,6 +27,9 @@ enum RoleUtilisateur {
   tresorier // Cotisations, dons, budget, dépenses, rapport financier
   communication // Annonces et diffusion aux membres
   secretaire // Membres et réunions (comptes-rendus)
+  // Expert-comptable externe : lecture seule, uniquement par /comptable
+  // (cf. requireSession dans lib/auth.ts). Entreprise et association.
+  comptable
 }
 
 // Aucun paiement réel traité en Phase 5 : le plan choisi à l'inscription
@@ -283,6 +286,7 @@ model Tenant {
   plantesPersonnelles          PlantePersonnelle[]
   personnesArbre               PersonneArbre[]
   unionsConjugales             UnionConjugale[]
+  demandesAssistance           DemandeAssistance[]
 
   @@map("tenants")
 }
@@ -327,9 +331,10 @@ model User {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  documentsCrees   Document[]        @relation("DocumentCreePar")
-  resetsMotDePasse ResetMotDePasse[]
-  auditLogs        AuditLog[]
+  documentsCrees     Document[]          @relation("DocumentCreePar")
+  resetsMotDePasse   ResetMotDePasse[]
+  auditLogs          AuditLog[]
+  demandesAssistance DemandeAssistance[]
 
   @@index([tenantId])
   @@index([email])
@@ -1850,4 +1855,54 @@ model LienDocument {
   @@index([associatifAId])
   @@index([associatifBId])
   @@map("liens_documents")
+}
+
+enum StatutAssistance {
+  ouverte // Attend une réponse de l'équipe UniGest
+  repondue // Attend l'utilisateur
+  resolue
+}
+
+// Demande d'aide adressée à l'équipe UniGest : visible seulement par son
+// auteur et par l'administration de la plateforme, jamais par les autres
+// membres de l'espace.
+model DemandeAssistance {
+  id String @id @default(uuid())
+
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  sujet         String
+  categorie     String
+  statut        StatutAssistance @default(ouverte)
+  // Une réponse de l'équipe que l'auteur n'a pas encore ouverte.
+  reponseNonLue Boolean          @default(false) @map("reponse_non_lue")
+
+  messages MessageAssistance[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([statut])
+  @@map("demandes_assistance")
+}
+
+model MessageAssistance {
+  id String @id @default(uuid())
+
+  demandeId String            @map("demande_id")
+  demande   DemandeAssistance @relation(fields: [demandeId], references: [id], onDelete: Cascade)
+
+  deLEquipe Boolean @map("de_l_equipe")
+  contenu   String
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([demandeId])
+  @@map("messages_assistance")
 }

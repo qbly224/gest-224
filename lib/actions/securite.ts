@@ -46,7 +46,7 @@ export async function gererActivation2fa(
 }
 
 async function demarrerActivation2fa(): Promise<Etat2fa> {
-  const session = await requireSession();
+  const session = await requireSession({ comptable: true });
   const user = await prisma.user.findUniqueOrThrow({ where: { id: session.userId } });
   if (user.totpEnabled) {
     return { etape: "inactif", error: "La double authentification est déjà activée." };
@@ -62,7 +62,7 @@ async function demarrerActivation2fa(): Promise<Etat2fa> {
 }
 
 async function confirmerActivation2fa(formData: FormData): Promise<Etat2fa> {
-  const session = await requireSession();
+  const session = await requireSession({ comptable: true });
   const user = await prisma.user.findUniqueOrThrow({ where: { id: session.userId } });
   if (!user.totpSecret) {
     return { etape: "inactif", error: "Démarrez d'abord l'activation." };
@@ -97,7 +97,7 @@ export async function desactiver2fa(
   _prevState: EtatSecuriteAction,
   formData: FormData
 ): Promise<EtatSecuriteAction> {
-  const session = await requireSession();
+  const session = await requireSession({ comptable: true });
   const user = await prisma.user.findUniqueOrThrow({ where: { id: session.userId } });
 
   const password = String(formData.get("password") ?? "");
@@ -117,14 +117,14 @@ export async function desactiver2fa(
     entiteId: user.id,
   });
 
-  redirect(withToast("/entreprise", "Authentification à deux facteurs désactivée."));
+  redirect(withToast("/securite", "Authentification à deux facteurs désactivée."));
 }
 
 export async function regenererCodesSecours(
   _prevState: EtatSecuriteAction,
   formData: FormData
 ): Promise<EtatSecuriteAction> {
-  const session = await requireSession();
+  const session = await requireSession({ comptable: true });
   const user = await prisma.user.findUniqueOrThrow({ where: { id: session.userId } });
   if (!user.totpEnabled) {
     return { error: "La double authentification n'est pas activée." };

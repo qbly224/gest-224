@@ -53,6 +53,9 @@ import {
   Shirt,
   Sprout,
   TreeDeciduous,
+  Calculator,
+  LifeBuoy,
+  Lock,
 } from "lucide-react";
 import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { signOut } from "@/lib/actions/auth";
@@ -99,6 +102,9 @@ const AVANT_DOCUMENTS = [
   { href: "/tableau-de-bord", cle: "tableauDeBord", Icon: LayoutDashboard },
   { href: "/chantiers", cle: "chantiers", Icon: HardHat },
 ] as const;
+
+// Le comptable invité ne voit que ce qui lui est ouvert (cf. lib/auth.ts).
+const LIENS_COMPTABLE: readonly LienNav[] = [{ href: "/comptable", cle: "comptable", Icon: Calculator }];
 
 const APRES_DOCUMENTS = [
   { href: "/clients", cle: "clients", Icon: Users },
@@ -189,8 +195,11 @@ export function SidebarNav({
   // Menu complet selon le type de compte et le rôle, puis réparti entre les
   // modules mis en avant par le profil et "Plus de modules".
   const estAssociation = typeCompte === "association";
-  const estEntreprise = typeCompte === "entreprise";
-  const tousAvant: readonly LienNav[] = estAssociation
+  const estComptable = role === "comptable";
+  const estEntreprise = typeCompte === "entreprise" && !estComptable;
+  const tousAvant: readonly LienNav[] = estComptable
+    ? LIENS_COMPTABLE
+    : estAssociation
     ? LIENS_ASSOCIATION.filter((l) =>
         l.cle === "equipe" || l.cle === "automatisations"
           ? role === "owner"
@@ -207,7 +216,7 @@ export function SidebarNav({
       ]
     : [];
 
-  const enAvant = (l: LienNav) => estMisEnAvant(typeCompte, profil, l.href);
+  const enAvant = (l: LienNav) => estComptable || estMisEnAvant(typeCompte, profil, l.href);
   const avant = tousAvant.filter(enAvant);
   const documents = tousDocuments.filter(enAvant);
   const apres = tousApres.filter(enAvant);
@@ -232,21 +241,23 @@ export function SidebarNav({
         />
       </div>
 
-      <form action="/recherche" className="border-b border-encre/15 px-3 py-3">
-        <label className="relative block">
-          <Search
-            size={15}
-            strokeWidth={1.75}
-            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-encre/70"
-          />
-          <input
-            type="search"
-            name="q"
-            placeholder={t("rechercher")}
-            className="w-full rounded-sm border border-encre/20 bg-white/60 py-1.5 pl-8 pr-2 font-sans text-sm text-encre placeholder:text-encre/70 focus:border-encre focus:outline-none"
-          />
-        </label>
-      </form>
+      {!estComptable && (
+        <form action="/recherche" className="border-b border-encre/15 px-3 py-3">
+          <label className="relative block">
+            <Search
+              size={15}
+              strokeWidth={1.75}
+              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-encre/70"
+            />
+            <input
+              type="search"
+              name="q"
+              placeholder={t("rechercher")}
+              className="w-full rounded-sm border border-encre/20 bg-white/60 py-1.5 pl-8 pr-2 font-sans text-sm text-encre placeholder:text-encre/70 focus:border-encre focus:outline-none"
+            />
+          </label>
+        </form>
+      )}
 
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4">
         {avant.map((l) => (
@@ -316,6 +327,13 @@ export function SidebarNav({
             onNavigate={onNavigate}
           />
         )}
+
+        {/* Les réglages de l'espace, qui contiennent déjà cette rubrique, sont
+            fermés à ces rôles. */}
+        {!peutAcceder(role, "entreprise") && (
+          <Lien lien={{ href: "/securite", cle: "securite", Icon: Lock }} onNavigate={onNavigate} />
+        )}
+        <Lien lien={{ href: "/aide", cle: "aide", Icon: LifeBuoy }} onNavigate={onNavigate} />
 
         {estAdminPlateforme && (
           <Link

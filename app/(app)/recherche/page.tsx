@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { depot } from "@/lib/coffre/acces";
@@ -9,6 +9,8 @@ import type { ClientSnapshot } from "@/lib/documents/snapshot";
 import type { TypeDocument, TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { chercherFonctions } from "@/lib/recherche-fonctions";
 import { peutAcceder } from "@/lib/permissions-shared";
+import { articlesPour, chercherArticles } from "@/lib/aide/recherche";
+import type { Locale } from "@/i18n/config";
 
 const BASE_PATH: Record<TypeDocument, string> = {
   devis: "/devis",
@@ -51,7 +53,13 @@ async function ActionsTrouvees({
     autorise: (f) =>
       (!f.proprietaire || role === "owner") && (!f.domaine || peutAcceder(role, f.domaine)),
   });
-  if (fonctions.length === 0) return null;
+  const locale = (await getLocale()) as Locale;
+  const aide = chercherArticles(articlesPour(typeCompte, role), terme, locale).length > 0 && (
+    <Link href={`/aide?q=${encodeURIComponent(terme)}`} className="mt-3 inline-block font-sans text-sm text-encre underline">
+      {t("chercherAide", { terme })}
+    </Link>
+  );
+  if (fonctions.length === 0) return aide || null;
 
   return (
     <div className="mt-8">
@@ -68,6 +76,7 @@ async function ActionsTrouvees({
           </li>
         ))}
       </ul>
+      {aide}
     </div>
   );
 }

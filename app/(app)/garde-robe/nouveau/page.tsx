@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import { requireSession } from "@/lib/auth";
 import { createVetement } from "@/lib/actions/vetements";
 import { VetementForm } from "@/components/vetements/vetement-form";
 
 export default async function NouveauVetementPage() {
+  await requireSession();
   const t = await getTranslations("app.gardeRobe");
   return (
     <div>

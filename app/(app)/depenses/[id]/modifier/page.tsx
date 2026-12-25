@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
+import { exigerAcces } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { updateDepense } from "@/lib/actions/comptabilite";
 import { DepenseForm } from "@/components/comptabilite/depense-form";
@@ -13,6 +14,7 @@ export default async function ModifierDepensePage({
 }) {
   const { id } = await params;
   const session = await requireSession();
+  exigerAcces(session.role, "depenses");
   const t = await getTranslations("app.depenses");
 
   const depense = await prisma.depense.findFirst({

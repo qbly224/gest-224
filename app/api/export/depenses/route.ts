@@ -1,9 +1,9 @@
-import { getSession } from "@/lib/session";
+import { obtenirSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { genererCsv, reponseCsv } from "@/lib/csv";
 
 export async function GET() {
-  const session = await getSession();
+  const session = await obtenirSession({ domaine: "depenses" });
   if (!session) {
     return new Response("Non authentifié.", { status: 401 });
   }

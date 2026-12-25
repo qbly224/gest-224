@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import { requireSession } from "@/lib/auth";
 import { createVoyagePersonnel } from "@/lib/actions/voyages-personnels";
 import { VoyageForm } from "@/components/voyages/voyage-form";
 
 export default async function NouveauVoyagePage() {
+  await requireSession();
   const t = await getTranslations("app.voyages");
   return (
     <div>

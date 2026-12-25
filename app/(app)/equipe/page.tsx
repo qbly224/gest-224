@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -29,6 +30,12 @@ export default async function EquipePage() {
     <div>
       <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
       <p className="mt-1 font-sans text-sm text-encre/70">{t("description")}</p>
+      {tenant.typeCompte !== "particulier" && (
+        <p className="mt-2 max-w-2xl font-sans text-sm text-encre/70">
+          {t("comptableExplication")}{" "}
+          <Link href="/comptable" className="text-encre underline">{t("comptableApercu")}</Link>
+        </p>
+      )}
 
       <div className="mt-6 overflow-x-auto rounded-sm border border-encre/15">
         <table className="w-full font-sans text-sm">

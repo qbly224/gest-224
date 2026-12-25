@@ -37,11 +37,35 @@ function joursAvantAnniversaire(dateAnniversaire: Date, maintenant: Date): numbe
 // mêmes conditions Prisma, réutilisés tels quels plutôt que redéfinis.
 export async function obtenirNotifications(
   session: SessionPayload,
-  typeCompte: TypeCompte
+  typeCompte: TypeCompte,
+  estAdminPlateforme = false
 ): Promise<NotificationItem[]> {
   const t = await getTranslations("app.notifications");
   const maintenant = new Date();
   const notifications: NotificationItem[] = [];
+
+  const [reponses, demandes] = await Promise.all([
+    prisma.demandeAssistance.count({ where: { userId: session.userId, reponseNonLue: true } }),
+    estAdminPlateforme ? prisma.demandeAssistance.count({ where: { statut: "ouverte" } }) : 0,
+  ]);
+  if (demandes > 0) {
+    notifications.push({
+      id: "assistance-a-traiter",
+      label: t("assistanceATraiter", { count: demandes }),
+      href: "/admin/assistance",
+      urgente: true,
+    });
+  }
+  if (reponses > 0) {
+    notifications.push({
+      id: "assistance-reponse",
+      label: t("assistanceReponse", { count: reponses }),
+      href: "/assistance",
+      urgente: false,
+    });
+  }
+  // Les autres signaux renvoient vers des écrans fermés au comptable.
+  if (session.role === "comptable") return notifications;
 
   if (typeCompte === "particulier" || peutAcceder(session.role, "documents")) {
     const filtre = {

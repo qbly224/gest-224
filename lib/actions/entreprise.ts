@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/auth";
+import { exigerAcces } from "@/lib/permissions";
 import { entrepriseSchema } from "@/lib/validation/entreprise";
 import { withToast } from "@/lib/toast";
 import type { ActionState } from "@/lib/actions/types";
@@ -47,6 +48,7 @@ export async function updateEntreprise(
   formData: FormData
 ): Promise<ActionState> {
   const session = await requireSession();
+  exigerAcces(session.role, "entreprise");
 
   const logo = await resoudreLogoDataUrl(formData);
   if (!logo.ok) {
@@ -141,6 +143,7 @@ export async function renommerEspacePersonnel(
   formData: FormData
 ): Promise<ActionState> {
   const session = await requireSession();
+  exigerAcces(session.role, "entreprise");
 
   const nom = String(formData.get("raisonSociale") ?? "").trim();
   if (!nom) {
@@ -169,6 +172,7 @@ export async function renommerEspacePersonnel(
 
 export async function basculerRelancesActivees(): Promise<void> {
   const session = await requireSession();
+  exigerAcces(session.role, "entreprise");
 
   const tenant = await prisma.tenant.findUniqueOrThrow({
     where: { id: session.tenantId },

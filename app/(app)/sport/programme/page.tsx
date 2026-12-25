@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
+import { requireSession } from "@/lib/auth";
 import { ProgrammeForm } from "@/components/sport/programme-form";
 
 export default async function ProgrammeSportifPage() {
+  await requireSession();
   const t = await getTranslations("app.sport");
   return (
     <div>

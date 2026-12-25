@@ -66,11 +66,17 @@ concurrents et la matrice comparative restent à faire.
 - Pas fait du levier 5 : création à partir de modèles, classement
   automatique ; signature et extraction par IA demandent un prestataire.
 
+## Fait (lot 6)
+
+- **Accès comptable en lecture seule** (`/comptable`, rôle `comptable`) : le propriétaire l'invite depuis Équipe. Il choisit une période et voit factures et avoirs émis, encaissements, dépenses et justificatifs, puis télécharge un journal, la liste des ventes et le FEC (formule payante). Pour une association : cotisations, dons, subventions et dépenses. Tout le reste lui est fermé par défaut : une page ne s'ouvre à lui que si elle le demande (`requireSession({ comptable: true })`).
+- **Centre d'aide** (`/aide`) : articles courts en français et en anglais, recherche, et articles de l'écran ouvert via le « ? » de l'en-tête. Les noms de boutons viennent des traductions, donc ne peuvent pas diverger de l'écran.
+- **Assistance** (`/assistance`, `/admin/assistance`) : fil d'échange visible par son auteur et l'administration de la plateforme seulement, avec email et cloche. Pas de pièce jointe ni de délai de réponse annoncé.
+- **Droits resserrés** : seul le propriétaire peut supprimer l'espace ; un changement de rôle ou une désactivation agit tout de suite, y compris sur les téléchargements ; les pages et fiches d'une association respectent le rôle même par adresse directe ; page Sécurité (double authentification) pour tous les rôles ; formules neutralisées dans les exports CSV.
+
 ## Lots suivants, réalisables sans service externe
 
 | Lot | Leviers | Contenu |
 |---|---|---|
-| 6 | 9, 10 | Centre d'aide intégré, demandes d'assistance, accès expert-comptable en lecture |
 | 7 | 7 | API documentée et webhooks |
 
 ## Demande une décision ou un compte externe

@@ -9,7 +9,7 @@ export default async function AppLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await requireSession();
+  const session = await requireSession({ comptable: true });
   const [tenant, utilisateur] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({
       where: { id: session.tenantId },
@@ -24,7 +24,7 @@ export default async function AppLayout({
   // Sert au changeur d'espace de la barre latérale (cf. lib/identite.ts).
   const autresEspaces = await espacesDeLIdentite(session.userId);
 
-  const notifications = await obtenirNotifications(session, tenant.typeCompte);
+  const notifications = await obtenirNotifications(session, tenant.typeCompte, utilisateur.estAdminPlateforme);
 
   return (
     <AppShell

@@ -6,6 +6,7 @@ import { Menu, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SidebarNav } from "@/components/app/sidebar-nav";
 import { Toast } from "@/components/app/toast";
+import { LienAide } from "@/components/aide/lien-aide";
 import { NotificationBell } from "@/components/app/notification-bell";
 import type { EspaceLie } from "@/lib/univers-accent";
 import type { NotificationItem } from "@/lib/notifications";
@@ -102,13 +103,16 @@ export function AppShell({
           <span className="flex-1 font-titre text-base text-encre lg:hidden">UniGest</span>
           <div className="flex flex-1 items-center justify-end gap-1 lg:flex-none lg:ml-auto">
             <NotificationBell notifications={notifications} />
-            <Link
-              href="/recherche"
-              aria-label={t("rechercherAria")}
-              className="rounded-sm p-1.5 text-encre hover:bg-encre/10"
-            >
-              <Search size={20} />
-            </Link>
+            <LienAide />
+            {role !== "comptable" && (
+              <Link
+                href="/recherche"
+                aria-label={t("rechercherAria")}
+                className="rounded-sm p-1.5 text-encre hover:bg-encre/10"
+              >
+                <Search size={20} />
+              </Link>
+            )}
           </div>
         </header>
 
