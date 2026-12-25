@@ -4,6 +4,11 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // Les fichiers joints montent jusqu'à 5 Mo ; la limite par défaut des
+  // formulaires est de 1 Mo.
+  experimental: { serverActions: { bodySizeLimit: "6mb" } },
+  // Lecture du texte des PDF : chargée telle quelle depuis node_modules.
+  serverExternalPackages: ["unpdf"],
   async headers() {
     return [
       {

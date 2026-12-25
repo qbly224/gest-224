@@ -50,11 +50,26 @@ concurrents et la matrice comparative restent à faire.
   un budget annuel d'association n'est plus signalé en toute fin d'année,
   faute d'écart suffisant.
 
+## Fait (lot 5)
+
+- **Coffre documentaire** (`lib/coffre/`) pour les trois univers ; l'entreprise
+  en reçoit un (« Fichiers »). Fiche par document : versions (10 précédentes
+  conservées), documents liés, date d'expiration, liens de partage.
+- **Recherche dans le contenu** des PDF (pas de reconnaissance de caractères :
+  les scans ne sont trouvés que par leur titre).
+- **Rappels d'expiration** : Aujourd'hui, À anticiper, cloche et
+  automatisation « Document qui arrive à expiration ».
+- **Partage par lien** : durée de 1, 7 ou 30 jours, désactivable, nombre
+  d'ouvertures visible, seule l'empreinte du lien est enregistrée. Dans une
+  association, réservé au propriétaire et au secrétaire.
+- Corrigé au passage : les envois de plus de 1 Mo échouaient.
+- Pas fait du levier 5 : création à partir de modèles, classement
+  automatique ; signature et extraction par IA demandent un prestataire.
+
 ## Lots suivants, réalisables sans service externe
 
 | Lot | Leviers | Contenu |
 |---|---|---|
-| 5 | 5 | Versions de documents, recherche dans le contenu, rappels d'expiration, liens entre documents, partage avec droits |
 | 6 | 9, 10 | Centre d'aide intégré, demandes d'assistance, accès expert-comptable en lecture |
 | 7 | 7 | API documentée et webhooks |
 

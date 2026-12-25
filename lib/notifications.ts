@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import type { SessionPayload } from "@/lib/session";
 import type { TypeCompte } from "@prisma/client";
+import { peutAcceder } from "@/lib/permissions-shared";
+import { CHEMIN, coffreDe } from "@/lib/coffre/commun";
 
 export type NotificationItem = {
   id: string;
@@ -40,6 +42,27 @@ export async function obtenirNotifications(
   const t = await getTranslations("app.notifications");
   const maintenant = new Date();
   const notifications: NotificationItem[] = [];
+
+  if (typeCompte === "particulier" || peutAcceder(session.role, "documents")) {
+    const filtre = {
+      where: {
+        tenantId: session.tenantId,
+        dateExpiration: { not: null, lte: new Date(maintenant.getTime() + 30 * 24 * 60 * 60 * 1000) },
+      },
+    };
+    const count =
+      typeCompte === "particulier"
+        ? await prisma.documentPersonnel.count(filtre)
+        : await prisma.documentAssociatif.count(filtre);
+    if (count > 0) {
+      notifications.push({
+        id: "documents-expiration",
+        label: t("documentsExpiration", { count }),
+        href: CHEMIN[coffreDe(typeCompte)],
+        urgente: false,
+      });
+    }
+  }
 
   if (typeCompte === "entreprise") {
     const [facturesEnRetard, facturesAcompteEnRetard, chantiersEnRetard] = await Promise.all([

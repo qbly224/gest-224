@@ -104,6 +104,7 @@ const APRES_DOCUMENTS = [
   { href: "/clients", cle: "clients", Icon: Users },
   { href: "/depenses", cle: "depenses", Icon: Wallet },
   { href: "/catalogue", cle: "catalogue", Icon: Package },
+  { href: "/documents", cle: "fichiers", Icon: Archive },
   { href: "/automatisations", cle: "automatisations", Icon: Zap },
   { href: "/rapport", cle: "rapport", Icon: BarChart3 },
   { href: "/entreprise", cle: "entreprise", Icon: Building2 },

@@ -10,6 +10,10 @@ export const MODELES_EXCLUS = new Set(["ResetMotDePasse", "PageView", "AbonneNew
 export const CHAMPS_EXCLUS: Record<string, string[]> = {
   User: ["passwordHash", "totpSecret", "totpBackupCodes"],
   Tenant: ["stripeCustomerId", "stripeSubscriptionId"],
+  // Dérivé du fichier, qui est déjà exporté.
+  DocumentPersonnel: ["texte"],
+  DocumentAssociatif: ["texte"],
+  PartageDocument: ["jetonHash"],
 };
 
 export function planExport(tenantId: string): { modele: string; where: object }[] {

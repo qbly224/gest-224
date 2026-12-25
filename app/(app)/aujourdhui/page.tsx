@@ -58,6 +58,8 @@ export default async function AujourdhuiPage() {
     switch (a.type) {
       case "paiementTardif":
         return t("anticipation.paiementTardif", { ...a, jour: jourCourt(a.jour) });
+      case "documentExpire":
+        return t("anticipation.documentExpire", { titre: a.titre, jour: jourCourt(a.jour) });
       case "chantierNonCommence":
         return t("anticipation.chantierNonCommence", { titre: a.titre, jour: jourCourt(a.jour) });
       case "journeeChargee":

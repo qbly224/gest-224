@@ -614,7 +614,8 @@
       "rdvProches": "{count, plural, one {# rendez-vous santé dans les 7 prochains jours} other {# rendez-vous santé dans les 7 prochains jours}}",
       "anniversairesProches": "{count, plural, one {# anniversaire dans les 7 prochains jours} other {# anniversaires dans les 7 prochains jours}}",
       "garantiesExpirent": "{count, plural, one {# garantie bientôt expirée} other {# garanties bientôt expirées}}",
-      "plantesAArroser": "{count, plural, one {# plante à arroser} other {# plantes à arroser}}"
+      "plantesAArroser": "{count, plural, one {# plante à arroser} other {# plantes à arroser}}",
+      "documentsExpiration": "{count, plural, one {# document expiré ou bientôt expiré} other {# documents expirés ou bientôt expirés}}"
     },
     "calendrier": {
       "titre": "Calendrier",
@@ -996,7 +997,8 @@
         "devis_sans_reponse": "Devis envoyé resté sans réponse",
         "echeance_chantier": "Échéance d'un chantier",
         "reunion_a_venir": "Réunion à venir",
-        "cotisation_impayee": "Cotisation restée impayée"
+        "cotisation_impayee": "Cotisation restée impayée",
+        "document_expire": "Document qui arrive à expiration"
       },
       "joursAvant": "Jours avant l'échéance",
       "joursAvantCourt": "{nombre} jour(s) avant",
@@ -1026,7 +1028,8 @@
         "devis_sans_reponse": "Devis à relancer",
         "echeance_chantier": "Chantier à rendre bientôt",
         "reunion_a_venir": "Réunion qui approche",
-        "cotisation_impayee": "Cotisation à relancer"
+        "cotisation_impayee": "Cotisation à relancer",
+        "document_expire": "Document bientôt expiré"
       }
     },
     "patrimoine": {
@@ -1480,7 +1483,10 @@
         "proces_verbal": "Procès-verbal",
         "rapport_activite": "Rapport d'activité",
         "administratif": "Document administratif",
-        "autre": "Autre"
+        "autre": "Autre",
+        "contrat": "Contrat",
+        "assurance": "Assurance",
+        "attestation": "Attestation"
       }
     },
     "dons": {
@@ -1945,7 +1951,10 @@
         },
         "document_associatif": {
           "ajoute": "Document archivé",
-          "supprime": "Document d'archive supprimé"
+          "supprime": "Document d'archive supprimé",
+          "version": "Nouvelle version d'un document",
+          "partage": "Lien de partage créé",
+          "partage_revoque": "Lien de partage désactivé"
         },
         "admin": {
           "tenant": {
@@ -2069,7 +2078,8 @@
       "placeholderAssociation": "Ex. : programmer une assemblée, un membre…",
       "inviteAssociation": "Décrivez ce que vous voulez faire, ou cherchez un membre ou une réunion.",
       "groupeMembres": "Membre",
-      "groupeReunions": "Réunion"
+      "groupeReunions": "Réunion",
+      "fichiersTitre": "Fichiers ({count})"
     },
     "facturesRecurrentes": {
       "titre": "Factures récurrentes",
@@ -2173,7 +2183,8 @@
         "facture": "Facture à encaisser",
         "chantier": "Chantier",
         "reunion": "Réunion",
-        "cotisations": "Cotisations"
+        "cotisations": "Cotisations",
+        "document": "Document à renouveler"
       },
       "anticipation": {
         "titre": "À anticiper",
@@ -2182,7 +2193,8 @@
         "chantierNonCommence": "« {titre} » est à rendre {jour} et n'est pas commencé.",
         "journeeChargee": "Journée chargée {jour} : {nombre} éléments prévus.",
         "budgetMois": "{categorie} : au rythme actuel, environ {prevu} d'ici la fin du mois pour un budget de {budget}.",
-        "budgetAnnee": "{categorie} : au rythme actuel, environ {prevu} d'ici la fin de l'année pour un budget de {budget}."
+        "budgetAnnee": "{categorie} : au rythme actuel, environ {prevu} d'ici la fin de l'année pour un budget de {budget}.",
+        "documentExpire": "« {titre} » expire {jour}."
       }
     },
     "fonctions": {
@@ -2237,7 +2249,8 @@
       "budget": "Préparer le budget",
       "association": "Réglages de l'association",
       "profil": "Personnaliser mon menu",
-      "importer": "Importer un fichier CSV ou Excel"
+      "importer": "Importer un fichier CSV ou Excel",
+      "fichier": "Ranger un fichier"
     },
     "profils": {
       "titre": "Personnaliser mon espace",
@@ -2373,6 +2386,55 @@
         "membres": "Le prénom et le nom sont obligatoires. Sans date d'adhésion, la date du jour est utilisée.",
         "contacts": "Seul le prénom est obligatoire. Relation : famille, ami, collègue, connaissance ou autre."
       }
+    },
+    "coffre": {
+      "titreEntreprise": "Fichiers",
+      "emptyEntreprise": "Rangez vos contrats, assurances et attestations, et soyez prévenu avant leur expiration.",
+      "titreChamp": "Titre",
+      "categorie": "Catégorie",
+      "fichier": "Fichier (PDF, PNG, JPEG ou WebP, 5 Mo max)",
+      "tropLourd": "Le fichier dépasse 5 Mo.",
+      "dateExpiration": "Date d'expiration (facultative)",
+      "dateExpirationAide": "Pour être prévenu avant la fin de validité (assurance, pièce d'identité, contrat...).",
+      "ajouter": "Ajouter",
+      "enregistrer": "Enregistrer",
+      "remplacer": "Déposer la nouvelle version",
+      "ouvrir": "Ouvrir",
+      "retour": "Retour à la liste",
+      "rechercher": "Rechercher un titre ou un mot du document",
+      "rechercheAide": "La recherche lit le texte des PDF. Les images et les documents scannés ne sont trouvés que par leur titre ou leur nom de fichier.",
+      "aucunResultat": "Aucun document ne correspond.",
+      "expire": "Expiré le {date}",
+      "expireBientot": "{jours, plural, =0 {Expire aujourd'hui} one {Expire demain} other {Expire dans # jours}}",
+      "valableJusqua": "Valable jusqu'au {date}",
+      "informations": "Informations",
+      "versions": "Versions",
+      "versionDu": "Version {numero} du {date}",
+      "versionsAide": "Les {nombre} versions précédentes les plus récentes sont conservées.",
+      "lies": "Documents liés",
+      "aucunLie": "Aucun document lié.",
+      "choisirDocument": "Choisir un document",
+      "lier": "Lier",
+      "retirer": "Retirer",
+      "partage": "Partager par lien",
+      "partageAide": "Toute personne qui possède le lien peut ouvrir et télécharger ce document, sans compte, jusqu'à son expiration. Le lien donne toujours la version la plus récente.",
+      "duree": "Durée",
+      "dureeJours": "{jours, plural, one {# jour} other {# jours}}",
+      "creerLien": "Créer un lien",
+      "lienPret": "Copiez ce lien maintenant : il ne sera plus affiché.",
+      "copier": "Copier",
+      "copie": "Copié",
+      "lienActif": "Lien actif jusqu'au {date}",
+      "ouvertures": "{nombre, plural, =0 {Jamais ouvert} one {Ouvert # fois} other {Ouvert # fois}}",
+      "desactiver": "Désactiver",
+      "public": {
+        "invalideTitre": "Ce lien n'est plus valable",
+        "invalide": "Il a expiré, a été désactivé ou n'existe pas. Demandez un nouveau lien à la personne qui vous l'a envoyé.",
+        "partagePar": "Document partagé par {nom}",
+        "ouvrir": "Ouvrir",
+        "telecharger": "Télécharger",
+        "valableJusqua": "Lien valable jusqu'au {date}."
+      }
     }
   },
   "shell": {
@@ -2448,7 +2510,8 @@
       "arbreGenealogique": "Arbre généalogique",
       "monEspace": "Mon espace",
       "aujourdhui": "Aujourd'hui",
-      "personnaliser": "Personnaliser mon menu"
+      "personnaliser": "Personnaliser mon menu",
+      "fichiers": "Fichiers"
     },
     "plusDeModules": "Plus de modules"
   }

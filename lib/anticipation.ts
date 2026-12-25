@@ -2,6 +2,7 @@ import "server-only";
 import type { RoleUtilisateur, TypeCompte } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { peutAcceder } from "@/lib/permissions-shared";
+import { CHEMIN, coffreDe } from "@/lib/coffre/commun";
 import { decalerJour, jourDe, jourSaisi } from "@/lib/jour";
 import { depassementProbable, joursCharges, retardHabituel } from "@/lib/anticipation-regles";
 import { nomAffichageClientSnapshot, type ClientSnapshot } from "@/lib/documents/snapshot";
@@ -12,6 +13,7 @@ export type Anticipation = {
 } & (
   | { type: "paiementTardif"; numero: string; client: string; factures: number; jours: number; jour: string }
   | { type: "chantierNonCommence"; titre: string; jour: string }
+  | { type: "documentExpire"; titre: string; jour: string }
   | { type: "journeeChargee"; jour: string; nombre: number }
   | { type: "budgetMois" | "budgetAnnee"; categorie: string; prevu: number; budget: number }
 );
@@ -30,6 +32,35 @@ export async function obtenirAnticipations(
   const aVenir = (date: Date | null, limite = dans14Jours) =>
     date !== null && jourDe(date) >= aujourdhui && jourDe(date) <= limite;
   const resultats: Anticipation[] = [];
+
+  // Au-delà des 7 jours déjà listés par Aujourd'hui, jusqu'à 30 jours.
+  if (typeCompte === "particulier" || peutAcceder(role, "documents")) {
+    const filtre = {
+      where: {
+        tenantId,
+        dateExpiration: {
+          gte: new Date(`${decalerJour(aujourdhui, 8)}T00:00:00Z`),
+          lt: new Date(`${decalerJour(aujourdhui, 31)}T00:00:00Z`),
+        },
+      },
+      select: { id: true, titre: true, dateExpiration: true },
+      orderBy: { dateExpiration: "asc" as const },
+      take: MAX_PAR_TYPE,
+    };
+    const documents =
+      typeCompte === "particulier"
+        ? await prisma.documentPersonnel.findMany(filtre)
+        : await prisma.documentAssociatif.findMany(filtre);
+    for (const d of documents) {
+      resultats.push({
+        id: `document-${d.id}`,
+        type: "documentExpire",
+        href: `${CHEMIN[coffreDe(typeCompte)]}/${d.id}`,
+        titre: d.titre,
+        jour: jourSaisi(d.dateExpiration!),
+      });
+    }
+  }
 
   if (typeCompte === "entreprise") {
     const [ouvertes, chantiers] = await Promise.all([

@@ -57,6 +57,7 @@ const ENTREPRISE: Fonction[] = [
   { cle: "client", href: "/clients/nouveau", motsCles: "client prospect contact customer" },
   { cle: "prestation", href: "/catalogue/nouveau", motsCles: "catalogue produit service prestation article tarif product price" },
   { cle: "depensePro", href: "/depenses/nouveau", motsCles: "dépense justificatif ticket frais achat expense receipt" },
+  { cle: "fichier", href: "/documents/nouveau", motsCles: "document contrat assurance attestation kbis fichier ranger expiration file upload" },
   { cle: "chantier", href: "/chantiers/nouveau", motsCles: "chantier projet intervention mission planifier project job" },
   { cle: "rapport", href: "/rapport", motsCles: "rapport comptable comptabilité export fec csv trésorerie chiffre d'affaires dépenses augmentent report accountant" },
   { cle: "entreprise", href: "/entreprise", motsCles: "entreprise logo siret adresse tva paramètres mot de passe sécurité double authentification company settings security" },

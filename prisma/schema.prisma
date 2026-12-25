@@ -256,6 +256,9 @@ model Tenant {
   annonces                     Annonce[]
   documentsAssociatifs         DocumentAssociatif[]
   jobsEmail                    JobEmail[]
+  versionsDocuments            VersionDocument[]
+  partagesDocuments            PartageDocument[]
+  liensDocuments               LienDocument[]
   generationsPdf               GenerationPdf[]
   taches                       Tache[]
   evenementsPersonnels         EvenementPersonnel[]
@@ -927,6 +930,18 @@ model DocumentPersonnel {
 
   createdAt DateTime @default(now()) @map("created_at")
 
+  // Date de dépôt du fichier actuel et son numéro de version.
+  deposeAt       DateTime  @default(now()) @map("depose_at")
+  version        Int       @default(1)
+  dateExpiration DateTime? @map("date_expiration")
+  // Texte extrait du PDF, pour la recherche dans le contenu.
+  texte          String?
+
+  versions VersionDocument[]
+  partages PartageDocument[]
+  liensA   LienDocument[]    @relation("LienDocumentPersonnelA")
+  liensB   LienDocument[]    @relation("LienDocumentPersonnelB")
+
   biensSuccession BienSuccession[]
 
   @@index([tenantId])
@@ -1239,6 +1254,7 @@ enum DeclencheurAutomatisation {
   echeance_chantier
   reunion_a_venir
   cotisation_impayee
+  document_expire
 }
 
 // Automatisations "quand ceci, me prévenir" des trois univers (le nom du
@@ -1658,6 +1674,10 @@ enum CategorieDocumentAssociatif {
   rapport_activite
   administratif
   autre
+  // Catégories du coffre d'une entreprise.
+  contrat
+  assurance
+  attestation
 }
 
 // Archive documentaire de l'association (statuts, règlement intérieur,
@@ -1677,6 +1697,18 @@ model DocumentAssociatif {
   contenu      Bytes
 
   createdAt DateTime @default(now()) @map("created_at")
+
+  // Date de dépôt du fichier actuel et son numéro de version.
+  deposeAt       DateTime  @default(now()) @map("depose_at")
+  version        Int       @default(1)
+  dateExpiration DateTime? @map("date_expiration")
+  // Texte extrait du PDF, pour la recherche dans le contenu.
+  texte          String?
+
+  versions VersionDocument[]
+  partages PartageDocument[]
+  liensA   LienDocument[]    @relation("LienDocumentAssociatifA")
+  liensB   LienDocument[]    @relation("LienDocumentAssociatifB")
 
   @@index([tenantId])
   @@map("documents_associatifs")
@@ -1739,4 +1771,83 @@ model AbonneNewsletter {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   @@map("abonnes_newsletter")
+}
+
+// ─── Coffre documentaire : versions, partages et liens ───
+// Un espace Particulier range ses fichiers dans DocumentPersonnel, une
+// association ou une entreprise dans DocumentAssociatif (cf. lib/coffre/) :
+// chaque ligne ci-dessous renseigne l'une ou l'autre colonne.
+
+// Fichiers remplacés par une version plus récente.
+model VersionDocument {
+  id       String @id @default(uuid())
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  personnelId  String?             @map("personnel_id")
+  personnel    DocumentPersonnel?  @relation(fields: [personnelId], references: [id], onDelete: Cascade)
+  associatifId String?             @map("associatif_id")
+  associatif   DocumentAssociatif? @relation(fields: [associatifId], references: [id], onDelete: Cascade)
+
+  numero       Int
+  nomFichier   String   @map("nom_fichier")
+  typeMime     String   @map("type_mime")
+  tailleOctets Int      @map("taille_octets")
+  contenu      Bytes
+  deposeAt     DateTime @map("depose_at")
+
+  @@index([tenantId])
+  @@index([personnelId])
+  @@index([associatifId])
+  @@map("versions_documents")
+}
+
+// Lien de partage à durée limitée. Seule l'empreinte du jeton est gardée :
+// le lien lui-même n'est affiché qu'à sa création.
+model PartageDocument {
+  id       String @id @default(uuid())
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  personnelId  String?             @map("personnel_id")
+  personnel    DocumentPersonnel?  @relation(fields: [personnelId], references: [id], onDelete: Cascade)
+  associatifId String?             @map("associatif_id")
+  associatif   DocumentAssociatif? @relation(fields: [associatifId], references: [id], onDelete: Cascade)
+
+  jetonHash      String    @unique @map("jeton_hash")
+  expireAt       DateTime  @map("expire_at")
+  revoqueAt      DateTime? @map("revoque_at")
+  consultations  Int       @default(0)
+  dernierAccesAt DateTime? @map("dernier_acces_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  @@index([tenantId])
+  @@index([personnelId])
+  @@index([associatifId])
+  @@map("partages_documents")
+}
+
+// Deux documents du même coffre reliés entre eux (contrat et avenant...).
+model LienDocument {
+  id       String @id @default(uuid())
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  personnelAId  String?             @map("personnel_a_id")
+  personnelA    DocumentPersonnel?  @relation("LienDocumentPersonnelA", fields: [personnelAId], references: [id], onDelete: Cascade)
+  personnelBId  String?             @map("personnel_b_id")
+  personnelB    DocumentPersonnel?  @relation("LienDocumentPersonnelB", fields: [personnelBId], references: [id], onDelete: Cascade)
+  associatifAId String?             @map("associatif_a_id")
+  associatifA   DocumentAssociatif? @relation("LienDocumentAssociatifA", fields: [associatifAId], references: [id], onDelete: Cascade)
+  associatifBId String?             @map("associatif_b_id")
+  associatifB   DocumentAssociatif? @relation("LienDocumentAssociatifB", fields: [associatifBId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([tenantId])
+  @@index([personnelAId])
+  @@index([personnelBId])
+  @@index([associatifAId])
+  @@index([associatifBId])
+  @@map("liens_documents")
 }

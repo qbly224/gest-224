@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { depot } from "@/lib/coffre/acces";
+import type { Coffre } from "@/lib/coffre/commun";
 import { nomAffichageClientSnapshot } from "@/lib/documents/snapshot";
 import type { ClientSnapshot } from "@/lib/documents/snapshot";
 import type { TypeDocument, TypeCompte, RoleUtilisateur } from "@prisma/client";
@@ -19,6 +21,17 @@ const BASE_PATH: Record<TypeDocument, string> = {
 
 const champ =
   "w-full max-w-md rounded-sm border border-encre/30 bg-ivoire px-3 py-2 font-sans text-sm text-encre placeholder:text-encre/70 focus:border-encre focus:outline-none";
+
+/** Fichiers du coffre : titre, nom de fichier ou texte du PDF. */
+function chercherFichiers(coffre: Coffre, tenantId: string, terme: string) {
+  const contient = { contains: terme, mode: "insensitive" as const };
+  return depot(coffre).findMany({
+    where: { tenantId, OR: [{ titre: contient }, { nomFichier: contient }, { texte: contient }] },
+    select: { id: true, titre: true },
+    orderBy: { createdAt: "desc" },
+    take: 10,
+  });
+}
 
 async function ActionsTrouvees({
   terme,
@@ -64,7 +77,7 @@ async function RechercheAssociation({ terme }: { terme?: string }) {
   const t = await getTranslations("app.recherche");
   const filtreTexte = { contains: terme ?? "", mode: "insensitive" as const };
 
-  const [membres, reunions] = await Promise.all([
+  const [membres, reunions, fichiers] = await Promise.all([
     terme && peutAcceder(session.role, "membres")
       ? prisma.membre.findMany({
           where: {
@@ -81,10 +94,12 @@ async function RechercheAssociation({ terme }: { terme?: string }) {
           take: 20,
         })
       : [],
+    terme && peutAcceder(session.role, "documents") ? chercherFichiers("organisation", session.tenantId, terme) : [],
   ]);
   const resultats = [
     ...membres.map((m) => ({ href: `/membres/${m.id}`, titre: `${m.prenom} ${m.nom}`, groupe: t("groupeMembres") })),
     ...reunions.map((r) => ({ href: `/reunions/${r.id}`, titre: r.titre, groupe: t("groupeReunions") })),
+    ...fichiers.map((f) => ({ href: `/documents/${f.id}`, titre: f.titre, groupe: t("groupeDocuments") })),
   ];
 
   return (
@@ -148,10 +163,7 @@ async function RecherchePersonnelle({ terme, t }: { terme?: string; t: Awaited<R
         where: { tenantId: session.tenantId, titre: filtreTexte },
         take: 10,
       }),
-      prisma.documentPersonnel.findMany({
-        where: { tenantId: session.tenantId, titre: filtreTexte },
-        take: 10,
-      }),
+      chercherFichiers("personnel", session.tenantId, terme),
       prisma.contactPersonnel.findMany({
         where: { tenantId: session.tenantId, OR: [{ prenom: filtreTexte }, { nom: filtreTexte }] },
         take: 10,
@@ -167,7 +179,7 @@ async function RecherchePersonnelle({ terme, t }: { terme?: string; t: Awaited<R
       ...notes.map((x) => ({ id: x.id, href: `/notes/${x.id}`, titre: x.titre, groupe: t("groupeNotes") })),
       ...evenements.map((x) => ({ id: x.id, href: `/calendrier/${x.id}`, titre: x.titre, groupe: t("groupeCalendrier") })),
       ...objectifs.map((x) => ({ id: x.id, href: `/objectifs/${x.id}`, titre: x.titre, groupe: t("groupeObjectifs") })),
-      ...documents.map((x) => ({ id: x.id, href: `/mes-documents`, titre: x.titre, groupe: t("groupeDocuments") })),
+      ...documents.map((x) => ({ id: x.id, href: `/mes-documents/${x.id}`, titre: x.titre, groupe: t("groupeDocuments") })),
       ...contacts.map((x) => ({ id: x.id, href: `/contacts/${x.id}`, titre: `${x.prenom} ${x.nom ?? ""}`.trim(), groupe: t("groupeContacts") })),
       ...oeuvres.map((x) => ({ id: x.id, href: `/culture/${x.id}`, titre: x.titre, groupe: t("groupeCulture") })),
     ];
@@ -231,6 +243,8 @@ export default async function RecherchePage({
   if (tenant.typeCompte === "association") {
     return <RechercheAssociation terme={terme} />;
   }
+
+  const fichiers = terme ? await chercherFichiers("organisation", session.tenantId, terme) : [];
 
   const [clients, documents] = terme
     ? await Promise.all([
@@ -305,6 +319,21 @@ export default async function RecherchePage({
               </ul>
             )}
           </div>
+
+          {fichiers.length > 0 && (
+            <div>
+              <h2 className="font-titre text-lg text-encre">{t("fichiersTitre", { count: fichiers.length })}</h2>
+              <ul className="mt-2 space-y-1.5 font-sans text-sm">
+                {fichiers.map((f) => (
+                  <li key={f.id}>
+                    <Link href={`/documents/${f.id}`} className="text-encre hover:underline">
+                      {f.titre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div>
             <h2 className="font-titre text-lg text-encre">

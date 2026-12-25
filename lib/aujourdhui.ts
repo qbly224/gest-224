@@ -4,6 +4,7 @@ import { peutAcceder } from "@/lib/permissions-shared";
 import { nomAffichageClientSnapshot, type ClientSnapshot } from "@/lib/documents/snapshot";
 import type { RoleUtilisateur, TypeCompte } from "@prisma/client";
 import { jourDe } from "@/lib/jour";
+import { CHEMIN, coffreDe } from "@/lib/coffre/commun";
 
 export { jourDe };
 
@@ -53,6 +54,22 @@ export async function obtenirElements(
   const ajouterAVenir = (e: Omit<ElementAujourdhui, "jour">, date: Date) => {
     if (jourDe(date) >= aujourdhui) ajouter(e, date);
   };
+
+  // Documents expirés ou expirant bientôt, dans les trois univers.
+  if (typeCompte === "particulier" || peutAcceder(role, "documents")) {
+    const filtre = {
+      where: { tenantId, dateExpiration: { not: null, lte: borne } },
+      select: { id: true, titre: true, dateExpiration: true },
+    };
+    const documents =
+      typeCompte === "particulier"
+        ? await prisma.documentPersonnel.findMany(filtre)
+        : await prisma.documentAssociatif.findMany(filtre);
+    const chemin = CHEMIN[coffreDe(typeCompte)];
+    for (const d of documents) {
+      ajouter({ id: d.id, type: "document", titre: d.titre, href: `${chemin}/${d.id}` }, d.dateExpiration!);
+    }
+  }
 
   if (typeCompte === "entreprise") {
     const [factures, chantiers] = await Promise.all([

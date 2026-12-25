@@ -614,7 +614,8 @@
       "rdvProches": "{count, plural, one {# health appointment in the next 7 days} other {# health appointments in the next 7 days}}",
       "anniversairesProches": "{count, plural, one {# birthday in the next 7 days} other {# birthdays in the next 7 days}}",
       "garantiesExpirent": "{count, plural, one {# warranty expiring soon} other {# warranties expiring soon}}",
-      "plantesAArroser": "{count, plural, one {# plant needing water} other {# plants needing water}}"
+      "plantesAArroser": "{count, plural, one {# plant needing water} other {# plants needing water}}",
+      "documentsExpiration": "{count, plural, one {# document expired or expiring soon} other {# documents expired or expiring soon}}"
     },
     "calendrier": {
       "titre": "Calendar",
@@ -996,7 +997,8 @@
         "devis_sans_reponse": "Sent quote with no answer",
         "echeance_chantier": "Job due date",
         "reunion_a_venir": "Upcoming meeting",
-        "cotisation_impayee": "Membership fee still unpaid"
+        "cotisation_impayee": "Membership fee still unpaid",
+        "document_expire": "Document about to expire"
       },
       "joursAvant": "Days before due date",
       "joursAvantCourt": "{nombre} day(s) before",
@@ -1026,7 +1028,8 @@
         "devis_sans_reponse": "Quote to follow up",
         "echeance_chantier": "Job due soon",
         "reunion_a_venir": "Meeting coming up",
-        "cotisation_impayee": "Fee to follow up"
+        "cotisation_impayee": "Fee to follow up",
+        "document_expire": "Document expiring soon"
       }
     },
     "patrimoine": {
@@ -1480,7 +1483,10 @@
         "proces_verbal": "Minutes",
         "rapport_activite": "Activity report",
         "administratif": "Administrative document",
-        "autre": "Other"
+        "autre": "Other",
+        "contrat": "Contract",
+        "assurance": "Insurance",
+        "attestation": "Certificate"
       }
     },
     "dons": {
@@ -1945,7 +1951,10 @@
         },
         "document_associatif": {
           "ajoute": "Document archived",
-          "supprime": "Archived document deleted"
+          "supprime": "Archived document deleted",
+          "version": "New document version",
+          "partage": "Share link created",
+          "partage_revoque": "Share link turned off"
         },
         "admin": {
           "tenant": {
@@ -2069,7 +2078,8 @@
       "placeholderAssociation": "E.g. schedule a meeting, a member…",
       "inviteAssociation": "Describe what you want to do, or search a member or meeting.",
       "groupeMembres": "Member",
-      "groupeReunions": "Meeting"
+      "groupeReunions": "Meeting",
+      "fichiersTitre": "Files ({count})"
     },
     "facturesRecurrentes": {
       "titre": "Recurring invoices",
@@ -2173,7 +2183,8 @@
         "facture": "Invoice to collect",
         "chantier": "Project",
         "reunion": "Meeting",
-        "cotisations": "Membership fees"
+        "cotisations": "Membership fees",
+        "document": "Document to renew"
       },
       "anticipation": {
         "titre": "Looking ahead",
@@ -2182,7 +2193,8 @@
         "chantierNonCommence": "\"{titre}\" is due {jour} and has not been started.",
         "journeeChargee": "Busy day {jour}: {nombre} items planned.",
         "budgetMois": "{categorie}: at this pace, about {prevu} by the end of the month against a budget of {budget}.",
-        "budgetAnnee": "{categorie}: at this pace, about {prevu} by the end of the year against a budget of {budget}."
+        "budgetAnnee": "{categorie}: at this pace, about {prevu} by the end of the year against a budget of {budget}.",
+        "documentExpire": "\"{titre}\" expires {jour}."
       }
     },
     "fonctions": {
@@ -2237,7 +2249,8 @@
       "budget": "Prepare the budget",
       "association": "Association settings",
       "profil": "Customise my menu",
-      "importer": "Import a CSV or Excel file"
+      "importer": "Import a CSV or Excel file",
+      "fichier": "File a document"
     },
     "profils": {
       "titre": "Customise my space",
@@ -2373,6 +2386,55 @@
         "membres": "First and last name are required. Without a joining date, today's date is used.",
         "contacts": "Only the first name is required. Relation: famille, ami, collegue, connaissance or autre."
       }
+    },
+    "coffre": {
+      "titreEntreprise": "Files",
+      "emptyEntreprise": "Keep your contracts, insurance and certificates here, and get warned before they expire.",
+      "titreChamp": "Title",
+      "categorie": "Category",
+      "fichier": "File (PDF, PNG, JPEG or WebP, 5 MB max)",
+      "tropLourd": "The file is larger than 5 MB.",
+      "dateExpiration": "Expiry date (optional)",
+      "dateExpirationAide": "To be warned before it stops being valid (insurance, ID, contract...).",
+      "ajouter": "Add",
+      "enregistrer": "Save",
+      "remplacer": "Upload the new version",
+      "ouvrir": "Open",
+      "retour": "Back to the list",
+      "rechercher": "Search a title or a word in the document",
+      "rechercheAide": "Search reads the text of PDFs. Images and scanned documents are only found by title or file name.",
+      "aucunResultat": "No matching document.",
+      "expire": "Expired on {date}",
+      "expireBientot": "{jours, plural, =0 {Expires today} one {Expires tomorrow} other {Expires in # days}}",
+      "valableJusqua": "Valid until {date}",
+      "informations": "Details",
+      "versions": "Versions",
+      "versionDu": "Version {numero} of {date}",
+      "versionsAide": "The {nombre} most recent previous versions are kept.",
+      "lies": "Related documents",
+      "aucunLie": "No related document.",
+      "choisirDocument": "Choose a document",
+      "lier": "Link",
+      "retirer": "Remove",
+      "partage": "Share with a link",
+      "partageAide": "Anyone with the link can open and download this document, without an account, until it expires. The link always gives the latest version.",
+      "duree": "Duration",
+      "dureeJours": "{jours, plural, one {# day} other {# days}}",
+      "creerLien": "Create a link",
+      "lienPret": "Copy this link now: it will not be shown again.",
+      "copier": "Copy",
+      "copie": "Copied",
+      "lienActif": "Link active until {date}",
+      "ouvertures": "{nombre, plural, =0 {Never opened} one {Opened # time} other {Opened # times}}",
+      "desactiver": "Turn off",
+      "public": {
+        "invalideTitre": "This link is no longer valid",
+        "invalide": "It has expired, was turned off or does not exist. Ask the sender for a new link.",
+        "partagePar": "Document shared by {nom}",
+        "ouvrir": "Open",
+        "telecharger": "Download",
+        "valableJusqua": "Link valid until {date}."
+      }
     }
   },
   "shell": {
@@ -2448,7 +2510,8 @@
       "arbreGenealogique": "Family tree",
       "monEspace": "My space",
       "aujourdhui": "Today",
-      "personnaliser": "Customise my menu"
+      "personnaliser": "Customise my menu",
+      "fichiers": "Files"
     },
     "plusDeModules": "More modules"
   }

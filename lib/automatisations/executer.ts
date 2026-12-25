@@ -54,6 +54,15 @@ async function trouverCorrespondances(
       });
       return voyages.filter((v) => ceJour(v.dateDebut)).map((v) => ({ titre: v.destination }));
     }
+    case "document_expire": {
+      // Un espace n'a des documents que dans l'une des deux tables.
+      const filtre = { where: { tenantId, dateExpiration: fenetre }, select: { titre: true, dateExpiration: true } };
+      const documents = [
+        ...(await prisma.documentPersonnel.findMany(filtre)),
+        ...(await prisma.documentAssociatif.findMany(filtre)),
+      ];
+      return documents.filter((d) => ceJour(d.dateExpiration)).map((d) => ({ titre: d.titre }));
+    }
     case "facture_impayee": {
       const factures = await prisma.document.findMany({
         where: {

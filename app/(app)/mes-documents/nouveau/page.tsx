@@ -1,12 +1,15 @@
 import { getTranslations } from "next-intl/server";
-import { DocumentPersonnelForm } from "@/components/documents-personnels/document-form";
+import { exigerCoffre } from "@/lib/coffre/acces";
+import { CATEGORIES } from "@/lib/coffre/commun";
+import { AjoutForm } from "@/components/coffre/formulaires";
 
-export default async function NouveauDocumentPersonnelPage() {
+export default async function NouveauMesDocumentsPage() {
+  const acces = await exigerCoffre("personnel");
   const t = await getTranslations("app.mesDocuments");
   return (
-    <div>
+    <div className="max-w-xl">
       <h1 className="font-titre text-2xl text-encre">{t("nouveauTitre")}</h1>
-      <DocumentPersonnelForm />
+      <AjoutForm coffre="personnel" categories={CATEGORIES[acces.tenant.typeCompte]} />
     </div>
   );
 }

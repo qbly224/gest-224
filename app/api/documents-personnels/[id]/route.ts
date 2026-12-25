@@ -1,30 +1,6 @@
-import { NextResponse } from "next/server";
-import { getSession } from "@/lib/session";
-import { prisma } from "@/lib/prisma";
+import { servirDocument } from "@/lib/coffre/servir";
 
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const session = await getSession();
-  if (!session) {
-    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
-  }
-
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const document = await prisma.documentPersonnel.findFirst({
-    where: { id, tenantId: session.tenantId },
-  });
-  if (!document) {
-    return NextResponse.json({ error: "Document introuvable." }, { status: 404 });
-  }
-
-  const telecharger = new URL(request.url).searchParams.get("telecharger") === "1";
-
-  return new NextResponse(new Uint8Array(document.contenu), {
-    headers: {
-      "Content-Type": document.typeMime,
-      "Content-Disposition": `${telecharger ? "attachment" : "inline"}; filename="${document.nomFichier}"`,
-    },
-  });
+  return servirDocument("personnel", id, new URL(request.url));
 }

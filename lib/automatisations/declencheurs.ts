@@ -19,15 +19,18 @@ export const DECLENCHEURS: Record<TypeCompte, Declencheur[]> = {
     { cle: "assurance_vehicule", sens: "avant", joursModele: 15 },
     { cle: "controle_technique_vehicule", sens: "avant", joursModele: 15 },
     { cle: "depart_voyage", sens: "avant", joursModele: 3 },
+    { cle: "document_expire", sens: "avant", joursModele: 30 },
   ],
   entreprise: [
     { cle: "facture_impayee", sens: "apres", joursModele: 7 },
     { cle: "devis_sans_reponse", sens: "apres", joursModele: 7 },
     { cle: "echeance_chantier", sens: "avant", joursModele: 2 },
+    { cle: "document_expire", sens: "avant", joursModele: 30 },
   ],
   association: [
     { cle: "reunion_a_venir", sens: "avant", joursModele: 3, peutPrevenir: true },
     { cle: "cotisation_impayee", sens: "apres", joursModele: 30, peutPrevenir: true },
+    { cle: "document_expire", sens: "avant", joursModele: 30 },
   ],
 };
 
