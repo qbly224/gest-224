@@ -258,7 +258,7 @@ export async function DashboardParticulier({ session }: { session: SessionPayloa
         </SuggestionBanner>
       )}
 
-      <ModuleLauncherPersonnel />
+      <ModuleLauncherPersonnel profil={tenant.profil} />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="flex items-center justify-between rounded-sm border border-encre/15 bg-surface shadow-sm p-5">

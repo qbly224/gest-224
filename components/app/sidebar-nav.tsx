@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import {
   LayoutDashboard,
   Sun,
+  SlidersHorizontal,
   Search,
   FileText,
   ShoppingCart,
@@ -57,8 +58,31 @@ import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 import { signOut } from "@/lib/actions/auth";
 import { LocaleSwitcher } from "@/components/app/locale-switcher";
 import { peutAcceder, type DomaineAcces } from "@/lib/permissions-shared";
+import { estMisEnAvant } from "@/lib/profils";
 import { EspaceSwitcher } from "@/components/app/espace-switcher";
 import type { EspaceLie } from "@/lib/univers-accent";
+
+type LienNav = {
+  href: string;
+  cle: string;
+  Icon: typeof LayoutDashboard;
+  domaine?: DomaineAcces;
+};
+
+function Lien({ lien, onNavigate }: { lien: LienNav; onNavigate?: () => void }) {
+  const t = useTranslations("shell");
+  const { href, cle, Icon } = lien;
+  return (
+    <Link
+      href={href}
+      onClick={onNavigate}
+      className="flex items-center gap-3 rounded-sm px-3 py-2 font-sans text-sm text-encre/80 hover:bg-encre/10 hover:text-encre"
+    >
+      <Icon size={17} strokeWidth={1.75} className="shrink-0 text-encre/75" />
+      {t(`nav.${cle}`)}
+    </Link>
+  );
+}
 
 const DOCUMENT_LINKS = [
   { href: "/devis", cle: "devis", Icon: FileText },
@@ -89,12 +113,7 @@ const APRES_DOCUMENTS = [
 // à facture), ni catalogue, ni chantiers : ces concepts n'ont pas
 // d'équivalent dans le fonctionnement d'une association (cf.
 // prisma/schema.prisma, modèles Membre/Cotisation/Reunion).
-const LIENS_ASSOCIATION: readonly {
-  href: string;
-  cle: string;
-  Icon: typeof LayoutDashboard;
-  domaine?: DomaineAcces;
-}[] = [
+const LIENS_ASSOCIATION: readonly LienNav[] = [
   { href: "/aujourdhui", cle: "aujourdhui", Icon: Sun },
   { href: "/tableau-de-bord", cle: "tableauDeBord", Icon: LayoutDashboard },
   { href: "/membres", cle: "membres", Icon: Users, domaine: "membres" },
@@ -145,6 +164,7 @@ const LIENS_PARTICULIER = [
 export function SidebarNav({
   raisonSociale,
   typeCompte,
+  profil,
   role,
   estAdminPlateforme,
   espaceActuelUserId,
@@ -153,6 +173,7 @@ export function SidebarNav({
 }: {
   raisonSociale: string;
   typeCompte: TypeCompte;
+  profil: string | null;
   espaceActuelUserId: string;
   espaces: EspaceLie[];
   role: RoleUtilisateur;
@@ -162,7 +183,36 @@ export function SidebarNav({
   const t = useTranslations("shell");
   const pathname = usePathname();
 
-  const surUnDocument = DOCUMENT_LINKS.some((l) => pathname.startsWith(l.href));
+  // Menu complet selon le type de compte et le rôle, puis réparti entre les
+  // modules mis en avant par le profil et "Plus de modules".
+  const estAssociation = typeCompte === "association";
+  const estEntreprise = typeCompte === "entreprise";
+  const tousAvant: readonly LienNav[] = estAssociation
+    ? LIENS_ASSOCIATION.filter((l) =>
+        l.cle === "equipe" ? role === "owner" : !l.domaine || peutAcceder(role, l.domaine)
+      )
+    : estEntreprise
+      ? AVANT_DOCUMENTS
+      : LIENS_PARTICULIER;
+  const tousDocuments: readonly LienNav[] = estEntreprise ? DOCUMENT_LINKS : [];
+  const tousApres: readonly LienNav[] = estEntreprise
+    ? [
+        ...APRES_DOCUMENTS,
+        ...(role === "owner" ? [{ href: "/equipe", cle: "equipe", Icon: UserCog }] : []),
+      ]
+    : [];
+
+  const enAvant = (l: LienNav) => estMisEnAvant(typeCompte, profil, l.href);
+  const avant = tousAvant.filter(enAvant);
+  const documents = tousDocuments.filter(enAvant);
+  const apres = tousApres.filter(enAvant);
+  const autres = [...tousAvant, ...tousDocuments, ...tousApres].filter((l) => !enAvant(l));
+
+  const surUnAutre = autres.some((l) => pathname.startsWith(l.href));
+  const [autresOuvert, setAutresOuvert] = useState<boolean | null>(null);
+  const autresVisibles = autresOuvert ?? surUnAutre;
+
+  const surUnDocument = documents.some((l) => pathname.startsWith(l.href));
   const [documentsOuvert, setDocumentsOuvert] = useState(surUnDocument);
 
   return (
@@ -194,48 +244,12 @@ export function SidebarNav({
       </form>
 
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4">
-        {typeCompte === "association" ? (
-          LIENS_ASSOCIATION.filter(
-            (l) => l.cle === "equipe" ? role === "owner" : !l.domaine || peutAcceder(role, l.domaine)
-          ).map(
-            ({ href, cle, Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={onNavigate}
-                className="flex items-center gap-3 rounded-sm px-3 py-2 font-sans text-sm text-encre/80 hover:bg-encre/10 hover:text-encre"
-              >
-                <Icon size={17} strokeWidth={1.75} className="shrink-0 text-encre/75" />
-                {t(`nav.${cle}`)}
-              </Link>
-            )
-          )
-        ) : typeCompte === "particulier" ? (
-          LIENS_PARTICULIER.map(({ href, cle, Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={onNavigate}
-              className="flex items-center gap-3 rounded-sm px-3 py-2 font-sans text-sm text-encre/80 hover:bg-encre/10 hover:text-encre"
-            >
-              <Icon size={17} strokeWidth={1.75} className="shrink-0 text-encre/75" />
-              {t(`nav.${cle}`)}
-            </Link>
-          ))
-        ) : (
-          <>
-            {AVANT_DOCUMENTS.map(({ href, cle, Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={onNavigate}
-                className="flex items-center gap-3 rounded-sm px-3 py-2 font-sans text-sm text-encre/80 hover:bg-encre/10 hover:text-encre"
-              >
-                <Icon size={17} strokeWidth={1.75} className="shrink-0 text-encre/75" />
-                {t(`nav.${cle}`)}
-              </Link>
-            ))}
+        {avant.map((l) => (
+          <Lien key={l.href} lien={l} onNavigate={onNavigate} />
+        ))}
 
+        {documents.length > 0 && (
+          <>
             <button
               type="button"
               onClick={() => setDocumentsOuvert((v) => !v)}
@@ -254,42 +268,48 @@ export function SidebarNav({
             </button>
             {documentsOuvert && (
               <div className="ml-4 space-y-0.5 border-l border-encre/15 pl-3">
-                {DOCUMENT_LINKS.map(({ href, cle, Icon }) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    onClick={onNavigate}
-                    className="flex items-center gap-3 rounded-sm px-3 py-1.5 font-sans text-sm text-encre/80 hover:bg-encre/10 hover:text-encre"
-                  >
-                    <Icon size={16} strokeWidth={1.75} className="shrink-0 text-encre/75" />
-                    {t(`nav.${cle}`)}
-                  </Link>
+                {documents.map((l) => (
+                  <Lien key={l.href} lien={l} onNavigate={onNavigate} />
                 ))}
               </div>
             )}
+          </>
+        )}
 
-            {APRES_DOCUMENTS.map(({ href, cle, Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={onNavigate}
-                className="flex items-center gap-3 rounded-sm px-3 py-2 font-sans text-sm text-encre/80 hover:bg-encre/10 hover:text-encre"
-              >
-                <Icon size={17} strokeWidth={1.75} className="shrink-0 text-encre/75" />
-                {t(`nav.${cle}`)}
-              </Link>
-            ))}
-            {role === "owner" && (
-              <Link
-                href="/equipe"
-                onClick={onNavigate}
-                className="flex items-center gap-3 rounded-sm px-3 py-2 font-sans text-sm text-encre/80 hover:bg-encre/10 hover:text-encre"
-              >
-                <UserCog size={17} strokeWidth={1.75} className="shrink-0 text-encre/75" />
-                {t("nav.equipe")}
-              </Link>
+        {apres.map((l) => (
+          <Lien key={l.href} lien={l} onNavigate={onNavigate} />
+        ))}
+
+        {autres.length > 0 && (
+          <>
+            <button
+              type="button"
+              onClick={() => setAutresOuvert(!autresVisibles)}
+              aria-expanded={autresVisibles}
+              className="flex w-full items-center gap-3 rounded-sm px-3 py-2 font-sans text-sm text-encre/70 hover:bg-encre/10 hover:text-encre"
+            >
+              <ChevronDown
+                size={17}
+                strokeWidth={1.75}
+                className={`shrink-0 transition-transform ${autresVisibles ? "rotate-180" : ""}`}
+              />
+              <span className="flex-1 text-left">{t("plusDeModules")}</span>
+            </button>
+            {autresVisibles && (
+              <div className="ml-4 space-y-0.5 border-l border-encre/15 pl-3">
+                {autres.map((l) => (
+                  <Lien key={l.href} lien={l} onNavigate={onNavigate} />
+                ))}
+              </div>
             )}
           </>
+        )}
+
+        {role === "owner" && (
+          <Lien
+            lien={{ href: "/profil-espace", cle: "personnaliser", Icon: SlidersHorizontal }}
+            onNavigate={onNavigate}
+          />
         )}
 
         {estAdminPlateforme && (

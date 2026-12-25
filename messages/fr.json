@@ -2189,7 +2189,108 @@
       "depenseAsso": "Enregistrer une dépense",
       "don": "Enregistrer un don",
       "budget": "Préparer le budget",
-      "association": "Réglages de l'association"
+      "association": "Réglages de l'association",
+      "profil": "Personnaliser mon menu"
+    },
+    "profils": {
+      "titre": "Personnaliser mon espace",
+      "bienvenue": "Bienvenue ! Qu'allez-vous gérer ?",
+      "intro": "Votre choix allège le menu. Les autres modules restent accessibles sous « Plus de modules », et vous pouvez changer quand vous voulez.",
+      "menu": "Au menu :",
+      "ajouter": {
+        "entreprise": "Ajouter au catalogue (prix à renseigner) :",
+        "association": "Ajouter au budget de l'année (montants à renseigner) :",
+        "particulier": "Ajouter ces tâches :"
+      },
+      "valider": "Enregistrer",
+      "passer": "Passer pour l'instant",
+      "annuler": "Annuler",
+      "enregistre": "Espace personnalisé.",
+      "unites": {
+        "heure": "heure",
+        "jour": "jour",
+        "forfait": "forfait",
+        "unite": "unité"
+      },
+      "modeles": {
+        "prestationHeure": "Prestation à l'heure",
+        "forfaitJour": "Forfait journée",
+        "deplacement": "Frais de déplacement",
+        "mainOeuvre": "Main-d'œuvre",
+        "fournitures": "Fournitures",
+        "articleVente": "Article en vente",
+        "livraison": "Frais de livraison",
+        "cotisations": "Cotisations",
+        "assurance": "Assurance",
+        "fournituresAsso": "Fournitures",
+        "subventions": "Subventions",
+        "salle": "Location de salle",
+        "materiel": "Matériel",
+        "dons": "Dons",
+        "actions": "Actions menées",
+        "papiers": "Rassembler mes papiers importants",
+        "anniversaires": "Noter les anniversaires de mes proches",
+        "assuranceHabitation": "Vérifier l'assurance habitation",
+        "vehiculesEcheances": "Ajouter les échéances des véhicules",
+        "rendezVousSante": "Prévoir les rendez-vous médicaux de l'année",
+        "cv": "Mettre à jour mon CV",
+        "objectifMois": "Fixer un objectif pour le mois",
+        "budgetMois": "Préparer mon budget du mois"
+      },
+      "entreprise": {
+        "independant": {
+          "nom": "Indépendant",
+          "description": "Devis, factures et dépenses, sans le reste."
+        },
+        "artisan": {
+          "nom": "Artisan",
+          "description": "Chantiers, devis, acomptes et factures."
+        },
+        "commerce": {
+          "nom": "Commerce",
+          "description": "Commandes, livraisons et factures."
+        },
+        "complet": {
+          "nom": "Tout afficher",
+          "description": "Tous les modules dans le menu, pour une équipe ou une PME."
+        }
+      },
+      "association": {
+        "petite": {
+          "nom": "Petite association",
+          "description": "Membres, cotisations et réunions."
+        },
+        "club": {
+          "nom": "Club avec adhérents",
+          "description": "Cotisations, budget, rapport et bureau."
+        },
+        "solidarite": {
+          "nom": "Association à dons",
+          "description": "Dons, budget et rapport financier."
+        },
+        "complet": {
+          "nom": "Tout afficher",
+          "description": "Tous les modules dans le menu."
+        }
+      },
+      "particulier": {
+        "essentiel": {
+          "nom": "L'essentiel",
+          "description": "Agenda, tâches, notes, finances et documents."
+        },
+        "famille": {
+          "nom": "Famille et foyer",
+          "description": "Logement, véhicules, santé, voyages et proches."
+        },
+        "actif": {
+          "nom": "Études et travail",
+          "description": "Objectifs, carrière, sport et culture."
+        },
+        "complet": {
+          "nom": "Tout afficher",
+          "description": "Tous les modules dans le menu."
+        }
+      }
     }
   },
   "shell": {
@@ -2264,7 +2365,9 @@
       "jardinage": "Jardinage",
       "arbreGenealogique": "Arbre généalogique",
       "monEspace": "Mon espace",
-      "aujourdhui": "Aujourd'hui"
-    }
+      "aujourdhui": "Aujourd'hui",
+      "personnaliser": "Personnaliser mon menu"
+    },
+    "plusDeModules": "Plus de modules"
   }
 }

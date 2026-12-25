@@ -216,6 +216,8 @@ model Tenant {
   relancesActivees Boolean @default(true) @map("relances_activees")
 
   plan                 PlanAbonnement @default(gratuit)
+  // Profil d'usage choisi (cf. lib/profils.ts). Null : menu complet.
+  profil               String?
   // Masque le guide de démarrage sur le tableau de bord une fois que
   // l'entreprise n'en a plus besoin (indépendamment de son avancement réel).
   onboardingMasque     Boolean        @default(false) @map("onboarding_masque")

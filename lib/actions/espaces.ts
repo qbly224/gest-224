@@ -139,5 +139,5 @@ export async function creerEspaceRapide(
     tenantId: created.tenant.id,
     role: created.user.role,
   });
-  redirect("/tableau-de-bord");
+  redirect("/profil-espace?nouveau=1");
 }

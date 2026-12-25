@@ -2189,7 +2189,108 @@
       "depenseAsso": "Record an expense",
       "don": "Record a donation",
       "budget": "Prepare the budget",
-      "association": "Association settings"
+      "association": "Association settings",
+      "profil": "Customise my menu"
+    },
+    "profils": {
+      "titre": "Customise my space",
+      "bienvenue": "Welcome! What will you manage?",
+      "intro": "Your choice lightens the menu. Other modules stay under \"More modules\", and you can change at any time.",
+      "menu": "In the menu:",
+      "ajouter": {
+        "entreprise": "Add to the catalogue (prices to fill in):",
+        "association": "Add to this year's budget (amounts to fill in):",
+        "particulier": "Add these tasks:"
+      },
+      "valider": "Save",
+      "passer": "Skip for now",
+      "annuler": "Cancel",
+      "enregistre": "Space customised.",
+      "unites": {
+        "heure": "hour",
+        "jour": "day",
+        "forfait": "flat fee",
+        "unite": "unit"
+      },
+      "modeles": {
+        "prestationHeure": "Hourly service",
+        "forfaitJour": "Day rate",
+        "deplacement": "Travel fee",
+        "mainOeuvre": "Labour",
+        "fournitures": "Supplies",
+        "articleVente": "Item for sale",
+        "livraison": "Delivery fee",
+        "cotisations": "Membership fees",
+        "assurance": "Insurance",
+        "fournituresAsso": "Supplies",
+        "subventions": "Grants",
+        "salle": "Room rental",
+        "materiel": "Equipment",
+        "dons": "Donations",
+        "actions": "Programmes",
+        "papiers": "Gather my important papers",
+        "anniversaires": "Note my relatives' birthdays",
+        "assuranceHabitation": "Check home insurance",
+        "vehiculesEcheances": "Add vehicle due dates",
+        "rendezVousSante": "Plan this year's medical appointments",
+        "cv": "Update my CV",
+        "objectifMois": "Set a goal for the month",
+        "budgetMois": "Prepare this month's budget"
+      },
+      "entreprise": {
+        "independant": {
+          "nom": "Freelance",
+          "description": "Quotes, invoices and expenses, nothing more."
+        },
+        "artisan": {
+          "nom": "Tradesperson",
+          "description": "Projects, quotes, deposits and invoices."
+        },
+        "commerce": {
+          "nom": "Retail",
+          "description": "Orders, deliveries and invoices."
+        },
+        "complet": {
+          "nom": "Show everything",
+          "description": "All modules in the menu, for a team or a small company."
+        }
+      },
+      "association": {
+        "petite": {
+          "nom": "Small association",
+          "description": "Members, fees and meetings."
+        },
+        "club": {
+          "nom": "Membership club",
+          "description": "Fees, budget, report and board."
+        },
+        "solidarite": {
+          "nom": "Donation-based",
+          "description": "Donations, budget and financial report."
+        },
+        "complet": {
+          "nom": "Show everything",
+          "description": "All modules in the menu."
+        }
+      },
+      "particulier": {
+        "essentiel": {
+          "nom": "The essentials",
+          "description": "Calendar, tasks, notes, finances and documents."
+        },
+        "famille": {
+          "nom": "Family and home",
+          "description": "Home, vehicles, health, trips and relatives."
+        },
+        "actif": {
+          "nom": "Study and work",
+          "description": "Goals, career, sport and culture."
+        },
+        "complet": {
+          "nom": "Show everything",
+          "description": "All modules in the menu."
+        }
+      }
     }
   },
   "shell": {
@@ -2264,7 +2365,9 @@
       "jardinage": "Gardening",
       "arbreGenealogique": "Family tree",
       "monEspace": "My space",
-      "aujourdhui": "Today"
-    }
+      "aujourdhui": "Today",
+      "personnaliser": "Customise my menu"
+    },
+    "plusDeModules": "More modules"
   }
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { estMisEnAvant } from "@/lib/profils";
 import {
   CalendarRange,
   ListChecks,
@@ -66,12 +67,12 @@ const PALETTE = [
   { tuile: "bg-teal-50 border-teal-100 hover:border-teal-300", icone: "bg-teal-100 text-teal-700" },
 ] as const;
 
-export async function ModuleLauncherPersonnel() {
+export async function ModuleLauncherPersonnel({ profil }: { profil: string | null }) {
   const t = await getTranslations("shell.nav");
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-      {MODULES.map(({ href, cle, Icon }, index) => {
+      {MODULES.filter((m) => estMisEnAvant("particulier", profil, m.href)).map(({ href, cle, Icon }, index) => {
         const couleurs = PALETTE[index % PALETTE.length];
         return (
           <Link

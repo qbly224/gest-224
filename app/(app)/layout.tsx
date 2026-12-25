@@ -13,7 +13,7 @@ export default async function AppLayout({
   const [tenant, utilisateur] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({
       where: { id: session.tenantId },
-      select: { raisonSociale: true, typeCompte: true },
+      select: { raisonSociale: true, typeCompte: true, profil: true },
     }),
     prisma.user.findUniqueOrThrow({
       where: { id: session.userId },
@@ -30,6 +30,7 @@ export default async function AppLayout({
     <AppShell
       raisonSociale={tenant.raisonSociale}
       typeCompte={tenant.typeCompte}
+      profil={tenant.profil}
       role={session.role}
       estAdminPlateforme={utilisateur.estAdminPlateforme}
       espaceActuelUserId={session.userId}

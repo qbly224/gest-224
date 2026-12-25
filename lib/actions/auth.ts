@@ -60,10 +60,10 @@ export async function signUp(
     siret: formData.get("siret") || undefined,
     numeroRna: formData.get("numeroRna") || undefined,
     regimeTva: formData.get("regimeTva") || undefined,
-    adresseLigne1: formData.get("adresseLigne1"),
+    adresseLigne1: formData.get("adresseLigne1") || undefined,
     adresseLigne2: formData.get("adresseLigne2") || undefined,
-    codePostal: formData.get("codePostal"),
-    ville: formData.get("ville"),
+    codePostal: formData.get("codePostal") || undefined,
+    ville: formData.get("ville") || undefined,
     pays: formData.get("pays") || "France",
     nom: formData.get("nom"),
     prenom: formData.get("prenom"),
@@ -259,7 +259,7 @@ export async function signUp(
     }
   }
 
-  redirect("/tableau-de-bord");
+  redirect("/profil-espace?nouveau=1");
 }
 
 export async function signIn(

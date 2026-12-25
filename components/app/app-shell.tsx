@@ -14,6 +14,7 @@ import type { TypeCompte, RoleUtilisateur } from "@prisma/client";
 export function AppShell({
   raisonSociale,
   typeCompte,
+  profil,
   role,
   estAdminPlateforme,
   espaceActuelUserId,
@@ -23,6 +24,7 @@ export function AppShell({
 }: {
   raisonSociale: string;
   typeCompte: TypeCompte;
+  profil: string | null;
   role: RoleUtilisateur;
   estAdminPlateforme: boolean;
   espaceActuelUserId: string;
@@ -43,6 +45,7 @@ export function AppShell({
           <SidebarNav
             raisonSociale={raisonSociale}
             typeCompte={typeCompte}
+            profil={profil}
             role={role}
             estAdminPlateforme={estAdminPlateforme}
             espaceActuelUserId={espaceActuelUserId}
@@ -74,6 +77,7 @@ export function AppShell({
               <SidebarNav
                 raisonSociale={raisonSociale}
                 typeCompte={typeCompte}
+                profil={profil}
                 role={role}
                 estAdminPlateforme={estAdminPlateforme}
                 espaceActuelUserId={espaceActuelUserId}

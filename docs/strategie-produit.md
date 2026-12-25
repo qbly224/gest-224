@@ -13,11 +13,20 @@ concurrents et la matrice comparative restent à faire.
   mot de passe concordent ; la double authentification reste exigée
   (`lib/identite.ts`).
 
+## Fait (lot 2)
+
+- **Profil à l'inscription** (`/profil-espace`, `lib/profils.ts`) : le menu
+  met en avant les modules du profil, les autres sont sous « Plus de
+  modules ». Sans profil, rien ne change.
+- **Modèles de départ**, ajoutés seulement sur demande : articles de
+  catalogue sans prix, lignes de budget sans montant, tâches sans date.
+- Restent à faire sur les leviers 1 et 4 : explications dans les écrans,
+  assistants pas à pas, davantage de métiers.
+
 ## Lots suivants, réalisables sans service externe
 
 | Lot | Leviers | Contenu |
 |---|---|---|
-| 2 | 1, 4, 8 | Choix du métier au démarrage, modèles prêts à l'emploi, modules affichés selon le profil, mode débutant/avancé |
 | 3 | 7, 10 | Import CSV (clients, catalogue, membres), export intégral des données, migrations Prisma complétées, restauration testée |
 | 4 | 3, 8 | Automatisations « quand ceci, faire cela » pour les trois univers, anticipation (surcharge, budget, retards probables) |
 | 5 | 5 | Versions de documents, recherche dans le contenu, rappels d'expiration, liens entre documents, partage avec droits |
