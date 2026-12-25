@@ -2,7 +2,8 @@
 
 Périmètre demandé le 2026-12-25 : les dix leviers, **sauf l'application
 mobile** (levier 6). Ce document suit l'avancement. L'analyse des
-concurrents et la matrice comparative restent à faire.
+concurrents, la matrice comparative et la feuille de route proposée sont dans
+[l'étude des concurrents](./etude-concurrents.md).
 
 ## Fait (lot 1)
 
@@ -94,7 +95,7 @@ Aucun lot planifié. Restent, dans les leviers 1, 4 et 5 : création de document
 | Assistant IA (levier 2) | Clé d'API payante, budget, information RGPD des utilisateurs |
 | Signature électronique | Prestataire de signature |
 | Connexion bancaire | Prestataire agréé |
-| Facturation électronique transmise | Plateforme agréée |
+| **Facturation électronique transmise (prioritaire)** | Plateforme agréée : réception obligatoire depuis septembre 2026, émission en septembre 2027 |
 | Académie, webinaires, support humain, partenaires | Contenus et personnes |
 | Parrainage, nouveaux tarifs | Décision commerciale |
 
