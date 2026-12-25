@@ -17,6 +17,7 @@ export default async function MembresPage({
   const session = await requireSession();
   exigerAcces(session.role, "membres");
   const t = await getTranslations("app.membres");
+  const tImport = await getTranslations("app.import");
   const terme = q?.trim();
 
   const where: Prisma.MembreWhereInput = {
@@ -47,12 +48,20 @@ export default async function MembresPage({
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
-        <Link
-          href="/membres/nouveau"
-          className="rounded-sm bg-encre px-4 py-2 font-sans text-sm font-medium text-ivoire hover:bg-encre-light"
-        >
-          {t("nouveauBouton")}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/importer?type=membres"
+            className="rounded-sm border border-encre/30 px-4 py-2 font-sans text-sm text-encre hover:bg-encre/5"
+          >
+            {tImport("bouton")}
+          </Link>
+          <Link
+            href="/membres/nouveau"
+            className="rounded-sm bg-encre px-4 py-2 font-sans text-sm font-medium text-ivoire hover:bg-encre-light"
+          >
+            {t("nouveauBouton")}
+          </Link>
+        </div>
       </div>
 
       {nbTotal > 0 && (

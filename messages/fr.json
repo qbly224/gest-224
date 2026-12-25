@@ -1935,6 +1935,12 @@
         },
         "fec": {
           "exporte": "Export FEC généré"
+        },
+        "export": {
+          "complet": "Export de toutes les données"
+        },
+        "import": {
+          "csv": "Import d'un fichier CSV"
         }
       },
       "totpTitre": "Double authentification (2FA)",
@@ -1958,7 +1964,11 @@
       "moyen_cheque": "Chèque",
       "moyen_carte": "Carte bancaire",
       "moyen_prelevement": "Prélèvement SEPA",
-      "bancaireAide": "L'IBAN n'apparaît sur les factures que si \"Virement bancaire\" est coché ci-dessus."
+      "bancaireAide": "L'IBAN n'apparaît sur les factures que si \"Virement bancaire\" est coché ci-dessus.",
+      "donneesTitre": "Vos données",
+      "donneesDescription": "Vos données vous appartiennent : téléchargez-les toutes en un fichier (format JSON, fichiers joints compris), ou importez une liste existante. Ce fichier contient des informations personnelles : conservez-le en lieu sûr.",
+      "donneesExporter": "Télécharger toutes mes données",
+      "donneesImporter": "Importer un fichier"
     },
     "abonnement": {
       "titre": "Abonnement",
@@ -2190,7 +2200,8 @@
       "don": "Enregistrer un don",
       "budget": "Préparer le budget",
       "association": "Réglages de l'association",
-      "profil": "Personnaliser mon menu"
+      "profil": "Personnaliser mon menu",
+      "importer": "Importer un fichier CSV ou Excel"
     },
     "profils": {
       "titre": "Personnaliser mon espace",
@@ -2290,6 +2301,41 @@
           "nom": "Tout afficher",
           "description": "Tous les modules dans le menu."
         }
+      }
+    },
+    "import": {
+      "intro": "Reprenez une liste existante depuis un fichier CSV (Excel : « Enregistrer sous », format CSV). Rien n'est ajouté avant votre confirmation, et les fiches déjà présentes sont ignorées.",
+      "titres": {
+        "clients": "Importer des clients",
+        "articles": "Importer des produits et prestations",
+        "membres": "Importer des membres",
+        "contacts": "Importer des contacts"
+      },
+      "modele": "Télécharger le fichier modèle",
+      "fichier": "Fichier CSV (500 Ko maximum)",
+      "verifier": "Vérifier le fichier",
+      "pretes": "{count, plural, =0 {Aucune ligne à ajouter.} one {# ligne prête à être ajoutée.} other {# lignes prêtes à être ajoutées.}}",
+      "doublons": "{count, plural, one {# déjà présente, ignorée.} other {# déjà présentes, ignorées.}}",
+      "horsLimite": "{count, plural, one {# ligne dépasse la limite de votre offre.} other {# lignes dépassent la limite de votre offre.}}",
+      "refusees": "Lignes refusées, à corriger dans le fichier :",
+      "ligne": "Ligne {numero} : {message}",
+      "confirmer": "{count, plural, one {Importer # ligne} other {Importer # lignes}}",
+      "termine": "{count, plural, one {# fiche importée.} other {# fiches importées.}}",
+      "voir": "Voir la liste",
+      "erreurs": {
+        "acces": "Vous n'avez pas accès à cet import.",
+        "fichier": "Choisissez un fichier CSV.",
+        "taille": "Fichier trop gros (500 Ko maximum). Découpez-le en plusieurs fichiers.",
+        "colonnes": "Aucune colonne reconnue. Reprenez les titres du fichier modèle sur la première ligne.",
+        "vide": "Le fichier ne contient aucune ligne.",
+        "lignes": "Trop de lignes ({max} maximum par fichier)."
+      },
+      "bouton": "Importer (CSV)",
+      "aide": {
+        "clients": "L'adresse, le code postal et la ville sont obligatoires : ils figurent sur les factures. Un client avec une raison sociale est classé « professionnel ».",
+        "articles": "La désignation est obligatoire. Sans taux de TVA, 20 % est appliqué (aucune TVA si vous êtes en franchise).",
+        "membres": "Le prénom et le nom sont obligatoires. Sans date d'adhésion, la date du jour est utilisée.",
+        "contacts": "Seul le prénom est obligatoire. Relation : famille, ami, collègue, connaissance ou autre."
       }
     }
   },

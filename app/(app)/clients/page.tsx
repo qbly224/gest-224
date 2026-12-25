@@ -38,6 +38,7 @@ export default async function ClientsPage({
   const session = await requireSession();
   const t = await getTranslations("app.clients");
   const tCommun = await getTranslations("commun");
+  const tImport = await getTranslations("app.import");
   const terme = q?.trim();
   const direction = ordre === "asc" ? "asc" : "desc";
 
@@ -77,7 +78,13 @@ export default async function ClientsPage({
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/importer?type=clients"
+            className="rounded-sm border border-encre/30 px-4 py-2 font-sans text-sm text-encre hover:bg-encre/5"
+          >
+            {tImport("bouton")}
+          </Link>
           <a
             href="/api/export/clients"
             className="rounded-sm border border-encre/30 px-4 py-2 font-sans text-sm text-encre hover:bg-encre/5"

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -127,6 +128,28 @@ export default async function EntreprisePage() {
           </div>
         )}
       </div>
+
+      {session.role === "owner" && (
+        <div className="mt-8 rounded-sm border border-encre/15 bg-surface shadow-sm p-6">
+          <h2 className="font-titre text-lg text-encre">{t("donneesTitre")}</h2>
+          <p className="mt-1 font-sans text-sm text-encre/70">{t("donneesDescription")}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a
+              href="/api/export/complet"
+              download
+              className="rounded-sm border border-encre/30 px-4 py-2 font-sans text-sm text-encre hover:bg-encre/5"
+            >
+              {t("donneesExporter")}
+            </a>
+            <Link
+              href="/importer"
+              className="rounded-sm border border-encre/30 px-4 py-2 font-sans text-sm text-encre hover:bg-encre/5"
+            >
+              {t("donneesImporter")}
+            </Link>
+          </div>
+        </div>
+      )}
 
       <div className="mt-8 rounded-sm border border-red-200 bg-red-50/40 p-6">
         <h2 className="font-titre text-lg text-red-800">{t("zoneDangereuse")}</h2>

@@ -23,11 +23,23 @@ concurrents et la matrice comparative restent à faire.
 - Restent à faire sur les leviers 1 et 4 : explications dans les écrans,
   assistants pas à pas, davantage de métiers.
 
+## Fait (lot 3)
+
+- **Import CSV** (`/importer`) : clients et catalogue (Entreprise), membres
+  (Association), contacts (Particulier). Vérification avant ajout, doublons
+  ignorés, limites de l'offre respectées.
+- **Export complet** (réglages, propriétaire seulement) : toutes les données de
+  l'espace en JSON, fichiers joints compris, sans les mots de passe.
+- **Schéma** : la migration `20261225040000_rattrapage_schema` permet de
+  reconstruire la base depuis le code.
+- **Sauvegarde et restauration** : sauvegarde nocturne corrigée (elle aurait
+  tronqué les tables de plus de 1000 lignes), procédure dans
+  `docs/restauration.md`.
+
 ## Lots suivants, réalisables sans service externe
 
 | Lot | Leviers | Contenu |
 |---|---|---|
-| 3 | 7, 10 | Import CSV (clients, catalogue, membres), export intégral des données, migrations Prisma complétées, restauration testée |
 | 4 | 3, 8 | Automatisations « quand ceci, faire cela » pour les trois univers, anticipation (surcharge, budget, retards probables) |
 | 5 | 5 | Versions de documents, recherche dans le contenu, rappels d'expiration, liens entre documents, partage avec droits |
 | 6 | 9, 10 | Centre d'aide intégré, demandes d'assistance, accès expert-comptable en lecture |
@@ -44,9 +56,9 @@ concurrents et la matrice comparative restent à faire.
 | Académie, webinaires, support humain, partenaires | Contenus et personnes |
 | Parrainage, nouveaux tarifs | Décision commerciale |
 
-## Point technique connu
+## Points techniques connus
 
-Les migrations Prisma ne créent pas tout le schéma (par exemple
-`budget_personnel_lignes`, `abonnes_newsletter`,
-`tenants.suggestions_masquees`) : réinstaller la base depuis le code seul
-échouerait. À corriger au lot 3.
+- En production, `membres` et `cotisations` gardent quatre colonnes inutilisées :
+  la migration `20261121170000_retire_relances_cotisations` n'y a jamais été
+  appliquée.
+- Les sauvegardes sont stockées dans le même projet Supabase que la base.

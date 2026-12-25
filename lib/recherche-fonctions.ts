@@ -14,6 +14,7 @@ export type Fonction = {
 };
 
 const PARTICULIER: Fonction[] = [
+  { cle: "importer", href: "/importer", motsCles: "importer fichier csv excel reprendre migrer liste import file" },
   { cle: "profil", href: "/profil-espace", motsCles: "personnaliser menu métier profil modules modèles simplifier customize", proprietaire: true },
   { cle: "aujourdhui", href: "/aujourdhui", motsCles: "aujourd'hui priorités retard échéances semaine à faire planning today" },
   { cle: "tache", href: "/taches/nouveau", motsCles: "tâche todo liste rappel à faire task reminder" },
@@ -42,6 +43,7 @@ const PARTICULIER: Fonction[] = [
 ];
 
 const ENTREPRISE: Fonction[] = [
+  { cle: "importer", href: "/importer", motsCles: "importer fichier csv excel reprendre migrer liste import file" },
   { cle: "profil", href: "/profil-espace", motsCles: "personnaliser menu métier profil modules modèles simplifier customize", proprietaire: true },
   { cle: "aujourdhui", href: "/aujourdhui", motsCles: "aujourd'hui priorités retard échéances semaine à faire planning today" },
   { cle: "devis", href: "/devis/nouveau", motsCles: "devis estimation proposition prix chiffrer quote estimate" },
@@ -63,6 +65,7 @@ const ENTREPRISE: Fonction[] = [
 ];
 
 const ASSOCIATION: Fonction[] = [
+  { cle: "importer", href: "/importer", motsCles: "importer fichier csv excel reprendre migrer liste import file", domaine: "membres" },
   { cle: "profil", href: "/profil-espace", motsCles: "personnaliser menu métier profil modules modèles simplifier customize", proprietaire: true },
   { cle: "aujourdhui", href: "/aujourdhui", motsCles: "aujourd'hui priorités retard échéances semaine à faire planning today" },
   { cle: "membre", href: "/membres/nouveau", motsCles: "membre adhérent bénévole inscrire member volunteer", domaine: "membres" },

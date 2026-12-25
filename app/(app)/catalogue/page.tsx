@@ -10,6 +10,7 @@ export default async function CataloguePage() {
   const session = await requireSession();
   const t = await getTranslations("app.catalogue");
   const tCommun = await getTranslations("commun");
+  const tImport = await getTranslations("app.import");
   const [tenant, articles, nbActifs] = await Promise.all([
     prisma.tenant.findUniqueOrThrow({
       where: { id: session.tenantId },
@@ -26,7 +27,13 @@ export default async function CataloguePage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/importer?type=articles"
+            className="rounded-sm border border-encre/30 px-4 py-2 font-sans text-sm text-encre hover:bg-encre/5"
+          >
+            {tImport("bouton")}
+          </Link>
           <a
             href="/api/export/catalogue"
             className="rounded-sm border border-encre/30 px-4 py-2 font-sans text-sm text-encre hover:bg-encre/5"

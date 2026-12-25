@@ -1935,6 +1935,12 @@
         },
         "fec": {
           "exporte": "FEC export generated"
+        },
+        "export": {
+          "complet": "Full data export"
+        },
+        "import": {
+          "csv": "CSV import"
         }
       },
       "totpTitre": "Two-factor authentication (2FA)",
@@ -1958,7 +1964,11 @@
       "moyen_cheque": "Cheque",
       "moyen_carte": "Card",
       "moyen_prelevement": "SEPA direct debit",
-      "bancaireAide": "The IBAN only appears on invoices if \"Bank transfer\" is checked above."
+      "bancaireAide": "The IBAN only appears on invoices if \"Bank transfer\" is checked above.",
+      "donneesTitre": "Your data",
+      "donneesDescription": "Your data is yours: download all of it as one file (JSON, attachments included), or import an existing list. That file contains personal information: keep it somewhere safe.",
+      "donneesExporter": "Download all my data",
+      "donneesImporter": "Import a file"
     },
     "abonnement": {
       "titre": "Subscription",
@@ -2190,7 +2200,8 @@
       "don": "Record a donation",
       "budget": "Prepare the budget",
       "association": "Association settings",
-      "profil": "Customise my menu"
+      "profil": "Customise my menu",
+      "importer": "Import a CSV or Excel file"
     },
     "profils": {
       "titre": "Customise my space",
@@ -2290,6 +2301,41 @@
           "nom": "Show everything",
           "description": "All modules in the menu."
         }
+      }
+    },
+    "import": {
+      "intro": "Bring in an existing list from a CSV file (Excel: \"Save as\", CSV format). Nothing is added until you confirm, and records you already have are skipped.",
+      "titres": {
+        "clients": "Import clients",
+        "articles": "Import products and services",
+        "membres": "Import members",
+        "contacts": "Import contacts"
+      },
+      "modele": "Download the template file",
+      "fichier": "CSV file (500 KB maximum)",
+      "verifier": "Check the file",
+      "pretes": "{count, plural, =0 {No rows to add.} one {# row ready to add.} other {# rows ready to add.}}",
+      "doublons": "{count, plural, one {# already exists, skipped.} other {# already exist, skipped.}}",
+      "horsLimite": "{count, plural, one {# row exceeds your plan limit.} other {# rows exceed your plan limit.}}",
+      "refusees": "Rejected rows, to fix in the file:",
+      "ligne": "Row {numero}: {message}",
+      "confirmer": "{count, plural, one {Import # row} other {Import # rows}}",
+      "termine": "{count, plural, one {# record imported.} other {# records imported.}}",
+      "voir": "View the list",
+      "erreurs": {
+        "acces": "You don't have access to this import.",
+        "fichier": "Choose a CSV file.",
+        "taille": "File too large (500 KB maximum). Split it into several files.",
+        "colonnes": "No recognised column. Use the template file's headers on the first row.",
+        "vide": "The file has no rows.",
+        "lignes": "Too many rows ({max} maximum per file)."
+      },
+      "bouton": "Import (CSV)",
+      "aide": {
+        "clients": "Address, postcode and city are required: they appear on invoices. A client with a company name is treated as a business.",
+        "articles": "The name is required. Without a VAT rate, 20% applies (no VAT if you are VAT-exempt).",
+        "membres": "First and last name are required. Without a joining date, today's date is used.",
+        "contacts": "Only the first name is required. Relation: famille, ami, collegue, connaissance or autre."
       }
     }
   },

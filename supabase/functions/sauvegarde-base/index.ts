@@ -10,9 +10,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 //
 // Ce n'est pas un pg_dump binaire : c'est un export JSON ligne par ligne,
 // suffisant pour reconstruire les données mais pas pour un pg_restore
-// direct. Pour restaurer une table : télécharger le fichier JSON depuis
-// le bucket "backups", puis réinsérer son contenu table par table (ex.
-// via un script qui appelle supabase.from(table).insert(lignes)).
+// direct. Restauration : docs/restauration.md
+// (script scripts/restaurer-sauvegarde.mjs).
 //
 // Planifiée via pg_cron + pg_net (job "gest224-sauvegarde-base", tous les
 // jours à 3h UTC) - voir la migration infra_planification_crons. Appelée
@@ -32,10 +31,24 @@ Deno.serve(async (req: Request) => {
     if (erreurTables) throw erreurTables;
 
     const dump: Record<string, unknown[]> = {};
+    let lignes = 0;
     for (const { table_name } of tables as { table_name: string }[]) {
-      const { data, error } = await supabase.from(table_name).select("*");
-      if (error) throw error;
-      dump[table_name] = data ?? [];
+      // L'API plafonne le nombre de lignes par réponse (1000 par défaut) :
+      // on pagine jusqu'à une page vide, sinon les grandes tables seraient
+      // tronquées sans erreur.
+      const contenuTable: unknown[] = [];
+      for (;;) {
+        const { data, error } = await supabase
+          .from(table_name)
+          .select("*")
+          .order("id")
+          .range(contenuTable.length, contenuTable.length + 999);
+        if (error) throw error;
+        if (!data || data.length === 0) break;
+        contenuTable.push(...data);
+      }
+      dump[table_name] = contenuTable;
+      lignes += contenuTable.length;
     }
 
     const horodatage = new Date().toISOString().replace(/[:.]/g, "-");
@@ -50,7 +63,7 @@ Deno.serve(async (req: Request) => {
     if (erreurUpload) throw erreurUpload;
 
     return new Response(
-      JSON.stringify({ ok: true, fichier: chemin, tables: Object.keys(dump).length }),
+      JSON.stringify({ ok: true, fichier: chemin, tables: Object.keys(dump).length, lignes }),
       { headers: { "Content-Type": "application/json" } }
     );
   } catch (erreur) {
