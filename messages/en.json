@@ -2012,10 +2012,10 @@
     },
     "recherche": {
       "titre": "Search",
-      "placeholder": "Client name, quote/invoice number…",
-      "invite": "Type a client name or document number to start searching.",
-      "placeholderPersonnel": "Task, note, contact, event…",
-      "invitePersonnel": "Type a keyword to search your tasks, notes, contacts and other personal items.",
+      "placeholder": "E.g. chase a payment, a name, a number…",
+      "invite": "Describe what you want to do, or type a name or document number.",
+      "placeholderPersonnel": "E.g. plan a trip, a note…",
+      "invitePersonnel": "Describe what you want to do, or search your personal items.",
       "clientsTitre": "Clients ({count})",
       "aucunClient": "No client found.",
       "documentsTitre": "Documents ({count})",
@@ -2027,7 +2027,12 @@
       "groupeObjectifs": "Goal",
       "groupeDocuments": "Document",
       "groupeContacts": "Contact",
-      "groupeCulture": "Culture"
+      "groupeCulture": "Culture",
+      "actionsTitre": "What you can do",
+      "placeholderAssociation": "E.g. schedule a meeting, a member…",
+      "inviteAssociation": "Describe what you want to do, or search a member or meeting.",
+      "groupeMembres": "Member",
+      "groupeReunions": "Meeting"
     },
     "facturesRecurrentes": {
       "titre": "Recurring invoices",
@@ -2107,6 +2112,84 @@
       "enregistrer": "Save",
       "colonneVide": "No jobs here.",
       "enRetard": "Overdue"
+    },
+    "aujourdhui": {
+      "titre": "Today",
+      "intro": "Overdue items and the next 7 days.",
+      "introPlusieurs": "Overdue items and the next 7 days across your {count} spaces. Only you see this overview.",
+      "rien": "Nothing for the next 7 days.",
+      "proteges": "Not shown, protected by two-factor authentication: {noms}. Open that space to see it.",
+      "cotisationsImpayees": "{count, plural, one {# unpaid fee} other {# unpaid fees}}",
+      "groupes": {
+        "retard": "Overdue",
+        "jour": "Today",
+        "semaine": "Coming up",
+        "aTraiter": "To handle"
+      },
+      "types": {
+        "tache": "Task",
+        "evenement": "Event",
+        "rendezVous": "Health appointment",
+        "anniversaire": "Birthday",
+        "assurance": "Vehicle insurance",
+        "controleTechnique": "Vehicle inspection",
+        "facture": "Invoice to collect",
+        "chantier": "Project",
+        "reunion": "Meeting",
+        "cotisations": "Membership fees"
+      }
+    },
+    "fonctions": {
+      "aujourdhui": "See what needs my attention today",
+      "tache": "Add a task",
+      "evenement": "Add a calendar event",
+      "note": "Write a note",
+      "objectif": "Set a goal",
+      "depensePerso": "Add an expense",
+      "budgetPerso": "Track my budget",
+      "documentPerso": "File a document",
+      "vehicule": "Track my vehicles",
+      "logement": "Manage my home",
+      "voyage": "Plan a trip",
+      "achat": "Track purchases and warranties",
+      "carriere": "Track my career",
+      "sport": "Build a workout plan",
+      "culture": "Track books and films",
+      "sante": "Record a medical appointment",
+      "contact": "Add a contact",
+      "automatisation": "Create an automation",
+      "patrimoine": "Track my assets",
+      "succession": "Prepare my estate",
+      "gardeRobe": "Manage my wardrobe",
+      "jardinage": "Track my plants",
+      "arbre": "Build my family tree",
+      "monEspace": "Account settings and security",
+      "devis": "Create a quote",
+      "facture": "Create an invoice",
+      "impayes": "Chase overdue invoices",
+      "avoir": "See credit notes",
+      "bonCommande": "Create a purchase order",
+      "bonLivraison": "Create a delivery note",
+      "acompte": "Create a deposit invoice",
+      "recurrente": "Schedule a recurring invoice",
+      "client": "Add a client",
+      "prestation": "Add a product or service",
+      "depensePro": "Record an expense",
+      "chantier": "Create a project",
+      "rapport": "View reports and exports",
+      "entreprise": "My company settings",
+      "abonnement": "Manage my subscription",
+      "equipe": "Invite someone to the team",
+      "membre": "Add a member",
+      "cotisation": "Record a membership fee",
+      "cotisationsImpayees": "See unpaid fees",
+      "reunion": "Schedule a meeting",
+      "annonce": "Send an announcement",
+      "documentAsso": "Add a document",
+      "depenseAsso": "Record an expense",
+      "don": "Record a donation",
+      "budget": "Prepare the budget",
+      "association": "Association settings"
     }
   },
   "shell": {
@@ -2180,7 +2263,8 @@
       "gardeRobe": "Wardrobe",
       "jardinage": "Gardening",
       "arbreGenealogique": "Family tree",
-      "monEspace": "My space"
+      "monEspace": "My space",
+      "aujourdhui": "Today"
     }
   }
 }

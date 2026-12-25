@@ -4,7 +4,9 @@ import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { nomAffichageClientSnapshot } from "@/lib/documents/snapshot";
 import type { ClientSnapshot } from "@/lib/documents/snapshot";
-import type { TypeDocument } from "@prisma/client";
+import type { TypeDocument, TypeCompte, RoleUtilisateur } from "@prisma/client";
+import { chercherFonctions } from "@/lib/recherche-fonctions";
+import { peutAcceder } from "@/lib/permissions-shared";
 
 const BASE_PATH: Record<TypeDocument, string> = {
   devis: "/devis",
@@ -14,6 +16,112 @@ const BASE_PATH: Record<TypeDocument, string> = {
   facture_acompte: "/factures-acompte",
   facture_avoir: "/avoirs",
 };
+
+const champ =
+  "w-full max-w-md rounded-sm border border-encre/30 bg-ivoire px-3 py-2 font-sans text-sm text-encre placeholder:text-encre/70 focus:border-encre focus:outline-none";
+
+async function ActionsTrouvees({
+  terme,
+  typeCompte,
+  role,
+}: {
+  terme?: string;
+  typeCompte: TypeCompte;
+  role: RoleUtilisateur;
+}) {
+  if (!terme) return null;
+  const t = await getTranslations("app.recherche");
+  const tFonctions = await getTranslations("app.fonctions");
+  const fonctions = chercherFonctions(terme, {
+    typeCompte,
+    libelle: (cle) => tFonctions(cle),
+    autorise: (f) =>
+      (!f.proprietaire || role === "owner") && (!f.domaine || peutAcceder(role, f.domaine)),
+  });
+  if (fonctions.length === 0) return null;
+
+  return (
+    <div className="mt-8">
+      <h2 className="font-titre text-lg text-encre">{t("actionsTitre")}</h2>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {fonctions.map((f) => (
+          <li key={f.cle}>
+            <Link
+              href={f.href}
+              className="inline-block rounded-sm border border-encre/30 px-3 py-2 font-sans text-sm text-encre hover:bg-encre/5"
+            >
+              {tFonctions(f.cle)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+async function RechercheAssociation({ terme }: { terme?: string }) {
+  const session = await requireSession();
+  const t = await getTranslations("app.recherche");
+  const filtreTexte = { contains: terme ?? "", mode: "insensitive" as const };
+
+  const [membres, reunions] = await Promise.all([
+    terme && peutAcceder(session.role, "membres")
+      ? prisma.membre.findMany({
+          where: {
+            tenantId: session.tenantId,
+            OR: [{ prenom: filtreTexte }, { nom: filtreTexte }, { email: filtreTexte }],
+          },
+          take: 20,
+        })
+      : [],
+    terme && peutAcceder(session.role, "reunions")
+      ? prisma.reunion.findMany({
+          where: { tenantId: session.tenantId, titre: filtreTexte },
+          orderBy: { date: "desc" },
+          take: 20,
+        })
+      : [],
+  ]);
+  const resultats = [
+    ...membres.map((m) => ({ href: `/membres/${m.id}`, titre: `${m.prenom} ${m.nom}`, groupe: t("groupeMembres") })),
+    ...reunions.map((r) => ({ href: `/reunions/${r.id}`, titre: r.titre, groupe: t("groupeReunions") })),
+  ];
+
+  return (
+    <div>
+      <h1 className="font-titre text-2xl text-encre">{t("titre")}</h1>
+      <form className="mt-4" method="get">
+        <input
+          type="search"
+          name="q"
+          autoFocus
+          defaultValue={terme ?? ""}
+          placeholder={t("placeholderAssociation")}
+          className={champ}
+        />
+      </form>
+
+      <ActionsTrouvees terme={terme} typeCompte="association" role={session.role} />
+
+      {!terme ? (
+        <p className="mt-6 font-sans text-sm text-encre/75">{t("inviteAssociation")}</p>
+      ) : resultats.length === 0 ? (
+        <p className="mt-6 font-sans text-sm text-encre/75">{t("aucunResultat")}</p>
+      ) : (
+        <ul className="mt-8 space-y-2">
+          {resultats.map((r) => (
+            <li key={r.href} className="font-sans text-sm">
+              <Link href={r.href} className="text-encre hover:underline">
+                {r.titre}
+              </Link>
+              <span className="text-encre/70"> - {r.groupe}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 async function RecherchePersonnelle({ terme, t }: { terme?: string; t: Awaited<ReturnType<typeof getTranslations>> }) {
   const session = await requireSession();
@@ -75,9 +183,11 @@ async function RecherchePersonnelle({ terme, t }: { terme?: string; t: Awaited<R
           autoFocus
           defaultValue={terme ?? ""}
           placeholder={t("placeholderPersonnel")}
-          className="w-full max-w-md rounded-sm border border-encre/30 bg-ivoire px-3 py-2 font-sans text-sm text-encre placeholder:text-encre/70 focus:border-encre focus:outline-none"
+          className={champ}
         />
       </form>
+
+      <ActionsTrouvees terme={terme} typeCompte="particulier" role={session.role} />
 
       {!terme ? (
         <p className="mt-6 font-sans text-sm text-encre/75">{t("invitePersonnel")}</p>
@@ -117,6 +227,9 @@ export default async function RecherchePage({
   });
   if (tenant.typeCompte === "particulier") {
     return <RecherchePersonnelle terme={terme} t={t} />;
+  }
+  if (tenant.typeCompte === "association") {
+    return <RechercheAssociation terme={terme} />;
   }
 
   const [clients, documents] = terme
@@ -161,9 +274,11 @@ export default async function RecherchePage({
           autoFocus
           defaultValue={q ?? ""}
           placeholder={t("placeholder")}
-          className="w-full max-w-md rounded-sm border border-encre/30 bg-ivoire px-3 py-2 font-sans text-sm text-encre placeholder:text-encre/70 focus:border-encre focus:outline-none"
+          className={champ}
         />
       </form>
+
+      <ActionsTrouvees terme={terme} typeCompte="entreprise" role={session.role} />
 
       {!terme ? (
         <p className="mt-6 font-sans text-sm text-encre/75">{t("invite")}</p>

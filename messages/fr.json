@@ -2012,10 +2012,10 @@
     },
     "recherche": {
       "titre": "Recherche",
-      "placeholder": "Nom de client, numéro de devis/facture…",
-      "invite": "Tapez un nom de client ou un numéro de document pour lancer la recherche.",
-      "placeholderPersonnel": "Tâche, note, contact, événement…",
-      "invitePersonnel": "Tapez un mot-clé pour chercher dans vos tâches, notes, contacts et autres éléments personnels.",
+      "placeholder": "Ex. : relancer un client, un nom, un numéro…",
+      "invite": "Décrivez ce que vous voulez faire, ou tapez un nom ou un numéro de document.",
+      "placeholderPersonnel": "Ex. : préparer un voyage, une note…",
+      "invitePersonnel": "Décrivez ce que vous voulez faire, ou cherchez dans vos éléments personnels.",
       "clientsTitre": "Clients ({count})",
       "aucunClient": "Aucun client trouvé.",
       "documentsTitre": "Documents ({count})",
@@ -2027,7 +2027,12 @@
       "groupeObjectifs": "Objectif",
       "groupeDocuments": "Document",
       "groupeContacts": "Contact",
-      "groupeCulture": "Culture"
+      "groupeCulture": "Culture",
+      "actionsTitre": "Ce que vous pouvez faire",
+      "placeholderAssociation": "Ex. : programmer une assemblée, un membre…",
+      "inviteAssociation": "Décrivez ce que vous voulez faire, ou cherchez un membre ou une réunion.",
+      "groupeMembres": "Membre",
+      "groupeReunions": "Réunion"
     },
     "facturesRecurrentes": {
       "titre": "Factures récurrentes",
@@ -2107,6 +2112,84 @@
       "enregistrer": "Enregistrer",
       "colonneVide": "Aucun chantier ici.",
       "enRetard": "En retard"
+    },
+    "aujourdhui": {
+      "titre": "Aujourd'hui",
+      "intro": "Vos retards et les 7 prochains jours.",
+      "introPlusieurs": "Vos retards et les 7 prochains jours, dans vos {count} espaces. Vous seul voyez cette vue d'ensemble.",
+      "rien": "Rien à signaler pour les 7 prochains jours.",
+      "proteges": "Non affiché, protégé par la double authentification : {noms}. Ouvrez cet espace pour le voir.",
+      "cotisationsImpayees": "{count, plural, one {# cotisation impayée} other {# cotisations impayées}}",
+      "groupes": {
+        "retard": "En retard",
+        "jour": "Aujourd'hui",
+        "semaine": "À venir",
+        "aTraiter": "À traiter"
+      },
+      "types": {
+        "tache": "Tâche",
+        "evenement": "Événement",
+        "rendezVous": "Rendez-vous santé",
+        "anniversaire": "Anniversaire",
+        "assurance": "Assurance du véhicule",
+        "controleTechnique": "Contrôle technique",
+        "facture": "Facture à encaisser",
+        "chantier": "Chantier",
+        "reunion": "Réunion",
+        "cotisations": "Cotisations"
+      }
+    },
+    "fonctions": {
+      "aujourdhui": "Voir ce qui m'attend aujourd'hui",
+      "tache": "Ajouter une tâche",
+      "evenement": "Ajouter un événement au calendrier",
+      "note": "Écrire une note",
+      "objectif": "Définir un objectif",
+      "depensePerso": "Ajouter une dépense",
+      "budgetPerso": "Suivre mon budget",
+      "documentPerso": "Ranger un document",
+      "vehicule": "Suivre mes véhicules",
+      "logement": "Gérer mon logement",
+      "voyage": "Préparer un voyage",
+      "achat": "Suivre mes achats et garanties",
+      "carriere": "Suivre ma carrière",
+      "sport": "Préparer un programme de sport",
+      "culture": "Suivre mes lectures et films",
+      "sante": "Noter un rendez-vous médical",
+      "contact": "Ajouter un contact",
+      "automatisation": "Créer une automatisation",
+      "patrimoine": "Suivre mon patrimoine",
+      "succession": "Préparer ma succession",
+      "gardeRobe": "Gérer ma garde-robe",
+      "jardinage": "Suivre mes plantes",
+      "arbre": "Construire mon arbre généalogique",
+      "monEspace": "Réglages et sécurité de mon compte",
+      "devis": "Créer un devis",
+      "facture": "Créer une facture",
+      "impayes": "Relancer les factures impayées",
+      "avoir": "Voir les avoirs",
+      "bonCommande": "Créer un bon de commande",
+      "bonLivraison": "Créer un bon de livraison",
+      "acompte": "Créer une facture d'acompte",
+      "recurrente": "Programmer une facture récurrente",
+      "client": "Ajouter un client",
+      "prestation": "Ajouter un produit ou une prestation",
+      "depensePro": "Enregistrer une dépense",
+      "chantier": "Créer un chantier",
+      "rapport": "Consulter le rapport et les exports",
+      "entreprise": "Réglages de mon entreprise",
+      "abonnement": "Gérer mon abonnement",
+      "equipe": "Inviter quelqu'un dans l'équipe",
+      "membre": "Ajouter un membre",
+      "cotisation": "Enregistrer une cotisation",
+      "cotisationsImpayees": "Voir les cotisations impayées",
+      "reunion": "Programmer une réunion",
+      "annonce": "Envoyer une annonce aux membres",
+      "documentAsso": "Ajouter un document",
+      "depenseAsso": "Enregistrer une dépense",
+      "don": "Enregistrer un don",
+      "budget": "Préparer le budget",
+      "association": "Réglages de l'association"
     }
   },
   "shell": {
@@ -2180,7 +2263,8 @@
       "gardeRobe": "Garde-robe",
       "jardinage": "Jardinage",
       "arbreGenealogique": "Arbre généalogique",
-      "monEspace": "Mon espace"
+      "monEspace": "Mon espace",
+      "aujourdhui": "Aujourd'hui"
     }
   }
 }

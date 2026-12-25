@@ -4,37 +4,32 @@ import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/auth";
-import { createSession } from "@/lib/session";
+import { createSession, createPending2faSession } from "@/lib/session";
+import { espacesDeLIdentite } from "@/lib/identite";
 import { creationEspaceSchema } from "@/lib/validation/espaces";
 import { enregistrerAudit } from "@/lib/audit";
 import type { ActionState } from "@/lib/actions/types";
 
 /**
- * Bascule vers un autre espace de la même identité (même email), sans
- * redemander le mot de passe : la personne est déjà authentifiée dans cette
- * session, changer d'espace n'est pas une nouvelle connexion. On revérifie
- * malgré tout que l'espace cible appartient bien à la même identité et est
- * actif - jamais un identifiant arbitraire fourni par le client.
+ * Bascule vers un autre espace de la même identité (cf. lib/identite.ts),
+ * sans redemander le mot de passe. Un espace protégé par une double
+ * authentification non encore passée redemande le code.
  */
-export async function changerEspace(userId: string): Promise<void> {
+async function basculerVers(userId: string, destination: string): Promise<never> {
   const session = await requireSession();
   if (userId === session.userId) {
+    redirect(destination);
+  }
+
+  const espaces = await espacesDeLIdentite(session.userId);
+  const cible = espaces.find((e) => e.id === userId);
+  if (!cible) {
     redirect("/tableau-de-bord");
   }
 
-  const [actuel, cible] = await Promise.all([
-    prisma.user.findUniqueOrThrow({
-      where: { id: session.userId },
-      select: { email: true },
-    }),
-    prisma.user.findUnique({
-      where: { id: userId },
-      include: { tenant: { select: { actif: true } } },
-    }),
-  ]);
-
-  if (!cible || !cible.actif || !cible.tenant.actif || cible.email !== actuel.email) {
-    redirect("/tableau-de-bord");
+  if (cible.exigeCode) {
+    await createPending2faSession(cible.id);
+    redirect("/connexion/verification");
   }
 
   await prisma.user.update({
@@ -43,7 +38,18 @@ export async function changerEspace(userId: string): Promise<void> {
   });
 
   await createSession({ userId: cible.id, tenantId: cible.tenantId, role: cible.role });
-  redirect("/tableau-de-bord");
+  redirect(destination);
+}
+
+export async function changerEspace(userId: string): Promise<void> {
+  await basculerVers(userId, "/tableau-de-bord");
+}
+
+/** Comme changerEspace, mais arrive directement sur une page de l'app. */
+export async function ouvrirDansEspace(userId: string, destination: string): Promise<void> {
+  // Chemin interne uniquement : jamais d'URL absolue ni "//hote".
+  const sur = /^\/[a-z-]+(\/[A-Za-z0-9-]+)*(\?[A-Za-z0-9=&-]*)?$/.test(destination);
+  await basculerVers(userId, sur ? destination : "/tableau-de-bord");
 }
 
 /**

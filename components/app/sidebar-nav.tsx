@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   LayoutDashboard,
+  Sun,
   Search,
   FileText,
   ShoppingCart,
@@ -70,6 +71,7 @@ const DOCUMENT_LINKS = [
 ] as const;
 
 const AVANT_DOCUMENTS = [
+  { href: "/aujourdhui", cle: "aujourdhui", Icon: Sun },
   { href: "/tableau-de-bord", cle: "tableauDeBord", Icon: LayoutDashboard },
   { href: "/chantiers", cle: "chantiers", Icon: HardHat },
 ] as const;
@@ -93,6 +95,7 @@ const LIENS_ASSOCIATION: readonly {
   Icon: typeof LayoutDashboard;
   domaine?: DomaineAcces;
 }[] = [
+  { href: "/aujourdhui", cle: "aujourdhui", Icon: Sun },
   { href: "/tableau-de-bord", cle: "tableauDeBord", Icon: LayoutDashboard },
   { href: "/membres", cle: "membres", Icon: Users, domaine: "membres" },
   { href: "/cotisations", cle: "cotisations", Icon: HandCoins, domaine: "cotisations" },
@@ -113,6 +116,7 @@ const LIENS_ASSOCIATION: readonly {
 // s'ajouter ici au fur et à mesure - toujours gratuit, jamais de lien vers
 // /abonnement (cf. lib/plans.ts : limitesEffectives).
 const LIENS_PARTICULIER = [
+  { href: "/aujourdhui", cle: "aujourdhui", Icon: Sun },
   { href: "/tableau-de-bord", cle: "tableauDeBord", Icon: LayoutDashboard },
   { href: "/calendrier", cle: "calendrier", Icon: CalendarRange },
   { href: "/taches", cle: "taches", Icon: ListChecks },

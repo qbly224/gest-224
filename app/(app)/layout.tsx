@@ -2,6 +2,7 @@ import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app/app-shell";
 import { obtenirNotifications } from "@/lib/notifications";
+import { espacesDeLIdentite } from "@/lib/identite";
 
 export default async function AppLayout({
   children,
@@ -16,24 +17,12 @@ export default async function AppLayout({
     }),
     prisma.user.findUniqueOrThrow({
       where: { id: session.userId },
-      select: { estAdminPlateforme: true, email: true },
+      select: { estAdminPlateforme: true },
     }),
   ]);
 
-  // Autres espaces accessibles avec la même identité (cf. lib/actions/auth.ts,
-  // signIn/signUp - un même email peut être rattaché à plusieurs tenants) :
-  // sert au changeur d'espace de la barre latérale, pour basculer sans se
-  // reconnecter et pour savoir quels types de compte proposer en création
-  // rapide.
-  const autresEspaces = await prisma.user.findMany({
-    where: { email: utilisateur.email, actif: true, tenant: { actif: true } },
-    select: {
-      id: true,
-      tenantId: true,
-      tenant: { select: { raisonSociale: true, typeCompte: true } },
-    },
-    orderBy: { createdAt: "asc" },
-  });
+  // Sert au changeur d'espace de la barre latérale (cf. lib/identite.ts).
+  const autresEspaces = await espacesDeLIdentite(session.userId);
 
   const notifications = await obtenirNotifications(session, tenant.typeCompte);
 
