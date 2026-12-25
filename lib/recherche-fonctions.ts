@@ -91,7 +91,7 @@ const MOTS_VIDES = new Set(
 
 // Verbes passe-partout : ils départagent, sans jamais suffire à eux seuls.
 const MOTS_GENERIQUES = new Set(
-  "creer ajouter nouveau nouvelle voir gerer suivre mettre enregistrer saisir create add new see manage".split(" ")
+  "creer ajouter nouveau nouvelle voir gerer suivre mettre enregistrer saisir preparer prepare create add new see manage".split(" ")
 );
 
 export function normaliser(texte: string): string[] {

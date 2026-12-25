@@ -2020,7 +2020,7 @@
       "aucunClient": "No client found.",
       "documentsTitre": "Documents ({count})",
       "aucunDocument": "No document found.",
-      "aucunResultat": "No results.",
+      "aucunResultat": "No saved item matches.",
       "groupeTaches": "Task",
       "groupeNotes": "Note",
       "groupeCalendrier": "Event",

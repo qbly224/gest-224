@@ -2020,7 +2020,7 @@
       "aucunClient": "Aucun client trouvé.",
       "documentsTitre": "Documents ({count})",
       "aucunDocument": "Aucun document trouvé.",
-      "aucunResultat": "Aucun résultat.",
+      "aucunResultat": "Aucun élément enregistré ne correspond.",
       "groupeTaches": "Tâche",
       "groupeNotes": "Note",
       "groupeCalendrier": "Événement",
