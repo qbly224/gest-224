@@ -31,6 +31,7 @@ import {
   CalendarDays,
   Gift,
   PiggyBank,
+  Plug,
   UserCog,
   Megaphone,
   Archive,
@@ -137,6 +138,7 @@ const LIENS_ASSOCIATION: readonly LienNav[] = [
   { href: "/entreprise", cle: "association", Icon: Building2, domaine: "entreprise" },
   { href: "/abonnement", cle: "abonnement", Icon: Star, domaine: "abonnement" },
   { href: "/equipe", cle: "equipe", Icon: UserCog, domaine: "equipe" },
+  { href: "/integrations", cle: "integrations", Icon: Plug },
 ];
 
 // Espace de gestion de vie personnelle : premier lot (tâches), les autres
@@ -201,7 +203,7 @@ export function SidebarNav({
     ? LIENS_COMPTABLE
     : estAssociation
     ? LIENS_ASSOCIATION.filter((l) =>
-        l.cle === "equipe" || l.cle === "automatisations"
+        l.cle === "equipe" || l.cle === "automatisations" || l.cle === "integrations"
           ? role === "owner"
           : !l.domaine || peutAcceder(role, l.domaine)
       )
@@ -212,7 +214,12 @@ export function SidebarNav({
   const tousApres: readonly LienNav[] = estEntreprise
     ? [
         ...APRES_DOCUMENTS.filter((l) => l.cle !== "automatisations" || role === "owner"),
-        ...(role === "owner" ? [{ href: "/equipe", cle: "equipe", Icon: UserCog }] : []),
+        ...(role === "owner"
+          ? [
+              { href: "/equipe", cle: "equipe", Icon: UserCog },
+              { href: "/integrations", cle: "integrations", Icon: Plug },
+            ]
+          : []),
       ]
     : [];
 

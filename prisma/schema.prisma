@@ -287,6 +287,8 @@ model Tenant {
   personnesArbre               PersonneArbre[]
   unionsConjugales             UnionConjugale[]
   demandesAssistance           DemandeAssistance[]
+  clesApi                      CleApi[]
+  pointsWebhook                PointWebhook[]
 
   @@map("tenants")
 }
@@ -1905,4 +1907,76 @@ model MessageAssistance {
 
   @@index([demandeId])
   @@map("messages_assistance")
+}
+
+// --- API publique et webhooks (cf. lib/api, lib/webhooks) ---
+
+model CleApi {
+  id String @id @default(uuid())
+
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  nom String
+
+  // Seule l'empreinte SHA-256 est gardée : la clé complète n'est affichée
+  // qu'une fois, à sa création. Le début sert à la reconnaître dans la liste.
+  prefixe  String
+  cleHash  String  @unique @map("cle_hash")
+  ecriture Boolean @default(false)
+
+  derniereUtilisation DateTime? @map("derniere_utilisation")
+  createdAt           DateTime  @default(now()) @map("created_at")
+
+  @@index([tenantId])
+  @@map("cles_api")
+}
+
+model PointWebhook {
+  id String @id @default(uuid())
+
+  tenantId String @map("tenant_id")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  url           String
+  evenements    String[]
+  // Chiffré (cf. lib/crypto-sensible.ts) : il faut le relire pour signer.
+  secretChiffre String   @map("secret_chiffre")
+  actif         Boolean  @default(true)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  livraisons LivraisonWebhook[]
+
+  @@index([tenantId])
+  @@map("webhooks")
+}
+
+model LivraisonWebhook {
+  id String @id @default(uuid())
+
+  webhookId String       @map("webhook_id")
+  webhook   PointWebhook @relation(fields: [webhookId], references: [id], onDelete: Cascade)
+
+  evenement String
+  corps     String
+
+  statut             StatutLivraisonWebhook @default(en_attente)
+  tentatives         Int                    @default(0)
+  prochaineTentative DateTime               @default(now()) @map("prochaine_tentative")
+  codeReponse        Int?                   @map("code_reponse")
+  erreur             String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([statut, prochaineTentative])
+  @@index([webhookId, createdAt])
+  @@index([createdAt])
+  @@map("livraisons_webhooks")
+}
+
+enum StatutLivraisonWebhook {
+  en_attente
+  livree
+  echec
 }

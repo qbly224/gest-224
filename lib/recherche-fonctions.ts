@@ -67,6 +67,7 @@ const ENTREPRISE: Fonction[] = [
   { cle: "equipe", href: "/equipe", motsCles: "équipe collaborateur salarié inviter utilisateur accès team invite", proprietaire: true },
   { cle: "automatisation", href: "/automatisations/nouveau", motsCles: "automatiser règle automatique répéter rappel automation rule", proprietaire: true },
   { cle: "comptable", href: "/equipe", motsCles: "inviter expert-comptable comptable accès lecture seule accountant", proprietaire: true },
+  { cle: "integration", href: "/integrations", motsCles: "api clé webhook intégration connecter relier logiciel zapier développeur synchroniser integration connect developer", proprietaire: true },
   { cle: "aide", href: "/aide", motsCles: "aide comprendre mode d'emploi tutoriel documentation help guide" },
   { cle: "assistance", href: "/assistance", motsCles: "assistance contacter support problème bug écrire question équipe unigest contact" },
 ];
@@ -90,6 +91,7 @@ const ASSOCIATION: Fonction[] = [
   { cle: "equipe", href: "/equipe", motsCles: "équipe trésorier secrétaire inviter rôle accès team invite", proprietaire: true },
   { cle: "automatisation", href: "/automatisations/nouveau", motsCles: "automatiser règle automatique répéter rappel automation rule", proprietaire: true },
   { cle: "comptable", href: "/equipe", motsCles: "inviter expert-comptable comptable accès lecture seule accountant", proprietaire: true },
+  { cle: "integration", href: "/integrations", motsCles: "api clé webhook intégration connecter relier logiciel zapier développeur synchroniser integration connect developer", proprietaire: true },
   { cle: "aide", href: "/aide", motsCles: "aide comprendre mode d'emploi tutoriel documentation help guide" },
   { cle: "assistance", href: "/assistance", motsCles: "assistance contacter support problème bug écrire question équipe unigest contact" },
 ];

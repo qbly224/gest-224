@@ -22,6 +22,7 @@ export default function robots(): MetadataRoute.Robots {
         "/entreprise",
         "/abonnement",
         "/admin",
+        "/integrations",
         "/recherche",
         "/api",
       ],

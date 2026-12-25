@@ -29,7 +29,8 @@
       "newsletterTitre": "Restez informé",
       "newsletterPlaceholder": "Votre adresse email",
       "newsletterBouton": "S'inscrire",
-      "newsletterMerci": "Merci, votre inscription est enregistrée."
+      "newsletterMerci": "Merci, votre inscription est enregistrée.",
+      "developpeurs": "API et développeurs"
     },
     "accueil": {
       "titre": "Toute votre vie,",
@@ -384,6 +385,67 @@
       "ctaTitre": "Prêt à simplifier votre gestion ?",
       "ctaDescription": "Créez votre compte gratuitement, aucune carte bancaire requise.",
       "ctaBouton": "Créer mon compte gratuitement"
+    },
+    "developpeurs": {
+      "titre": "API et webhooks UniGest",
+      "sommaire": "Sommaire",
+      "openapi": "Fichier OpenAPI",
+      "intro": "L'API UniGest permet à un autre logiciel de lire les données de votre espace et d'y ajouter des fiches. Les webhooks le préviennent quand il se passe quelque chose. Les deux fonctionnent pour les espaces Entreprise et Association, avec les limites de votre formule. Un espace Personnel n'est jamais accessible par l'API.",
+      "demarrerTitre": "Démarrer",
+      "demarrer1": "Le propriétaire de l'espace crée une clé depuis la page <a>Intégrations</a>.",
+      "demarrer2": "La clé s'affiche une seule fois : gardez-la en lieu sûr.",
+      "demarrer3": "Envoyez-la dans l'en-tête <c>Authorization</c> de chaque requête. Cette première requête vérifie la clé et indique l'espace auquel elle donne accès.",
+      "demarrerCreer": "Créer un client, avec une clé qui autorise l'ajout :",
+      "secret": "N'appelez l'API que depuis un serveur. Dans une page web ou une application installée, n'importe qui pourrait lire la clé.",
+      "formats": "Tout est en JSON. Les montants sont des nombres en euros, les jours au format AAAA-MM-JJ, les dates avec heure en UTC. Une valeur vide vaut null. L'API ajoute et lit : elle ne modifie ni ne supprime rien.",
+      "pagesTitre": "Listes et pages",
+      "pagesTexte": "Une liste va du plus récent au plus ancien, {defaut} éléments à la fois. <c>limite</c> change ce nombre, jusqu'à {max}. Si <c>suivant</c> n'est pas null, passez sa valeur dans <c>apres</c> pour obtenir la suite.",
+      "erreursTitre": "Erreurs",
+      "erreursTexte": "Une erreur renvoie un code, un message en français et, si besoin, les champs en cause. Chaque clé a droit à {limite} requêtes par minute.",
+      "codes": {
+        "400": "JSON ou paramètre invalide.",
+        "401": "Clé absente, inconnue ou révoquée.",
+        "403": "Droit insuffisant, limite de la formule atteinte, abonnement non réglé, ou ressource qui n'existe pas pour ce type d'espace.",
+        "404": "Élément ou ressource introuvable.",
+        "405": "Ressource en lecture seule.",
+        "413": "Requête trop volumineuse.",
+        "422": "Champs invalides : rien n'a été enregistré.",
+        "429": "Trop de requêtes : attendez une minute.",
+        "500": "Erreur de notre côté."
+      },
+      "ressourcesTitre": "Ressources",
+      "ressourcesTexte": "Les champs « lecture seule » sont remplis par UniGest et refusés à la création, comme tout champ inconnu.",
+      "disponible": "Disponible pour : {univers}",
+      "univers": {
+        "entreprise": "Entreprise",
+        "association": "Association",
+        "particulier": "Personnel"
+      },
+      "filtres": "Filtres",
+      "champs": "Champs",
+      "champsLigne": "Champs d'une ligne",
+      "exempleReponse": "Exemple de réponse",
+      "exempleCreation": "Exemple de création",
+      "requis": "requis à la création",
+      "facultatif": "facultatif",
+      "lectureSeule": "lecture seule",
+      "types": {
+        "texte": "texte",
+        "nombre": "nombre",
+        "booleen": "vrai ou faux",
+        "jour": "jour",
+        "instant": "date et heure",
+        "identifiant": "identifiant",
+        "lignes": "liste"
+      },
+      "webhooksTitre": "Webhooks",
+      "webhooksTexte": "Ajoutez une adresse https depuis la page Intégrations et choisissez les événements. UniGest y envoie une requête POST, en général dans la minute.",
+      "webhooksCorps": "Le champ <c>donnees</c> contient la fiche telle que l'API la renvoie, au moment de l'événement.",
+      "webhooksEssais": "Répondez avec un code 2xx en moins de 10 secondes. Sinon, UniGest réessaie jusqu'à {essais} fois : après 1 minute, 5 minutes, 30 minutes, 2 heures, 6 heures, puis 24 heures. Si rien n'est passé d'ici là, le webhook est suspendu et le propriétaire reçoit un email. Les redirections ne sont pas suivies.",
+      "webhooksOrdre": "Une même livraison peut arriver deux fois, et l'ordre n'est pas garanti. Ignorez les doublons grâce à l'en-tête <c>UniGest-Livraison</c>.",
+      "webhooksLimites": "L'import d'un fichier CSV ne déclenche pas d'événement. Une cotisation enregistrée déjà payée envoie seulement cotisation.creee.",
+      "signatureTitre": "Vérifier la signature",
+      "signatureTexte": "L'en-tête <c>UniGest-Signature</c> prouve que le message vient d'UniGest. Vérifiez-le avec le secret du webhook, sur le corps brut, avant de lire le JSON. Exemple pour Node.js :"
     }
   },
   "cookies": {
@@ -1909,7 +1971,8 @@
         "document": {
           "envoye": "Document envoyé",
           "converti": "Document converti",
-          "paye": "Document marqué payé"
+          "paye": "Document marqué payé",
+          "cree": "Document créé en brouillon"
         },
         "devis": {
           "accepte": "Devis accepté",
@@ -1985,6 +2048,23 @@
         },
         "comptabilite": {
           "exporte": "Comptabilité exportée"
+        },
+        "api": {
+          "cle_creee": "Clé d'API créée",
+          "cle_revoquee": "Clé d'API révoquée"
+        },
+        "webhook": {
+          "cree": "Webhook ajouté",
+          "supprime": "Webhook supprimé"
+        },
+        "client": {
+          "cree": "Client créé"
+        },
+        "membre": {
+          "cree": "Membre ajouté"
+        },
+        "article": {
+          "cree": "Article créé"
         }
       },
       "totpTitre": "Double authentification (2FA)",
@@ -2263,7 +2343,8 @@
       "fichier": "Ranger un fichier",
       "aide": "Consulter l'aide",
       "assistance": "Contacter l'assistance",
-      "comptable": "Donner un accès à mon comptable"
+      "comptable": "Donner un accès à mon comptable",
+      "integration": "Relier UniGest à un autre logiciel"
     },
     "profils": {
       "titre": "Personnaliser mon espace",
@@ -2542,6 +2623,64 @@
         "documents": "Documents",
         "compte": "Compte et sécurité"
       }
+    },
+    "integrations": {
+      "titre": "Intégrations",
+      "description": "Reliez UniGest à vos autres outils : par une clé d'API, ou en les prévenant automatiquement.",
+      "lienDocumentation": "Documentation pour développeurs",
+      "clesTitre": "Clés d'API",
+      "clesDescription": "Une clé permet à un autre logiciel de lire les données de cet espace et, si vous l'autorisez, d'en ajouter. Il ne pourra ni modifier ni supprimer ce qui existe.",
+      "nom": "Nom de la clé",
+      "nomExemple": "Ex. Site internet",
+      "nomRequis": "Donnez un nom à la clé, pour la reconnaître plus tard.",
+      "droits": "Droits",
+      "lecture": "Lecture seule",
+      "ecriture": "Lecture et ajout",
+      "creerCle": "Créer la clé",
+      "cleCreee": "Votre nouvelle clé",
+      "cleUneFois": "Copiez cette clé maintenant : elle ne sera plus jamais affichée. Ne la partagez qu'avec le logiciel concerné.",
+      "afficher": "Afficher",
+      "masquer": "Masquer",
+      "copier": "Copier",
+      "copie": "Copié",
+      "derniereUtilisation": "Dernière utilisation le {date}",
+      "jamaisUtilisee": "Jamais utilisée",
+      "revoquer": "Révoquer",
+      "revoquerConfirmation": "Révoquer la clé « {nom} » ? Le logiciel qui l'utilise perdra l'accès tout de suite.",
+      "cleRevoquee": "Clé révoquée.",
+      "clesNote": "{max} clés au plus. Les limites de votre formule s'appliquent aussi aux ajouts faits par l'API.",
+      "clesMax": "Vous avez déjà {max} clés. Révoquez-en une pour en créer une autre.",
+      "webhooksTitre": "Webhooks",
+      "webhooksDescription": "UniGest envoie un message à l'adresse de votre choix dès qu'un événement se produit, en général dans la minute. Ce message contient les données de la fiche concernée.",
+      "url": "Adresse à prévenir",
+      "urlAide": "Une adresse https publique, fournie par l'outil qui reçoit le message.",
+      "urlInvalide": "Indiquez une adresse https publique, sans numéro de port.",
+      "evenements": "Événements",
+      "evenementRequis": "Choisissez au moins un événement.",
+      "evenementTest": "Test",
+      "creerWebhook": "Ajouter le webhook",
+      "webhookCree": "Webhook ajouté.",
+      "webhookSupprime": "Webhook supprimé.",
+      "webhooksMax": "{max} webhooks au plus par espace.",
+      "actif": "Actif",
+      "suspendu": "Suspendu",
+      "secret": "Secret de signature",
+      "tester": "Envoyer un test",
+      "suspendre": "Suspendre",
+      "reactiver": "Réactiver",
+      "supprimer": "Supprimer",
+      "supprimerConfirmation": "Supprimer ce webhook et son historique d'envois ?",
+      "testRecu": "Test reçu par votre adresse.",
+      "testEchec": "Le test n'a pas abouti : la raison est dans les derniers envois.",
+      "testLimite": "Trop de tests à la suite. Réessayez dans une minute.",
+      "livraisonsTitre": "Derniers envois",
+      "livraisonsDescription": "Les 20 plus récents. L'historique est effacé après {jours} jours.",
+      "statuts": {
+        "livree": "Reçu",
+        "en_attente": "{tentatives, plural, =0 {En attente} one {En attente, 1 essai} other {En attente, # essais}}",
+        "echec": "{tentatives, plural, one {Échec après 1 essai} other {Échec après # essais}}"
+      },
+      "code": "Réponse {code}"
     }
   },
   "shell": {
@@ -2621,7 +2760,8 @@
       "fichiers": "Fichiers",
       "comptable": "Espace comptable",
       "aide": "Aide et assistance",
-      "securite": "Sécurité"
+      "securite": "Sécurité",
+      "integrations": "Intégrations"
     },
     "plusDeModules": "Plus de modules",
     "aideEcran": "Aide sur cet écran"

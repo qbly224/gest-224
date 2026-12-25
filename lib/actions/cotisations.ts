@@ -5,11 +5,11 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/auth";
 import { cotisationSchema } from "@/lib/validation/cotisation";
-import { paiementBloque, MESSAGE_PAIEMENT_BLOQUE } from "@/lib/paiement-guard";
 import { withToast } from "@/lib/toast";
 import { enregistrerAudit } from "@/lib/audit";
 import { peutAcceder, MESSAGE_ACCES_REFUSE } from "@/lib/permissions";
 import type { ActionState } from "@/lib/actions/types";
+import { creerCotisation } from "@/lib/metier/creer";
 
 function parseCotisationForm(formData: FormData) {
   return cotisationSchema.safeParse({
@@ -33,44 +33,11 @@ export async function createCotisation(
   if (!parsed.success) {
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
-  const data = parsed.data;
-
-  const tenant = await prisma.tenant.findUniqueOrThrow({
-    where: { id: session.tenantId },
-    select: { plan: true, paiementValide: true },
-  });
-  if (paiementBloque(tenant)) {
-    return { error: MESSAGE_PAIEMENT_BLOQUE };
-  }
-
-  const membre = await prisma.membre.findFirst({
-    where: { id: data.membreId, tenantId: session.tenantId },
-  });
-  if (!membre) {
-    return { fieldErrors: { membreId: ["Membre introuvable."] } };
-  }
-
-  const cotisation = await prisma.cotisation.create({
-    data: {
-      tenantId: session.tenantId,
-      membreId: data.membreId,
-      periode: data.periode,
-      montant: data.montant,
-      datePaiement: data.datePaiement ? new Date(data.datePaiement) : null,
-      moyenPaiement: data.moyenPaiement || null,
-    },
-  });
-  await enregistrerAudit({
-    tenantId: session.tenantId,
-    userId: session.userId,
-    action: "cotisation.creee",
-    entite: "cotisation",
-    entiteId: cotisation.id,
-    details: { membre: `${membre.prenom} ${membre.nom}`, periode: data.periode, montant: data.montant },
-  });
+  const resultat = await creerCotisation(session, parsed.data);
+  if ("echec" in resultat) return resultat.echec;
 
   revalidatePath("/cotisations");
-  revalidatePath(`/membres/${data.membreId}`);
+  revalidatePath(`/membres/${parsed.data.membreId}`);
   redirect(withToast("/cotisations", "Cotisation enregistrée."));
 }
 

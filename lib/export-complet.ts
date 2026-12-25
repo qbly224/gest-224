@@ -10,6 +10,7 @@ export const MODELES_EXCLUS = new Set([
   "PageView",
   "AbonneNewsletter",
   "JobEmail",
+  "LivraisonWebhook",
   // Échanges personnels entre un membre et l'équipe UniGest : le propriétaire
   // de l'espace n'a pas à lire ceux des autres.
   "DemandeAssistance",
@@ -23,6 +24,8 @@ export const CHAMPS_EXCLUS: Record<string, string[]> = {
   DocumentPersonnel: ["texte"],
   DocumentAssociatif: ["texte"],
   PartageDocument: ["jetonHash"],
+  CleApi: ["cleHash"],
+  PointWebhook: ["secretChiffre"],
 };
 
 export function planExport(tenantId: string): { modele: string; where: object }[] {

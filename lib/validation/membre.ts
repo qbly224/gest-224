@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { dateRequise } from "@/lib/validation/date";
 
 export const roleMembreSchema = z.enum([
   "president",
@@ -23,7 +24,7 @@ export const membreSchema = z.object({
   ville: z.string().trim().max(100).optional().or(z.literal("")),
   pays: z.string().trim().max(100).optional().or(z.literal("")),
 
-  dateAdhesion: z.string().trim().min(1, "La date d'adhésion est requise."),
+  dateAdhesion: dateRequise("La date d'adhésion est requise."),
   role: roleMembreSchema,
   statut: statutMembreSchema,
   notes: z.string().trim().max(2000).optional().or(z.literal("")),

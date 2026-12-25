@@ -16,6 +16,7 @@ export async function PublicFooter() {
         { href: "/a-propos#association", label: t("gestionAssociation") },
         { href: "/inscription", label: t("creerCompte") },
         { href: "/connexion", label: tHeader("connexion") },
+        { href: "/developpeurs", label: t("developpeurs") },
       ],
     },
     {

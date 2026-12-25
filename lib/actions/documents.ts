@@ -8,7 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/auth";
 import type { SessionPayload } from "@/lib/session";
 import { documentBaseSchema, documentAvoirSchema } from "@/lib/validation/document";
-import { calculerMontantLigneHt, calculerTotaux } from "@/lib/documents/calc";
+import { calculerTotaux } from "@/lib/documents/calc";
 import { getNextNumero } from "@/lib/documents/numbering";
 import { buildEmetteurSnapshot, buildClientSnapshot } from "@/lib/documents/snapshot";
 import { compterDocumentsMoisCourant } from "@/lib/documents/usage";
@@ -17,6 +17,7 @@ import { paiementBloque, MESSAGE_PAIEMENT_BLOQUE } from "@/lib/paiement-guard";
 import { withToast } from "@/lib/toast";
 import { TITRES_DOCUMENT } from "@/lib/documents/statut-labels";
 import type { ActionState } from "@/lib/actions/types";
+import { creerBrouillon, preparerLignes, type TypeDocumentSaisi } from "@/lib/metier/creer";
 import { enregistrerAudit } from "@/lib/audit";
 import { getTranslations, getLocale } from "next-intl/server";
 import { renderDocumentHtml } from "@/lib/pdf/template";
@@ -26,10 +27,6 @@ import { envoyerEmail } from "@/lib/email";
 import { formatEuros } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import type { ClientSnapshot, EmetteurSnapshot } from "@/lib/documents/snapshot";
-
-// Types créés/modifiés via le formulaire générique (lignes à quantité
-// positive). L'avoir a son propre schéma/actions (quantités négatives).
-type TypeDocumentSaisi = "devis" | "bon_commande" | "bon_livraison" | "facture" | "facture_acompte";
 
 const BASE_PATH: Record<TypeDocument, string> = {
   devis: "/devis",
@@ -82,80 +79,12 @@ async function createDocument(
   if (!parsed.success) {
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
-  const data = parsed.data;
-
-  const [tenant, client] = await Promise.all([
-    prisma.tenant.findUniqueOrThrow({ where: { id: session.tenantId } }),
-    prisma.client.findFirst({ where: { id: data.clientId, tenantId: session.tenantId } }),
-  ]);
-  if (!client) {
-    return { fieldErrors: { clientId: ["Client introuvable."] } };
-  }
-  if (paiementBloque(tenant)) {
-    return { error: MESSAGE_PAIEMENT_BLOQUE };
-  }
-
-  const limiteDocuments = PLANS[tenant.plan].limiteDocumentsParMois;
-  if (limiteDocuments !== null) {
-    const nbCeMois = await compterDocumentsMoisCourant(session.tenantId);
-    if (nbCeMois >= limiteDocuments) {
-      return {
-        error: `Limite de ${limiteDocuments} documents par mois atteinte pour le plan ${PLANS[tenant.plan].label}. Passez à un plan supérieur depuis la page Abonnement pour continuer.`,
-      };
-    }
-  }
-
-  // En franchise en base, aucune TVA n'est jamais appliquée, quelle que
-  // soit la valeur envoyée par le formulaire (défense en profondeur : le
-  // formulaire masque déjà le champ côté UI).
-  const lignes = data.lignes.map((l) => ({
-    ...l,
-    tauxTva: tenant.regimeTva === "franchise" ? null : l.tauxTva,
-  }));
-
-  const totaux = calculerTotaux(lignes);
-
-  const document = await prisma.$transaction(async (tx) => {
-    const numero = await getNextNumero(tx, session.tenantId, type);
-    return tx.document.create({
-      data: {
-        tenantId: session.tenantId,
-        type,
-        numero,
-        statut: "brouillon",
-        clientId: client.id,
-        dateEmission: new Date(data.dateEmission),
-        dateEcheance: data.dateEcheance ? new Date(data.dateEcheance) : null,
-        conditionsPaiement: data.conditionsPaiement || null,
-        tauxPenaliteRetard: porteMentionsFacture(type) ? data.tauxPenaliteRetard ?? 10 : null,
-        notes: data.notes || null,
-        montantHt: totaux.montantHt,
-        montantTva: totaux.montantTva,
-        montantTtc: totaux.montantTtc,
-        emetteurSnapshot: buildEmetteurSnapshot(tenant),
-        clientSnapshot: buildClientSnapshot(client),
-        createdById: session.userId,
-        lignes: {
-          create: lignes.map((l, index) => ({
-            ordre: index,
-            articleId: l.articleId || null,
-            designation: l.designation,
-            description: l.description || null,
-            uniteMesure: l.uniteMesure || null,
-            quantite: l.quantite,
-            prixUnitaireHt: l.prixUnitaireHt,
-            tauxTva: l.tauxTva,
-            remisePourcentage: l.remisePourcentage,
-            montantHt: calculerMontantLigneHt(l),
-          })),
-        },
-      },
-    });
-  });
+  const resultat = await creerBrouillon(session, type, parsed.data);
+  if ("echec" in resultat) return resultat.echec;
 
   revalidatePath(BASE_PATH[type]);
   redirect(
-    withToast(`${BASE_PATH[type]}/${document.id}`, `${TITRES_DOCUMENT[type]} créé en brouillon.`)
+    withToast(`${BASE_PATH[type]}/${resultat.id}`, `${TITRES_DOCUMENT[type]} créé en brouillon.`)
   );
 }
 
@@ -211,11 +140,7 @@ async function updateDocument(
     return { fieldErrors: { clientId: ["Client introuvable."] } };
   }
 
-  const lignes = data.lignes.map((l) => ({
-    ...l,
-    tauxTva: tenant.regimeTva === "franchise" ? null : l.tauxTva,
-  }));
-  const totaux = calculerTotaux(lignes);
+  const { lignes, totaux } = await preparerLignes(tenant, data.lignes);
 
   await prisma.$transaction(async (tx) => {
     await tx.documentLigne.deleteMany({ where: { documentId } });
@@ -237,18 +162,7 @@ async function updateDocument(
         emetteurSnapshot: buildEmetteurSnapshot(tenant),
         clientSnapshot: buildClientSnapshot(client),
         lignes: {
-          create: lignes.map((l, index) => ({
-            ordre: index,
-            articleId: l.articleId || null,
-            designation: l.designation,
-            description: l.description || null,
-            uniteMesure: l.uniteMesure || null,
-            quantite: l.quantite,
-            prixUnitaireHt: l.prixUnitaireHt,
-            tauxTva: l.tauxTva,
-            remisePourcentage: l.remisePourcentage,
-            montantHt: calculerMontantLigneHt(l),
-          })),
+          create: lignes,
         },
       },
     });
@@ -312,11 +226,7 @@ export async function updateAvoir(
     return { fieldErrors: { clientId: ["Client introuvable."] } };
   }
 
-  const lignes = data.lignes.map((l) => ({
-    ...l,
-    tauxTva: tenant.regimeTva === "franchise" ? null : l.tauxTva,
-  }));
-  const totaux = calculerTotaux(lignes);
+  const { lignes, totaux } = await preparerLignes(tenant, data.lignes);
 
   await prisma.$transaction(async (tx) => {
     await tx.documentLigne.deleteMany({ where: { documentId } });
@@ -333,18 +243,7 @@ export async function updateAvoir(
         emetteurSnapshot: buildEmetteurSnapshot(tenant),
         clientSnapshot: buildClientSnapshot(client),
         lignes: {
-          create: lignes.map((l, index) => ({
-            ordre: index,
-            articleId: l.articleId || null,
-            designation: l.designation,
-            description: l.description || null,
-            uniteMesure: l.uniteMesure || null,
-            quantite: l.quantite,
-            prixUnitaireHt: l.prixUnitaireHt,
-            tauxTva: l.tauxTva,
-            remisePourcentage: l.remisePourcentage,
-            montantHt: calculerMontantLigneHt(l),
-          })),
+          create: lignes,
         },
       },
     });

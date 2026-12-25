@@ -5,11 +5,10 @@ import { revalidatePath } from "next/cache";
 import { requireSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { membreSchema } from "@/lib/validation/membre";
-import { limitesEffectives } from "@/lib/plans";
-import { paiementBloque, MESSAGE_PAIEMENT_BLOQUE } from "@/lib/paiement-guard";
 import { withToast } from "@/lib/toast";
 import { peutAcceder, MESSAGE_ACCES_REFUSE } from "@/lib/permissions";
 import type { ActionState } from "@/lib/actions/types";
+import { creerMembre } from "@/lib/metier/creer";
 
 function parseMembreForm(formData: FormData) {
   return membreSchema.safeParse({
@@ -42,48 +41,11 @@ export async function createMembre(
   if (!parsed.success) {
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
-  const data = parsed.data;
-
-  const tenant = await prisma.tenant.findUniqueOrThrow({
-    where: { id: session.tenantId },
-    select: { plan: true, paiementValide: true, typeCompte: true },
-  });
-  if (paiementBloque(tenant)) {
-    return { error: MESSAGE_PAIEMENT_BLOQUE };
-  }
-  const plan = limitesEffectives(tenant);
-  const limiteMembres = plan.limiteMembres;
-  if (limiteMembres !== null) {
-    const nbMembres = await prisma.membre.count({ where: { tenantId: session.tenantId } });
-    if (nbMembres >= limiteMembres) {
-      return {
-        error: `Limite de ${limiteMembres} membres atteinte pour le plan ${plan.label}. Passez à un plan supérieur depuis la page Abonnement pour continuer.`,
-      };
-    }
-  }
-
-  const membre = await prisma.membre.create({
-    data: {
-      tenantId: session.tenantId,
-      civilite: data.civilite || null,
-      prenom: data.prenom,
-      nom: data.nom,
-      email: data.email || null,
-      telephone: data.telephone || null,
-      adresseLigne1: data.adresseLigne1 || null,
-      adresseLigne2: data.adresseLigne2 || null,
-      codePostal: data.codePostal || null,
-      ville: data.ville || null,
-      pays: data.pays || "France",
-      dateAdhesion: new Date(data.dateAdhesion),
-      role: data.role,
-      statut: data.statut,
-      notes: data.notes || null,
-    },
-  });
+  const resultat = await creerMembre(session, parsed.data);
+  if ("echec" in resultat) return resultat.echec;
 
   revalidatePath("/membres");
-  redirect(withToast(`/membres/${membre.id}`, "Membre enregistré."));
+  redirect(withToast(`/membres/${resultat.id}`, "Membre enregistré."));
 }
 
 export async function updateMembre(

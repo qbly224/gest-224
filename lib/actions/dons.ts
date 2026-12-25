@@ -5,11 +5,11 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/auth";
 import { donSchema } from "@/lib/validation/don";
-import { paiementBloque, MESSAGE_PAIEMENT_BLOQUE } from "@/lib/paiement-guard";
 import { withToast } from "@/lib/toast";
 import { enregistrerAudit } from "@/lib/audit";
 import { peutAcceder, MESSAGE_ACCES_REFUSE } from "@/lib/permissions";
 import type { ActionState } from "@/lib/actions/types";
+import { creerDon } from "@/lib/metier/creer";
 
 function parseDonForm(formData: FormData) {
   return donSchema.safeParse({
@@ -33,34 +33,8 @@ export async function createDon(
   if (!parsed.success) {
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
-  const data = parsed.data;
-
-  const tenant = await prisma.tenant.findUniqueOrThrow({
-    where: { id: session.tenantId },
-    select: { plan: true, paiementValide: true },
-  });
-  if (paiementBloque(tenant)) {
-    return { error: MESSAGE_PAIEMENT_BLOQUE };
-  }
-
-  const don = await prisma.don.create({
-    data: {
-      tenantId: session.tenantId,
-      type: data.type,
-      donateur: data.donateur,
-      montant: data.montant,
-      date: new Date(data.date),
-      notes: data.notes || null,
-    },
-  });
-  await enregistrerAudit({
-    tenantId: session.tenantId,
-    userId: session.userId,
-    action: "don.cree",
-    entite: "don",
-    entiteId: don.id,
-    details: { donateur: don.donateur, montant: data.montant, type: data.type },
-  });
+  const resultat = await creerDon(session, parsed.data);
+  if ("echec" in resultat) return resultat.echec;
 
   revalidatePath("/dons");
   redirect(withToast("/dons", "Don enregistré."));

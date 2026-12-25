@@ -73,11 +73,19 @@ concurrents et la matrice comparative restent à faire.
 - **Assistance** (`/assistance`, `/admin/assistance`) : fil d'échange visible par son auteur et l'administration de la plateforme seulement, avec email et cloche. Pas de pièce jointe ni de délai de réponse annoncé.
 - **Droits resserrés** : seul le propriétaire peut supprimer l'espace ; un changement de rôle ou une désactivation agit tout de suite, y compris sur les téléchargements ; les pages et fiches d'une association respectent le rôle même par adresse directe ; page Sécurité (double authentification) pour tous les rôles ; formules neutralisées dans les exports CSV.
 
+## Fait (lot 7)
+
+- **API publique** (`/api/v1`, documentée sur `/developpeurs` et en OpenAPI) : lire clients, catalogue, documents, encaissements, dépenses, membres, cotisations et dons, et en ajouter. Un document créé par l'API reste un brouillon. Rien ne se modifie ni ne se supprime par l'API. Un espace Personnel n'y a jamais accès.
+- **Une seule source** (`lib/api/catalogue.ts`) : la page, le fichier OpenAPI et les contrôles du serveur en sont tirés.
+- **Mêmes règles que les écrans** (`lib/metier/creer.ts`) : validation, limites de la formule, blocage pour impayé et journal sont communs aux formulaires et à l'API.
+- **Clés** (`/integrations`, propriétaire seulement) : lecture seule ou lecture et ajout, révocables, 120 requêtes par minute, seule l'empreinte est enregistrée.
+- **Webhooks** : dix événements, déclenchés depuis le journal d'audit (`lib/audit.ts`), signés, réessayés pendant environ 33 heures puis suspendus avec un email au propriétaire. La file est vidée par la tâche planifiée des emails, chaque minute. Les adresses internes sont refusées à chaque envoi.
+- Corrigé au passage : deux clics simultanés sur « Marquer payée » inscrivaient deux fois l'action au journal ; une date impossible est maintenant refusée avec un message.
+- Pas fait du levier 7 : connecteurs prêts à l'emploi (Zapier, Google, banque...), qui demandent des comptes chez ces éditeurs ; modification et suppression par l'API.
+
 ## Lots suivants, réalisables sans service externe
 
-| Lot | Leviers | Contenu |
-|---|---|---|
-| 7 | 7 | API documentée et webhooks |
+Aucun lot planifié. Restent, dans les leviers 1, 4 et 5 : création de documents à partir de modèles et classement automatique.
 
 ## Demande une décision ou un compte externe
 

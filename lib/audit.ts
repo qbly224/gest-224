@@ -1,6 +1,7 @@
 import "server-only";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { emettreEvenement } from "@/lib/webhooks/emettre";
 
 /**
  * Journal d'audit (fondation ISCA - art. 88 loi de finances 2016, art.
@@ -8,6 +9,10 @@ import { prisma } from "@/lib/prisma";
  * la comptabilité et l'administration. Volontairement "fire-and-forget" :
  * un échec d'écriture du journal ne doit jamais faire échouer l'action
  * métier qu'il accompagne.
+ *
+ * C'est aussi d'ici que partent les webhooks : une action journalisée qui
+ * correspond à un événement public (cf. lib/webhooks/evenements.ts) est mise
+ * en file pour les adresses abonnées.
  */
 export async function enregistrerAudit(params: {
   tenantId: string;
@@ -31,4 +36,5 @@ export async function enregistrerAudit(params: {
   } catch (erreur) {
     console.error("[audit] échec d'écriture du journal :", erreur);
   }
+  if (params.entiteId) await emettreEvenement(params.tenantId, params.action, params.entiteId);
 }

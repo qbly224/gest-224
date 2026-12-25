@@ -5,11 +5,9 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/auth";
 import { depenseSchema } from "@/lib/validation/depense";
-import { compterDepensesMoisCourant } from "@/lib/comptabilite/agregats";
-import { limitesEffectives } from "@/lib/plans";
-import { paiementBloque, MESSAGE_PAIEMENT_BLOQUE } from "@/lib/paiement-guard";
 import { withToast } from "@/lib/toast";
 import type { ActionState } from "@/lib/actions/types";
+import { creerDepense } from "@/lib/metier/creer";
 import { enregistrerAudit } from "@/lib/audit";
 import { peutAcceder, MESSAGE_ACCES_REFUSE } from "@/lib/permissions";
 import {
@@ -38,50 +36,12 @@ export async function createDepense(
   if (!parsed.success) {
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
-  const data = parsed.data;
-
-  const tenant = await prisma.tenant.findUniqueOrThrow({
-    where: { id: session.tenantId },
-    select: { plan: true, paiementValide: true, typeCompte: true },
-  });
-  if (paiementBloque(tenant)) {
-    return { error: MESSAGE_PAIEMENT_BLOQUE };
-  }
-  const plan = limitesEffectives(tenant);
-  const limiteDepenses = plan.limiteDepensesParMois;
-  if (limiteDepenses !== null) {
-    const nbCeMois = await compterDepensesMoisCourant(session.tenantId);
-    if (nbCeMois >= limiteDepenses) {
-      return {
-        error:
-          limiteDepenses === 0
-            ? `La comptabilité simplifiée n'est pas disponible sur le plan ${plan.label}. Passez à un plan supérieur depuis la page Abonnement pour y accéder.`
-            : `Limite de ${limiteDepenses} dépenses par mois atteinte pour le plan ${plan.label}. Passez à un plan supérieur depuis la page Abonnement pour continuer.`,
-      };
-    }
-  }
-
-  const depense = await prisma.depense.create({
-    data: {
-      tenantId: session.tenantId,
-      date: new Date(data.date),
-      libelle: data.libelle,
-      montant: data.montant,
-      categorie: data.categorie || null,
-    },
-  });
-  await enregistrerAudit({
-    tenantId: session.tenantId,
-    userId: session.userId,
-    action: "depense.creee",
-    entite: "depense",
-    entiteId: depense.id,
-    details: { libelle: depense.libelle, montant: Number(depense.montant) },
-  });
+  const resultat = await creerDepense(session, parsed.data);
+  if ("echec" in resultat) return resultat.echec;
 
   revalidatePath("/depenses");
   revalidatePath("/tableau-de-bord");
-  redirect(withToast(`/depenses/${depense.id}/modifier`, "Dépense enregistrée."));
+  redirect(withToast(`/depenses/${resultat.id}/modifier`, "Dépense enregistrée."));
 }
 
 export async function updateDepense(
@@ -250,7 +210,7 @@ export async function marquerDocumentPaye(documentId: string): Promise<void> {
 
   const basePath = document.type === "facture" ? "/factures" : "/factures-acompte";
 
-  await prisma.$transaction(async (tx) => {
+  const encaisse = await prisma.$transaction(async (tx) => {
     // updateMany conditionné sur le statut, plutôt qu'un update par id suivi
     // d'une vérification séparée : sans ça, deux clics concurrents peuvent
     // tous deux passer le contrôle de statut ci-dessus avant que l'un des
@@ -260,7 +220,7 @@ export async function marquerDocumentPaye(documentId: string): Promise<void> {
       where: { id: documentId, statut: "envoye" },
       data: { statut: "payee", payeAt: new Date() },
     });
-    if (count === 0) return;
+    if (count === 0) return false;
 
     await tx.recette.create({
       data: {
@@ -270,7 +230,9 @@ export async function marquerDocumentPaye(documentId: string): Promise<void> {
         datePaiement: new Date(),
       },
     });
+    return true;
   });
+  if (!encaisse) return;
 
   await enregistrerAudit({
     tenantId: session.tenantId,

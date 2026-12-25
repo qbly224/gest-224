@@ -660,4 +660,33 @@ export const ARTICLES: Article[] = [
       note: "This file contains confidential information. Keep it safe. Your exchanges with support are not included.",
     },
   },
+  {
+    id: "integrations",
+    theme: "compte",
+    univers: ORGANISATIONS,
+    ecrans: ["/integrations"],
+    lien: "/integrations",
+    motsCles: "api clé webhook logiciel relier connecter zapier développeur site internet integration connect key",
+    proprietaire: true,
+    fr: {
+      titre: "Relier UniGest à un autre logiciel",
+      etapes: [
+        "Ouvrez [[shell.nav.integrations]] et donnez un nom à la clé, par exemple celui du logiciel.",
+        "Gardez [[app.integrations.lecture]] si le logiciel doit seulement consulter vos données.",
+        "Cliquez sur [[app.integrations.creerCle]] et copiez la clé tout de suite : elle ne s'affiche qu'une fois.",
+        "Pour prévenir un outil quand un événement se produit, ajoutez son adresse sous [[app.integrations.webhooksTitre]], puis cliquez sur [[app.integrations.tester]].",
+      ],
+      note: "Une clé donne accès aux données de tout l'espace. Si elle a pu être vue par quelqu'un d'autre, cliquez sur « Révoquer » et créez-en une nouvelle.",
+    },
+    en: {
+      titre: "Connect UniGest to another application",
+      etapes: [
+        "Open [[shell.nav.integrations]] and name the key, for example after the application.",
+        "Keep [[app.integrations.lecture]] if the application only needs to view your data.",
+        "Click [[app.integrations.creerCle]] and copy the key right away: it is shown only once.",
+        "To notify a tool when something happens, add its address under [[app.integrations.webhooksTitre]], then click [[app.integrations.tester]].",
+      ],
+      note: "A key opens the data of the whole space. If someone else may have seen it, click “Revoke” and create a new one.",
+    },
+  },
 ];

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { dateFacultative, dateRequise } from "@/lib/validation/date";
 import { TAUX_TVA_AUTORISES } from "@/lib/validation/article";
 
 const MAX_LIGNES_PAR_DOCUMENT = 200;
@@ -43,8 +44,8 @@ export const ligneAvoirSchema = z.object({
 
 const champsDocumentCommuns = {
   clientId: z.string().trim().min(1, "Le client est requis."),
-  dateEmission: z.string().trim().min(1, "La date d'émission est requise."),
-  dateEcheance: z.string().trim().optional().or(z.literal("")),
+  dateEmission: dateRequise("La date d'émission est requise."),
+  dateEcheance: dateFacultative,
   conditionsPaiement: z.string().trim().max(500).optional().or(z.literal("")),
   tauxPenaliteRetard: z.coerce.number().nonnegative().max(100).optional().nullable(),
   notes: z.string().trim().max(2000).optional().or(z.literal("")),

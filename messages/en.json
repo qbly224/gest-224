@@ -29,7 +29,8 @@
       "newsletterTitre": "Stay informed",
       "newsletterPlaceholder": "Your email address",
       "newsletterBouton": "Subscribe",
-      "newsletterMerci": "Thanks, you're subscribed."
+      "newsletterMerci": "Thanks, you're subscribed.",
+      "developpeurs": "API and developers"
     },
     "accueil": {
       "titre": "Your whole life,",
@@ -384,6 +385,67 @@
       "ctaTitre": "Ready to simplify your management?",
       "ctaDescription": "Create your account for free, no credit card required.",
       "ctaBouton": "Create my free account"
+    },
+    "developpeurs": {
+      "titre": "UniGest API and webhooks",
+      "sommaire": "Contents",
+      "openapi": "OpenAPI file",
+      "intro": "The UniGest API lets another application read your space's data and add records to it. Webhooks tell it when something happens. Both work for Business and Association spaces, within your plan's limits. A Personal space can never be reached through the API.",
+      "demarrerTitre": "Getting started",
+      "demarrer1": "The space's owner creates a key from the <a>Integrations</a> page.",
+      "demarrer2": "The key is shown only once: keep it somewhere safe.",
+      "demarrer3": "Send it in the <c>Authorization</c> header of every request. This first request checks the key and tells you which space it opens.",
+      "demarrerCreer": "Create a client, with a key that allows adding data:",
+      "secret": "Only call the API from a server. In a web page or an installed app, anyone could read the key.",
+      "formats": "Everything is JSON. Amounts are numbers in euros, days use YYYY-MM-DD, and dates with a time are in UTC. An empty value is null. Field names and values are in French. The API adds and reads: it never edits or deletes anything.",
+      "pagesTitre": "Lists and pages",
+      "pagesTexte": "A list goes from newest to oldest, {defaut} items at a time. <c>limite</c> changes that number, up to {max}. If <c>suivant</c> is not null, pass its value in <c>apres</c> to get the rest.",
+      "erreursTitre": "Errors",
+      "erreursTexte": "An error returns a code, a message in French and, where relevant, the fields concerned. Each key may send {limite} requests per minute.",
+      "codes": {
+        "400": "Invalid JSON or parameter.",
+        "401": "Missing, unknown or revoked key.",
+        "403": "Insufficient permission, plan limit reached, unpaid subscription, or a resource that does not exist for this type of space.",
+        "404": "Record or resource not found.",
+        "405": "Read-only resource.",
+        "413": "Request too large.",
+        "422": "Invalid fields: nothing was saved.",
+        "429": "Too many requests: wait a minute.",
+        "500": "Error on our side."
+      },
+      "ressourcesTitre": "Resources",
+      "ressourcesTexte": "“Read-only” fields are filled in by UniGest and refused on creation, like any unknown field.",
+      "disponible": "Available for: {univers}",
+      "univers": {
+        "entreprise": "Business",
+        "association": "Association",
+        "particulier": "Personal"
+      },
+      "filtres": "Filters",
+      "champs": "Fields",
+      "champsLigne": "Fields of a line",
+      "exempleReponse": "Sample response",
+      "exempleCreation": "Sample creation",
+      "requis": "required on creation",
+      "facultatif": "optional",
+      "lectureSeule": "read-only",
+      "types": {
+        "texte": "text",
+        "nombre": "number",
+        "booleen": "true or false",
+        "jour": "day",
+        "instant": "date and time",
+        "identifiant": "identifier",
+        "lignes": "list"
+      },
+      "webhooksTitre": "Webhooks",
+      "webhooksTexte": "Add an https address from the Integrations page and choose the events. UniGest sends a POST request there, usually within a minute.",
+      "webhooksCorps": "The <c>donnees</c> field holds the record as the API returns it, at the time of the event.",
+      "webhooksEssais": "Reply with a 2xx code within 10 seconds. Otherwise UniGest retries up to {essais} times: after 1 minute, 5 minutes, 30 minutes, 2 hours, 6 hours, then 24 hours. If nothing went through by then, the webhook is suspended and the owner gets an email. Redirects are not followed.",
+      "webhooksOrdre": "The same delivery may arrive twice, and order is not guaranteed. Skip duplicates using the <c>UniGest-Livraison</c> header.",
+      "webhooksLimites": "Importing a CSV file does not trigger events. A fee recorded as already paid only sends cotisation.creee.",
+      "signatureTitre": "Checking the signature",
+      "signatureTexte": "The <c>UniGest-Signature</c> header proves the message comes from UniGest. Check it with the webhook's secret, against the raw body, before reading the JSON. Node.js example:"
     }
   },
   "cookies": {
@@ -1909,7 +1971,8 @@
         "document": {
           "envoye": "Document sent",
           "converti": "Document converted",
-          "paye": "Document marked paid"
+          "paye": "Document marked paid",
+          "cree": "Document created as a draft"
         },
         "devis": {
           "accepte": "Quote accepted",
@@ -1985,6 +2048,23 @@
         },
         "comptabilite": {
           "exporte": "Accounting exported"
+        },
+        "api": {
+          "cle_creee": "API key created",
+          "cle_revoquee": "API key revoked"
+        },
+        "webhook": {
+          "cree": "Webhook added",
+          "supprime": "Webhook deleted"
+        },
+        "client": {
+          "cree": "Client created"
+        },
+        "membre": {
+          "cree": "Member added"
+        },
+        "article": {
+          "cree": "Catalogue item created"
         }
       },
       "totpTitre": "Two-factor authentication (2FA)",
@@ -2263,7 +2343,8 @@
       "fichier": "File a document",
       "aide": "Read the help pages",
       "assistance": "Contact support",
-      "comptable": "Give my accountant access"
+      "comptable": "Give my accountant access",
+      "integration": "Connect UniGest to another application"
     },
     "profils": {
       "titre": "Customise my space",
@@ -2542,6 +2623,64 @@
         "documents": "Documents",
         "compte": "Account and security"
       }
+    },
+    "integrations": {
+      "titre": "Integrations",
+      "description": "Connect UniGest to your other tools: with an API key, or by notifying them automatically.",
+      "lienDocumentation": "Developer documentation",
+      "clesTitre": "API keys",
+      "clesDescription": "A key lets another application read this space's data and, if you allow it, add some. It cannot edit or delete what already exists.",
+      "nom": "Key name",
+      "nomExemple": "E.g. Website",
+      "nomRequis": "Name the key, so you can recognise it later.",
+      "droits": "Permissions",
+      "lecture": "Read-only",
+      "ecriture": "Read and add",
+      "creerCle": "Create key",
+      "cleCreee": "Your new key",
+      "cleUneFois": "Copy this key now: it will never be shown again. Only share it with the application concerned.",
+      "afficher": "Show",
+      "masquer": "Hide",
+      "copier": "Copy",
+      "copie": "Copied",
+      "derniereUtilisation": "Last used on {date}",
+      "jamaisUtilisee": "Never used",
+      "revoquer": "Revoke",
+      "revoquerConfirmation": "Revoke the key “{nom}”? The application using it will lose access immediately.",
+      "cleRevoquee": "Key revoked.",
+      "clesNote": "{max} keys at most. Your plan's limits also apply to data added through the API.",
+      "clesMax": "You already have {max} keys. Revoke one to create another.",
+      "webhooksTitre": "Webhooks",
+      "webhooksDescription": "UniGest sends a message to the address of your choice when an event happens, usually within a minute. The message contains the data of the record concerned.",
+      "url": "Address to notify",
+      "urlAide": "A public https address, provided by the tool that receives the message.",
+      "urlInvalide": "Enter a public https address, without a port number.",
+      "evenements": "Events",
+      "evenementRequis": "Choose at least one event.",
+      "evenementTest": "Test",
+      "creerWebhook": "Add webhook",
+      "webhookCree": "Webhook added.",
+      "webhookSupprime": "Webhook deleted.",
+      "webhooksMax": "{max} webhooks at most per space.",
+      "actif": "Active",
+      "suspendu": "Suspended",
+      "secret": "Signing secret",
+      "tester": "Send a test",
+      "suspendre": "Suspend",
+      "reactiver": "Reactivate",
+      "supprimer": "Delete",
+      "supprimerConfirmation": "Delete this webhook and its delivery history?",
+      "testRecu": "Your address received the test.",
+      "testEchec": "The test did not go through: see the reason under recent deliveries.",
+      "testLimite": "Too many tests in a row. Try again in a minute.",
+      "livraisonsTitre": "Recent deliveries",
+      "livraisonsDescription": "The 20 most recent. History is erased after {jours} days.",
+      "statuts": {
+        "livree": "Received",
+        "en_attente": "{tentatives, plural, =0 {Pending} one {Pending, 1 attempt} other {Pending, # attempts}}",
+        "echec": "{tentatives, plural, one {Failed after 1 attempt} other {Failed after # attempts}}"
+      },
+      "code": "Response {code}"
     }
   },
   "shell": {
@@ -2621,7 +2760,8 @@
       "fichiers": "Files",
       "comptable": "Accountant view",
       "aide": "Help and support",
-      "securite": "Security"
+      "securite": "Security",
+      "integrations": "Integrations"
     },
     "plusDeModules": "More modules",
     "aideEcran": "Help on this screen"
